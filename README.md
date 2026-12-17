@@ -50,7 +50,9 @@ Same task, same hyperparameters, same seed, same 500 PPO iterations. The only th
 | Control | policy at 50 Hz (sim dt 0.005 s, decimation 4), episodes of 20 s (1000 steps) |
 | Algorithm | PPO, actor and critic MLP 128-128-128 (ELU), 24 steps/env per iteration, 5 epochs × 4 mini-batches, adaptive LR (KL target 0.01), γ 0.99, λ 0.95 |
 
-Main reward terms ([`configs/rough_env_cfg.py`](configs/rough_env_cfg.py)): velocity tracking (+1.0 linear, +1.0 yaw), feet air time (+0.25), fall penalty (−200), feet slide (−0.25), torso orientation (−1.0), action rate (−0.005), joint deviation for hips/arms/torso, ankle joint limits. Per-term curves are in `results/reward_terms_*.png`.
+Main reward terms ([`configs/flat_env_cfg.py`](configs/flat_env_cfg.py) on top of [`configs/rough_env_cfg.py`](configs/rough_env_cfg.py)): velocity tracking (+1.0 linear, +1.0 yaw), feet air time (+1.0, up to 0.6 s), left/right air-time variance (−2.0), fall penalty (−200), feet slide (−0.25), torso orientation (−1.0), action rate (−0.005), joint deviation for hips/arms/torso, ankle joint limits. Per-term curves are in `results/reward_terms_*.png`.
+
+**How the algorithm works, with every formula mapped to the line of code that implements it:** [`docs/math_explained.md`](docs/math_explained.md) (in Ukrainian).
 
 ## Repository layout
 

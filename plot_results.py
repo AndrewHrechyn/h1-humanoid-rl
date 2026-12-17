@@ -1,13 +1,15 @@
 """Plot training curves of the runs in ./checkpoints and the scaling experiment.
 
-Reads the TensorBoard event files that Isaac Lab / rsl_rl writes and saves PNGs
-plus a summary table into ./results:
+Runs are grouped by the number of parallel robots. When a robot count was trained
+with several seeds, curves show the mean across seeds with a min-max band, and the
+scaling plot shows every seed as a dot plus the mean.
 
+Outputs in ./results:
     comparison.png          reward, episode length, tracking, falls vs PPO iteration
     sample_efficiency.png   reward vs collected environment steps and vs wall-clock time
     scaling.png             final reward, fall rate and time-to-walk vs number of robots
-    reward_terms_<run>.png  every reward term of one run
-    summary.md              table with the numbers
+    reward_terms_<run>.png  every reward term of the seed-42 runs
+    summary.md              per-group table (mean ± std over seeds) and per-run table
 
 Examples:
     python plot_results.py                               # all runs
@@ -18,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import statistics
 import sys
 from pathlib import Path
 
@@ -25,6 +28,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator  # noqa: E402
 from tensorboard.backend.event_processing.event_accumulator import EventAccumulator  # noqa: E402
 
@@ -34,8 +38,10 @@ from common import CHECKPOINTS_DIR, RESULTS_DIR  # noqa: E402
 RAMP = ["#84b9f3", "#519ced", "#338ced", "#257de0", "#2370cd", "#1b64be", "#1757ac", "#0f4a96", "#0e3d7e"]
 TEXT = "#333333"
 GRID = "#e5e5e5"
+MUTED = "#bbbbbb"
 
 WALK_EPISODE_LEN = 900  # "walks": mean episode length above 900 of 1000 steps (falls are rare)
+ITERATIONS = 500
 
 MAIN_PLOTS = [
     ("Train/mean_reward", "Mean episode reward", "reward"),
@@ -49,15 +55,31 @@ REWARD_PREFIX = "Episode_Reward/"
 # ---------------------------------------------------------------- loading
 
 
+def read_int(path: Path, pattern: str) -> int | None:
+    if not path.is_file():
+        return None
+    m = re.search(pattern, path.read_text(encoding="utf-8", errors="ignore"), re.MULTILINE)
+    return int(m.group(1)) if m else None
+
+
+def smooth(values, weight: float = 0.9) -> np.ndarray:
+    """TensorBoard-style exponential moving average (debiased, so it starts at the first value)."""
+    out, avg = [], 0.0
+    for i, v in enumerate(values, 1):
+        avg = weight * avg + (1 - weight) * v
+        out.append(avg / (1 - weight**i))
+    return np.asarray(out)
+
+
 class Run:
     def __init__(self, name: str, run_dir: Path):
         self.name = name
-        self.dir = run_dir
-        self.num_envs = self._read_int(run_dir / "params" / "env.yaml", r"^\s+num_envs:\s*(\d+)")
+        self.num_envs = read_int(run_dir / "params" / "env.yaml", r"^\s+num_envs:\s*(\d+)")
         if self.num_envs is None:
             m = re.search(r"(\d+)_envs", name)
             self.num_envs = int(m.group(1)) if m else 0
-        self.steps_per_env = self._read_int(run_dir / "params" / "agent.yaml", r"^num_steps_per_env:\s*(\d+)") or 24
+        self.seed = read_int(run_dir / "params" / "agent.yaml", r"^seed:\s*(-?\d+)")
+        self.steps_per_env = read_int(run_dir / "params" / "agent.yaml", r"^num_steps_per_env:\s*(\d+)") or 24
         acc = EventAccumulator(str(run_dir), size_guidance={"scalars": 0})
         acc.Reload()
         self.data: dict[str, tuple[list[float], list[float]]] = {}
@@ -65,24 +87,8 @@ class Run:
             events = acc.Scalars(tag)
             self.data[tag] = ([e.step for e in events], [e.value for e in events])
 
-    @staticmethod
-    def _read_int(path: Path, pattern: str) -> int | None:
-        if not path.is_file():
-            return None
-        m = re.search(pattern, path.read_text(encoding="utf-8", errors="ignore"), re.MULTILINE)
-        return int(m.group(1)) if m else None
-
-    @property
-    def label(self) -> str:
-        return f"{self.num_envs:,} robots"
-
     def series(self, tag: str):
         return self.data.get(tag, ([], []))
-
-    def env_steps(self, iterations: list[float]) -> list[float]:
-        """Total environment transitions collected after each iteration."""
-        per_iter = self.num_envs * self.steps_per_env
-        return [(i + 1) * per_iter for i in iterations]
 
     def final(self, tag: str, last_n: int = 10) -> float | None:
         vals = self.series(tag)[1][-last_n:]
@@ -100,13 +106,40 @@ class Run:
         return steps[-1] / 60 if steps else None
 
 
-def smooth(values: list[float], weight: float = 0.9) -> list[float]:
-    """TensorBoard-style exponential moving average (debiased, so it starts at the first value)."""
-    out, avg = [], 0.0
-    for i, v in enumerate(values, 1):
-        avg = weight * avg + (1 - weight) * v
-        out.append(avg / (1 - weight**i))
-    return out
+class Group:
+    """All runs (seeds) with the same number of parallel robots."""
+
+    def __init__(self, num_envs: int, runs: list[Run]):
+        self.num_envs = num_envs
+        self.runs = sorted(runs, key=lambda r: (r.seed is None, r.seed))
+        self.steps_per_env = runs[0].steps_per_env
+
+    @property
+    def label(self) -> str:
+        n = len(self.runs)
+        return f"{self.num_envs:,} robots" + (f" ({n} seeds)" if n > 1 else "")
+
+    def curve(self, tag: str, weight: float = 0.9):
+        """Iterations plus mean / min / max of the smoothed curve across seeds."""
+        curves = [r.series(tag) for r in self.runs if r.series(tag)[0]]
+        if not curves:
+            return None
+        length = min(len(c[0]) for c in curves)
+        steps = np.asarray(curves[0][0][:length])
+        stack = np.vstack([smooth(c[1][:length], weight) for c in curves])
+        return steps, stack.mean(axis=0), stack.min(axis=0), stack.max(axis=0)
+
+    def env_steps(self, iterations) -> np.ndarray:
+        return (np.asarray(iterations) + 1) * self.num_envs * self.steps_per_env
+
+    def finals(self, tag: str) -> list[float]:
+        return [v for v in (r.final(tag) for r in self.runs) if v is not None]
+
+
+def mean_std(values: list[float]) -> tuple[float, float]:
+    if not values:
+        return float("nan"), float("nan")
+    return statistics.fmean(values), (statistics.stdev(values) if len(values) > 1 else 0.0)
 
 
 # ---------------------------------------------------------------- styling
@@ -125,96 +158,132 @@ def style(ax, title: str, xlabel: str, ylabel: str) -> None:
     ax.tick_params(colors=TEXT, labelsize=9)
 
 
-def colors_for(runs: list[Run]) -> dict[str, str]:
-    """Spread the ramp over the runs in order of robot count; colour follows the run."""
-    n = len(runs)
+def colors_for(groups: list[Group]) -> dict[int, str]:
+    """Spread the ramp over the groups in order of robot count; colour follows the robot count."""
+    n = len(groups)
     idx = [round(i * (len(RAMP) - 1) / max(n - 1, 1)) for i in range(n)]
-    return {r.name: RAMP[j] for r, j in zip(runs, idx)}
+    return {g.num_envs: RAMP[j] for g, j in zip(groups, idx)}
 
 
 def steps_fmt(x, _pos=None) -> str:
     return f"{x / 1e6:.3g}M" if x >= 1e6 else f"{x / 1e3:.3g}k"
 
 
+def legend(ax, **kw) -> None:
+    ax.legend(frameon=False, fontsize=9, labelcolor=TEXT, **kw)
+
+
+def seeds_note(groups: list[Group]) -> str:
+    counts = sorted({len(g.runs) for g in groups})
+    if counts == [1]:
+        return ""
+    return "  ·  line = mean over seeds, band = min-max"
+
+
 # ---------------------------------------------------------------- figures
 
 
-def plot_comparison(runs: list[Run], colors: dict, path: Path) -> None:
+def plot_band(ax, x, c, color, label) -> None:
+    _, mean, lo, hi = c
+    ax.fill_between(x, lo, hi, color=color, alpha=0.18, linewidth=0)
+    ax.plot(x, mean, color=color, linewidth=2, label=label)
+
+
+def plot_comparison(groups: list[Group], colors: dict, path: Path) -> None:
     fig, axes = plt.subplots(2, 2, figsize=(12, 8))
     for ax, (tag, title, ylabel) in zip(axes.flat, MAIN_PLOTS):
-        for r in runs:
-            steps, vals = r.series(tag)
-            if steps:
-                ax.plot(steps, vals, color=colors[r.name], alpha=0.18, linewidth=1)
-                ax.plot(steps, smooth(vals), color=colors[r.name], linewidth=2, label=r.label)
+        for g in groups:
+            c = g.curve(tag)
+            if c:
+                plot_band(ax, c[0], c, colors[g.num_envs], g.label)
         style(ax, title, "PPO iteration", ylabel)
-    axes.flat[0].legend(frameon=False, fontsize=9, labelcolor=TEXT, loc="upper left")
-    fig.suptitle("Unitree H1, flat terrain: same 500 PPO iterations, different numbers of parallel robots",
-                 fontsize=13, color=TEXT)
+    legend(axes.flat[0], loc="upper left")
+    fig.suptitle("Unitree H1, flat terrain: 500 PPO iterations, different numbers of parallel robots"
+                 + seeds_note(groups), fontsize=12, color=TEXT)
     fig.tight_layout()
     fig.savefig(path, dpi=130)
     plt.close(fig)
 
 
-def plot_sample_efficiency(runs: list[Run], colors: dict, path: Path) -> None:
+def plot_sample_efficiency(groups: list[Group], colors: dict, path: Path) -> None:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5))
-    for r in runs:
-        steps, vals = r.series("Train/mean_reward")
-        if steps:
-            ax1.plot(r.env_steps(steps), smooth(vals), color=colors[r.name], linewidth=2, label=r.label)
-        t, tv = r.series("Train/mean_reward/time")
-        if t:
-            ax2.plot([s / 60 for s in t], smooth(tv), color=colors[r.name], linewidth=2, label=r.label)
+    for g in groups:
+        c = g.curve("Train/mean_reward")
+        if c:
+            plot_band(ax1, g.env_steps(c[0]), c, colors[g.num_envs], g.label)
+        # wall-clock: seeds have different timestamps, so draw each seed as its own thin line
+        for i, r in enumerate(g.runs):
+            t, tv = r.series("Train/mean_reward/time")
+            if t:
+                ax2.plot(np.asarray(t) / 60, smooth(tv), color=colors[g.num_envs], linewidth=1.6,
+                         alpha=0.9, label=g.label if i == 0 else None)
     ax1.set_xscale("log")
     ax1.xaxis.set_major_formatter(FuncFormatter(steps_fmt))
     style(ax1, "Reward vs experience collected", "environment steps (log scale)", "mean episode reward")
-    style(ax2, "Reward vs wall-clock time (one laptop GPU)", "minutes", "mean episode reward")
-    ax1.legend(frameon=False, fontsize=9, labelcolor=TEXT, loc="upper left")
+    style(ax2, "Reward vs wall-clock time (one laptop GPU, one line per seed)", "minutes", "mean episode reward")
+    legend(ax1, loc="upper left")
     fig.tight_layout()
     fig.savefig(path, dpi=130)
     plt.close(fig)
 
 
-def plot_scaling(runs: list[Run], colors: dict, path: Path) -> None:
-    xs = [r.num_envs for r in runs]
-    reward = [r.final("Train/mean_reward") for r in runs]
-    falls = [100 * (r.final("Episode_Termination/base_contact") or 0) for r in runs]
-    walk = [r.first_walking_iteration() for r in runs]
-    cols = [colors[r.name] for r in runs]
+def plot_scaling(groups: list[Group], colors: dict, path: Path) -> None:
+    xs = [g.num_envs for g in groups]
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.8))
 
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4.6))
     panels = [
-        (axes[0], reward, "Final mean reward", "reward (last 10 iterations)", "{:.1f}"),
-        (axes[1], falls, "Final fall rate", "% of episodes ending in a fall", "{:.0f}%"),
+        (axes[0], "Train/mean_reward", 1.0, "Final mean reward", "reward (last 10 iterations)", "{:.1f}"),
+        (axes[1], "Episode_Termination/base_contact", 100.0, "Final fall rate", "% of episodes ending in a fall",
+         "{:.0f}%"),
     ]
-    for ax, ys, title, ylabel, fmt in panels:
-        ax.plot(xs, ys, color="#bbbbbb", linewidth=2, zorder=1)
-        ax.scatter(xs, ys, s=70, c=cols, edgecolors="white", linewidths=2, zorder=2)
-        for x, y in zip(xs, ys):
-            ax.annotate(fmt.format(y), (x, y), textcoords="offset points", xytext=(0, 9),
-                        ha="center", fontsize=9, color=TEXT)
+    for ax, tag, scale, title, ylabel, fmt in panels:
+        means = []
+        for g in groups:
+            vals = [scale * v for v in g.finals(tag)]
+            m, _ = mean_std(vals)
+            means.append(m)
+            col = colors[g.num_envs]
+            # individual seeds, jittered slightly in log space so they do not overlap
+            jitter = np.linspace(-0.06, 0.06, len(vals)) if len(vals) > 1 else [0.0]
+            ax.scatter([g.num_envs * 2**j for j in jitter], vals, s=22, color=col, alpha=0.55, zorder=2,
+                       edgecolors="none")
+            if len(vals) > 1:
+                ax.vlines(g.num_envs, min(vals), max(vals), color=col, linewidth=1.5, zorder=2)
+        ax.plot(xs, means, color=MUTED, linewidth=2, zorder=1)
+        ax.scatter(xs, means, s=70, c=[colors[x] for x in xs], edgecolors="white", linewidths=2, zorder=3)
+        for x, m in zip(xs, means):
+            ax.annotate(fmt.format(m), (x, m), textcoords="offset points", xytext=(10, 6), fontsize=9, color=TEXT)
         style(ax, title, "parallel robots (log scale)", ylabel)
-
-    ax = axes[2]
-    for i, (x, w) in enumerate(zip(xs, walk)):
-        if w is None:
-            ax.bar(i, 500, color="none", edgecolor="#bbbbbb", hatch="//", linewidth=1)
-            ax.text(i, 510, "never\n(in 500)", ha="center", va="bottom", fontsize=9, color=TEXT)
-        else:
-            ax.bar(i, w, color=cols[i], width=0.7)
-            ax.text(i, w + 10, f"{w}", ha="center", va="bottom", fontsize=9, color=TEXT)
-    ax.set_xticks(range(len(xs)), [f"{x:,}" for x in xs])
-    ax.set_ylim(0, 620)
-    style(ax, f"Iterations until it stops falling", "parallel robots",
-          f"first iteration with episode length ≥ {WALK_EPISODE_LEN}")
-
-    for ax in axes[:2]:
         ax.set_xscale("log", base=2)
         ax.xaxis.set_major_locator(FixedLocator(xs))
         ax.xaxis.set_minor_locator(NullLocator())
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _p: f"{int(v):,}"))
     axes[1].set_ylim(-8, 112)
-    fig.suptitle("Scaling the number of parallel robots (500 PPO iterations each)", fontsize=13, color=TEXT)
+
+    ax = axes[2]
+    for i, g in enumerate(groups):
+        walks = [r.first_walking_iteration() for r in g.runs]
+        ok = [w for w in walks if w is not None]
+        col = colors[g.num_envs]
+        if not ok:
+            ax.bar(i, ITERATIONS, color="none", edgecolor=MUTED, hatch="//", linewidth=1, width=0.7)
+            ax.text(i, ITERATIONS + 10, f"never\n(0/{len(walks)})", ha="center", va="bottom", fontsize=9, color=TEXT)
+            continue
+        m = statistics.fmean(ok)
+        ax.bar(i, m, color=col, width=0.7)
+        jitter = np.linspace(-0.18, 0.18, len(ok)) if len(ok) > 1 else [0.0]
+        ax.scatter([i + j for j in jitter], ok, s=18, color="white", edgecolors=TEXT, linewidths=0.8, zorder=3)
+        note = f"{m:.0f}" + (f"\n({len(ok)}/{len(walks)} walk)" if len(ok) < len(walks) else "")
+        ax.text(i, max(ok) + 10, note, ha="center", va="bottom", fontsize=9, color=TEXT)
+    ax.set_xticks(range(len(xs)), [f"{x:,}" for x in xs])
+    ax.set_ylim(0, 620)
+    style(ax, "Iterations until it stops falling", "parallel robots",
+          f"first iteration with episode length ≥ {WALK_EPISODE_LEN}")
+
+    n_seeds = max(len(g.runs) for g in groups)
+    sub = f" (500 PPO iterations, {n_seeds} seeds: small dots = seeds, big dots / bars = mean)" if n_seeds > 1 \
+        else " (500 PPO iterations each)"
+    fig.suptitle("Scaling the number of parallel robots" + sub, fontsize=12, color=TEXT)
     fig.tight_layout()
     fig.savefig(path, dpi=130)
     plt.close(fig)
@@ -229,7 +298,7 @@ def plot_reward_terms(r: Run, path: Path) -> None:
         steps, vals = r.series(tag)
         ax.plot(steps, smooth(vals), label=tag[len(REWARD_PREFIX):], linewidth=1.5)
     ax.axhline(0, color="#999999", linewidth=0.8)
-    style(ax, f"{r.label}: reward terms per episode", "PPO iteration", "reward")
+    style(ax, f"{r.num_envs:,} robots (seed {r.seed}): reward terms per episode", "PPO iteration", "reward")
     ax.legend(fontsize=8, ncol=2, loc="best", frameon=False)
     fig.tight_layout()
     fig.savefig(path, dpi=130)
@@ -239,25 +308,51 @@ def plot_reward_terms(r: Run, path: Path) -> None:
 # ---------------------------------------------------------------- summary
 
 
-def write_summary(runs: list[Run], path: Path) -> str:
-    header = "| Robots | Env steps | Mean reward | Episode length | Fall rate | Stops falling at | Steps/s | Train time |"
-    lines = [header, "|---:|---:|---:|---:|---:|---:|---:|---:|"]
-    for r in runs:
-        it = r.series("Train/mean_reward")[0]
-        total = r.env_steps(it)[-1] if it else 0
-        rew = r.final("Train/mean_reward")
-        ep = r.final("Train/mean_episode_length")
-        fall = r.final("Episode_Termination/base_contact")
-        fps = r.final("Perf/total_fps")
-        walk = r.first_walking_iteration()
-        mins = r.wall_minutes()
+def fmt_ms(values: list[float], spec: str, scale: float = 1.0) -> str:
+    vals = [scale * v for v in values]
+    m, s = mean_std(vals)
+    if np.isnan(m):
+        return "n/a"
+    return f"{m:{spec}}" + (f" ± {s:{spec}}" if len(vals) > 1 else "")
+
+
+def write_summary(groups: list[Group], path: Path) -> str:
+    lines = [
+        "## By number of robots (mean ± std over seeds)",
+        "",
+        "| Robots | Seeds | Env steps | Mean reward | Episode length | Fall rate (%) | Stops falling at | Train time (min) |",
+        "|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for g in groups:
+        walks = [r.first_walking_iteration() for r in g.runs]
+        ok = [w for w in walks if w is not None]
+        walk = "never" if not ok else fmt_ms(ok, ".0f") + ("" if len(ok) == len(walks) else f" ({len(ok)}/{len(walks)})")
+        mins = [m for m in (r.wall_minutes() for r in g.runs) if m is not None]
         lines.append(
-            f"| {r.num_envs:,} | {steps_fmt(total)} | {rew:.1f} | {ep:.0f} | {100 * fall:.0f}% | "
-            f"{'never' if walk is None else f'iter {walk}'} | {fps:,.0f} | "
-            f"{'n/a' if mins is None else f'{mins:.1f} min'} |"
+            f"| {g.num_envs:,} | {len(g.runs)} | {steps_fmt(g.env_steps([ITERATIONS - 1])[0])} | "
+            f"{fmt_ms(g.finals('Train/mean_reward'), '.1f')} | "
+            f"{fmt_ms(g.finals('Train/mean_episode_length'), '.0f')} | "
+            f"{fmt_ms(g.finals('Episode_Termination/base_contact'), '.0f', 100)} | "
+            f"{walk} | {fmt_ms(mins, '.1f')} |"
         )
+    lines += [
+        "",
+        "## Individual runs",
+        "",
+        "| Run | Robots | Seed | Mean reward | Episode length | Fall rate | Stops falling at | Steps/s |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for g in groups:
+        for r in g.runs:
+            walk = r.first_walking_iteration()
+            lines.append(
+                f"| {r.name} | {r.num_envs:,} | {r.seed} | {r.final('Train/mean_reward'):.1f} | "
+                f"{r.final('Train/mean_episode_length'):.0f} | "
+                f"{100 * r.final('Episode_Termination/base_contact'):.0f}% | "
+                f"{'never' if walk is None else walk} | {r.final('Perf/total_fps'):,.0f} |"
+            )
     text = (
-        "Averages over the last 10 of 500 PPO iterations. \"Stops falling at\" = first iteration where the "
+        f"Averages over the last 10 of {ITERATIONS} PPO iterations. \"Stops falling at\" = first iteration where the "
         f"smoothed mean episode length reaches {WALK_EPISODE_LEN} of 1000 steps.\n\n" + "\n".join(lines) + "\n"
     )
     path.write_text(text, encoding="utf-8")
@@ -270,27 +365,32 @@ def main() -> int:
     args = p.parse_args()
 
     names = args.runs or [d.name for d in CHECKPOINTS_DIR.iterdir() if d.is_dir()]
-    runs = []
-    for name in names:
+    runs: list[Run] = []
+    for name in sorted(names):
         run_dir = CHECKPOINTS_DIR / name
         if not any(run_dir.glob("events.out.tfevents.*")):
             print(f"[SKIP] {name}: no TensorBoard events")
             continue
         runs.append(Run(name, run_dir))
-        print(f"[LOAD] {name}: {runs[-1].num_envs} robots, {len(runs[-1].data)} metrics")
+        print(f"[LOAD] {name}: {runs[-1].num_envs} robots, seed {runs[-1].seed}")
     if not runs:
         sys.exit("[ERROR] No runs with TensorBoard data found.")
-    runs.sort(key=lambda r: r.num_envs)
-    colors = colors_for(runs)
+
+    by_envs: dict[int, list[Run]] = {}
+    for r in runs:
+        by_envs.setdefault(r.num_envs, []).append(r)
+    groups = [Group(n, rs) for n, rs in sorted(by_envs.items())]
+    colors = colors_for(groups)
 
     RESULTS_DIR.mkdir(exist_ok=True)
-    plot_comparison(runs, colors, RESULTS_DIR / "comparison.png")
-    plot_sample_efficiency(runs, colors, RESULTS_DIR / "sample_efficiency.png")
-    if len(runs) >= 2:
-        plot_scaling(runs, colors, RESULTS_DIR / "scaling.png")
+    plot_comparison(groups, colors, RESULTS_DIR / "comparison.png")
+    plot_sample_efficiency(groups, colors, RESULTS_DIR / "sample_efficiency.png")
+    if len(groups) >= 2:
+        plot_scaling(groups, colors, RESULTS_DIR / "scaling.png")
     for r in runs:
-        plot_reward_terms(r, RESULTS_DIR / f"reward_terms_{r.name}.png")
-    print(write_summary(runs, RESULTS_DIR / "summary.md"))
+        if r.seed == 42:
+            plot_reward_terms(r, RESULTS_DIR / f"reward_terms_{r.name}.png")
+    print(write_summary(groups, RESULTS_DIR / "summary.md"))
     print(f"[DONE] Plots saved to {RESULTS_DIR}")
     return 0
 

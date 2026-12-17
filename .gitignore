@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Raw Isaac Lab console logs (large, full of ANSI codes); metrics live in the TensorBoard files
+logs/
+*.log
+
+# Isaac Lab run artifacts that are not useful in the repo
+checkpoints/*/git/
+checkpoints/*/videos/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini
+.DS_Store

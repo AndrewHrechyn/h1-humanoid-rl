@@ -102,3 +102,7 @@ The exported policy (`checkpoints/run_4096_envs/exported/policy.onnx`) is a plai
 - J. Schulman et al. *Proximal Policy Optimization Algorithms.* 2017.
 
 This project contributes the experiment design, the wrapper scripts (`train.py`, `play.py`), the analysis (`plot_results.py`) and the results.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). The files in `configs/` are copies from Isaac Lab and remain under their original BSD-3-Clause license (see the headers in those files).

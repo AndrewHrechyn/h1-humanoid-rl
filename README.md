@@ -1,6 +1,8 @@
 # H1 Humanoid Locomotion with Massively Parallel RL
 
-Training a **Unitree H1** humanoid to walk and follow velocity commands in **NVIDIA Isaac Lab**, using **PPO** ([rsl_rl](https://github.com/leggedrobotics/rsl_rl)), and an experiment on how the **number of parallel simulated robots** decides whether the policy learns at all. A second experiment tests how **domain randomization** makes the policy robust to slippery floors, pushes, weak motors and control delay.
+Training a **Unitree H1** humanoid to walk and follow velocity commands in **NVIDIA Isaac Lab**, using **PPO** ([rsl_rl](https://github.com/leggedrobotics/rsl_rl)), and an experiment on how the **number of parallel simulated robots** decides whether the policy learns at all. A second experiment tests how **domain randomization** makes the policy robust to slippery floors, pushes, weak motors and control delay. The trained policies also run in **plain MuJoCo**, without Isaac Lab or a GPU.
+
+**Trained models:** [huggingface.co/Hre4ka/h1-humanoid-rl](https://huggingface.co/Hre4ka/h1-humanoid-rl)
 
 ![H1 walking](videos/demo.gif)
 
@@ -76,6 +78,22 @@ Robots that fall within one 20 s episode, % (512 robots per policy, mean ± std 
 
 **Friction in this simulator:** contact friction is the *maximum* of the foot and ground values, so with the stock ground friction of 1.0 any foot friction below 1.0 has no effect. The DR tasks and the test lower the ground friction to 0.05 so that the foot value decides.
 
+## Sim-to-sim: the policy in plain MuJoCo
+
+A policy can learn quirks of the simulator it was trained in. As a check, [`play_mujoco.py`](play_mujoco.py) runs the exported ONNX network in plain MuJoCo with a different H1 model (Unitree's, from MuJoCo Menagerie), which has other foot contact shapes, lower motor torque limits and extra joint damping. Nothing was retrained.
+
+Falls, % of 20 episodes of 20 s per policy with random walking commands and no pushes, mean over 3 seeds ([per seed](results/mujoco.md)):
+
+| Condition | Baseline | DR | DR + delay |
+|---|---:|---:|---:|
+| Nominal | 3 | 2 | 0 |
+| Slippery floor (μ 0.3) | 7 | 0 | 3 |
+| Delay 20 ms | 0 | 0 | 0 |
+| Delay 40 ms | 68 | 72 | **0** |
+| Delay 60 ms | 100 | 100 | **0** |
+
+All policies walk in the second simulator, and the main result holds there too: only the policies trained with delay survive 40 ms and more. Differences of a few percent are 1–4 falls out of 60 and mean nothing. Isaac Lab uses MuJoCo-Warp physics here, so the two simulators are related: this tests the export, the control loop and another robot model rather than entirely different physics.
+
 ## Task
 
 | | |
@@ -91,6 +109,20 @@ Main reward terms ([`configs/flat_env_cfg.py`](configs/flat_env_cfg.py) on top o
 
 **How the algorithm works, with every formula mapped to the line of code that implements it:** [`docs/math_explained.md`](docs/math_explained.md) (in Ukrainian).
 
+## Policy architecture
+
+<p align="center"><img src="assets/arch_policy.svg" width="100%" alt="H1 policy architecture: 69 observations, actor MLP 128-128-128-19, joint targets, PD motor control, and the critic used only in training"></p>
+<p align="center"><sub>Generated from the checkpoint's layer sizes by <code>scripts/make_arch_diagram.py</code>.</sub></p>
+
+## Trained models
+
+The final checkpoint, the ONNX policy and the training configs of the baseline, DR and DR + delay groups (3 seeds each) are on the Hugging Face Hub: **[huggingface.co/Hre4ka/h1-humanoid-rl](https://huggingface.co/Hre4ka/h1-humanoid-rl)**.
+
+```bash
+pip install -U huggingface_hub
+hf download Hre4ka/h1-humanoid-rl --include "run_*" --local-dir checkpoints
+```
+
 ## Repository layout
 
 ```
@@ -99,6 +131,9 @@ play.py             run a trained policy in a viewer, or record a video
 sweep.py            run the scaling sweep (several robot counts, one after another)
 plot_results.py     build comparison and scaling plots and a summary table from TensorBoard logs
 eval_robustness.py  test the trained policies under changed friction, mass, motor gains, pushes and delay
+play_mujoco.py      run an exported policy in plain MuJoCo (viewer, video or headless)
+export_onnx.py      export a checkpoint to ONNX without starting Isaac Lab
+eval_mujoco.py      count falls of all policies in plain MuJoCo
 h1_tasks/           this project's tasks: domain randomization, with and without control delay
 common.py           shared paths and helpers
 checkpoints/
@@ -107,10 +142,12 @@ checkpoints/
   run_<N>_envs_s1/  the same robot counts with seed 1 (and _s2 with seed 2)
   run_4096_envs_dr*/  domain randomization and DR + delay (run_4096_envs_dr_delay*), 3 seeds each
 results/            comparison.png, scaling.png, sample_efficiency.png, reward_terms_*.png, summary.md,
-                    robustness_delay.* (all 3 groups), robustness.* (earlier test: baseline vs DR, no delay)
+                    robustness_delay.* (all 3 groups), robustness.* (earlier test: baseline vs DR, no delay),
+                    mujoco.md (test in plain MuJoCo)
+assets/             architecture diagram, H1 model for MuJoCo (BSD-3, © Unitree Robotics)
 videos/             recorded rollouts of the trained policy
 configs/            the Isaac Lab task and PPO configs used (copied for reference, BSD-3, © Isaac Lab Project Developers)
-scripts/            the original PowerShell launch scripts used for the two runs
+scripts/            make_arch_diagram.py and the original PowerShell launch scripts
 docs/               learning notes on RL for robotics (in Ukrainian)
 ```
 
@@ -154,9 +191,17 @@ python play.py --run run_4096_envs_dr_delay --task Isaac-Velocity-Flat-H1-DR-Del
 python eval_robustness.py --name robustness_delay
 ```
 
+**Without Isaac Lab:** any Python with `pip install mujoco onnxruntime numpy` can run the policy on the CPU.
+
+```bash
+python play_mujoco.py                       # arrow keys: speed and turning, space: stop
+python play_mujoco.py --delay_ms 40         # the baseline falls with a 40 ms motor delay...
+python play_mujoco.py --delay_ms 40 --run run_4096_envs_dr_delay    # ...the policy trained with delay walks on
+```
+
 On the first launch Omniverse Kit asks you to accept the NVIDIA Omniverse EULA (or set `OMNI_KIT_ACCEPT_EULA=YES`).
 
-The exported policy (`checkpoints/run_4096_envs/exported/policy.onnx`) is a plain MLP and can be run outside Isaac Lab, for example for sim-to-sim tests in MuJoCo.
+The exported policy (`checkpoints/run_4096_envs/exported/policy.onnx`) is a plain MLP. `export_onnx.py --run <run>` creates the same file for the other runs (needs `torch` and `onnx`).
 
 ## Next steps
 
@@ -167,17 +212,18 @@ The exported policy (`checkpoints/run_4096_envs/exported/policy.onnx`) is a plai
 - [ ] Find the threshold more precisely (384, 512, 768 robots) and check whether 256 robots learn with more iterations
 - [ ] Reward ablations: remove feet air time / action rate and compare the gait
 - [ ] Rough terrain (`Isaac-Velocity-Rough-H1`) and the Unitree G1
-- [ ] Sim-to-sim: run the ONNX policy in MuJoCo
+- [x] Sim-to-sim: run the ONNX policy in MuJoCo
 
 ## Credits
 
 - [Isaac Lab](https://github.com/isaac-sim/IsaacLab) provides the `Isaac-Velocity-Flat-H1` environment, the reward design and the training/play entry points (BSD-3-Clause). The files in `configs/` are unmodified copies, kept for reference.
+- [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) (commit `0b8773a`) provides the H1 model in `assets/unitree_h1/` (© Unitree Robotics, BSD-3-Clause, see its [LICENSE](assets/unitree_h1/LICENSE)).
 - [rsl_rl](https://github.com/leggedrobotics/rsl_rl) provides the PPO implementation.
 - N. Rudin, D. Hoeller, P. Reist, M. Hutter. *Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning.* CoRL 2021.
 - J. Schulman et al. *Proximal Policy Optimization Algorithms.* 2017.
 
-This project contributes the experiment design, the wrapper scripts (`train.py`, `play.py`, `sweep.py`), the domain randomization tasks (`h1_tasks/`), the analysis (`plot_results.py`, `eval_robustness.py`) and the results.
+This project contributes the experiment design, the wrapper scripts (`train.py`, `play.py`, `sweep.py`), the domain randomization tasks (`h1_tasks/`), the analysis (`plot_results.py`, `eval_robustness.py`), the MuJoCo transfer (`play_mujoco.py`, `eval_mujoco.py`) and the results.
 
 ## License
 
-The code in this repository is released under the [MIT License](LICENSE). The files in `configs/` are copies from Isaac Lab and remain under their original BSD-3-Clause license (see the headers in those files).
+The code in this repository is released under the [MIT License](LICENSE). The files in `configs/` are copies from Isaac Lab and remain under their original BSD-3-Clause license (see the headers in those files). The robot model in `assets/unitree_h1/` is under its own BSD-3-Clause license.

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="660" viewBox="0 0 1160 660" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="H1 policy architecture: actor network, motor control loop and PPO critic"><title>H1 policy architecture: actor network, motor control loop and PPO critic</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#666666"/></marker></defs><rect width="100%" height="100%" fill="#ffffff" rx="10"/>
+<text x="24" y="34" text-anchor="start" font-size="18" font-weight="700" fill="#191919">H1 walking policy: an MLP with 44,435 parameters</text>
+<rect x="16" y="52" width="1128" height="330" rx="12" fill="none" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="28" y="72" text-anchor="start" font-size="12" font-weight="600" fill="#666666">Control loop of the robot: policy.onnx plus the motor controller (tested in simulation only)</text>
+<rect x="32" y="88" width="232" height="214" rx="8" fill="#e8f1fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="148.0" y="140.05" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">Observation: 69 numbers</text>
+<text x="148.0" y="157.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">pelvis linear velocity · 3</text>
+<text x="148.0" y="174.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">pelvis angular velocity · 3</text>
+<text x="148.0" y="191.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">gravity direction · 3</text>
+<text x="148.0" y="208.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">command: vx, vy, turn rate · 3</text>
+<text x="148.0" y="225.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">joint angles − default pose · 19</text>
+<text x="148.0" y="242.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">joint velocities · 19</text>
+<text x="148.0" y="259.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">previous action · 19</text>
+<rect x="292" y="112" width="422" height="166" rx="12" fill="none" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="304" y="132" text-anchor="start" font-size="12" font-weight="600" fill="#666666">Actor MLP, 50 times per second</text>
+<rect x="308" y="172" width="88" height="68" rx="8" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="352.0" y="202.05" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">Linear 128</text>
+<text x="352.0" y="219.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">ELU</text>
+<rect x="408" y="172" width="88" height="68" rx="8" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="452.0" y="202.05" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">Linear 128</text>
+<text x="452.0" y="219.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">ELU</text>
+<path d="M396,206 L406,206" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="508" y="172" width="88" height="68" rx="8" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="552.0" y="202.05" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">Linear 128</text>
+<text x="552.0" y="219.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">ELU</text>
+<path d="M496,206 L506,206" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="608" y="172" width="90" height="68" rx="8" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="653.0" y="202.05" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">Linear 19</text>
+<text x="653.0" y="219.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">no activation</text>
+<path d="M596,206 L606,206" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M264,206 L306,206" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="742" y="158" width="172" height="96" rx="8" fill="#fdeee6" stroke="#f47230" stroke-width="1.5"/>
+<text x="828.0" y="185.05" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">Joint targets</text>
+<text x="828.0" y="202.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">19 angles, rad</text>
+<text x="828.0" y="219.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">default pose</text>
+<text x="828.0" y="236.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">+ 0.5 × action</text>
+<path d="M698,206 L740,206" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="942" y="158" width="186" height="96" rx="8" fill="#e3f5f1" stroke="#00a888" stroke-width="1.5"/>
+<text x="1035.0" y="185.05" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">PD motor control</text>
+<text x="1035.0" y="202.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">every physics step</text>
+<text x="1035.0" y="219.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">τ = kp · (target − q)</text>
+<text x="1035.0" y="236.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">− kd · q̇</text>
+<path d="M914,206 L940,206" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1035,254 L1035,352 L148,352 L148,304" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="590" y="342" text-anchor="middle" font-size="12.5" font-weight="400" fill="#666666">the robot moves, sensors give the next observation</text>
+<path d="M728,206 L728,322 L206,322 L206,304" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="5,4"/>
+<text x="590" y="314" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">the action is fed back as an input</text>
+<rect x="16" y="398" width="1128" height="246" rx="12" fill="none" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="28" y="418" text-anchor="start" font-size="12" font-weight="600" fill="#666666">Only during training (PPO)</text>
+<rect x="32" y="434" width="232" height="76" rx="8" fill="#e8f1fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="148.0" y="468.05" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">Same observation</text>
+<text x="148.0" y="485.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">+ noise on the sensor values</text>
+<rect x="306" y="434" width="408" height="76" rx="8" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="510.0" y="468.05" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">Critic MLP</text>
+<text x="510.0" y="485.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">69 → 128 → 128 → 128 → 1, ELU · 42,113 parameters</text>
+<rect x="742" y="434" width="386" height="76" rx="8" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="935.0" y="468.05" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">Value V(s)</text>
+<text x="935.0" y="485.05" text-anchor="middle" font-size="12" font-weight="400" fill="#666666">expected future reward, baseline for GAE (λ 0.95)</text>
+<path d="M264,472 L304,472" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M714,472 L740,472" fill="none" stroke="#666666" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="32" y="528" width="1096" height="100" rx="8" fill="#f4f4f2" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="580.0" y="582.55" text-anchor="middle" font-size="13" font-weight="600" fill="#191919"></text>
+<text x="52" y="554" text-anchor="start" font-size="13" font-weight="600" fill="#191919">Exploration</text>
+<text x="150" y="554" text-anchor="start" font-size="12.5" font-weight="400" fill="#666666">actions are sampled from a Gaussian: mean = actor output, one learned σ per joint. On the robot only the mean is used.</text>
+<text x="52" y="582" text-anchor="start" font-size="13" font-weight="600" fill="#191919">Update</text>
+<text x="150" y="582" text-anchor="start" font-size="12.5" font-weight="400" fill="#666666">24 steps from each of 4,096 robots → 5 epochs × 4 mini-batches · clip 0.2 · γ 0.99 · entropy 0.01 · adaptive learning rate (KL 0.01)</text>
+<text x="52" y="610" text-anchor="start" font-size="13" font-weight="600" fill="#191919">Delay variant</text>
+<text x="150" y="610" text-anchor="start" font-size="12.5" font-weight="400" fill="#666666">joint targets reach the motors 0–40 ms late; the network is the same and is not told the delay</text>
+</svg>

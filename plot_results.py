@@ -12,13 +12,14 @@ Outputs in ./results:
     summary.md              per-group table (mean ± std over seeds) and per-run table
 
 Examples:
-    python plot_results.py                               # all runs
+    python plot_results.py                               # all runs of the standard task
     python plot_results.py --runs run_64_envs run_4096_envs
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import statistics
 import sys
@@ -32,7 +33,7 @@ import numpy as np  # noqa: E402
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator  # noqa: E402
 from tensorboard.backend.event_processing.event_accumulator import EventAccumulator  # noqa: E402
 
-from common import CHECKPOINTS_DIR, RESULTS_DIR  # noqa: E402
+from common import CHECKPOINTS_DIR, DEFAULT_TASK, RESULTS_DIR  # noqa: E402
 
 # Ordinal blue ramp (light = few robots, dark = many). Light end kept >= 2:1 contrast on white.
 RAMP = ["#84b9f3", "#519ced", "#338ced", "#257de0", "#2370cd", "#1b64be", "#1757ac", "#0f4a96", "#0e3d7e"]
@@ -60,6 +61,12 @@ def read_int(path: Path, pattern: str) -> int | None:
         return None
     m = re.search(pattern, path.read_text(encoding="utf-8", errors="ignore"), re.MULTILINE)
     return int(m.group(1)) if m else None
+
+
+def is_scaling_run(run_dir: Path) -> bool:
+    """Runs of other tasks (e.g. domain randomization) must not be averaged into the scaling experiment."""
+    manifest = run_dir / "run.json"
+    return not manifest.is_file() or json.loads(manifest.read_text(encoding="utf-8")).get("task") == DEFAULT_TASK
 
 
 def smooth(values, weight: float = 0.9) -> np.ndarray:
@@ -361,10 +368,10 @@ def write_summary(groups: list[Group], path: Path) -> str:
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--runs", nargs="*", help="run folders under ./checkpoints (default: all)")
+    p.add_argument("--runs", nargs="*", help="run folders under ./checkpoints (default: all of the standard task)")
     args = p.parse_args()
 
-    names = args.runs or [d.name for d in CHECKPOINTS_DIR.iterdir() if d.is_dir()]
+    names = args.runs or [d.name for d in CHECKPOINTS_DIR.iterdir() if d.is_dir() and is_scaling_run(d)]
     runs: list[Run] = []
     for name in sorted(names):
         run_dir = CHECKPOINTS_DIR / name

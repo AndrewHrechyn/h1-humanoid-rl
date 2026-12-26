@@ -14,6 +14,7 @@ VIDEOS_DIR = PROJECT_DIR / "videos"
 RESULTS_DIR = PROJECT_DIR / "results"
 
 DEFAULT_TASK = "Isaac-Velocity-Flat-H1"
+PROJECT_TASKS = ("Isaac-Velocity-Flat-H1-DR", "Isaac-Velocity-Flat-H1-DR-Delay")  # registered by h1_tasks
 DEFAULT_ISAACLAB = os.environ.get("ISAACLAB_PATH", r"C:\isaac\IsaacLab")
 
 
@@ -40,7 +41,18 @@ def latest_model(run_dir: Path) -> Path:
     return max(models)[1]
 
 
+def task_args(task: str) -> list[str]:
+    """Extra Isaac Lab arguments that register this project's own tasks."""
+    return ["--external_callback", "h1_tasks.register"] if task in PROJECT_TASKS else []
+
+
+def task_env() -> dict[str, str]:
+    """Process environment in which Isaac Lab can import h1_tasks."""
+    paths = [str(PROJECT_DIR), os.environ.get("PYTHONPATH", "")]
+    return {**os.environ, "PYTHONPATH": os.pathsep.join(p for p in paths if p)}
+
+
 def run(cmd: list[str], cwd: Path) -> int:
     """Run a command, streaming its output, and return the exit code."""
     print("[RUN]", " ".join(str(c) for c in cmd), flush=True)
-    return subprocess.call([str(c) for c in cmd], cwd=str(cwd))
+    return subprocess.call([str(c) for c in cmd], cwd=str(cwd), env=task_env())

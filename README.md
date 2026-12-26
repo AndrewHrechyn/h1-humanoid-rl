@@ -1,6 +1,6 @@
 # H1 Humanoid Locomotion with Massively Parallel RL
 
-Training a **Unitree H1** humanoid to walk and follow velocity commands in **NVIDIA Isaac Lab**, using **PPO** ([rsl_rl](https://github.com/leggedrobotics/rsl_rl)), and an experiment on how the **number of parallel simulated robots** decides whether the policy learns at all.
+Training a **Unitree H1** humanoid to walk and follow velocity commands in **NVIDIA Isaac Lab**, using **PPO** ([rsl_rl](https://github.com/leggedrobotics/rsl_rl)), and an experiment on how the **number of parallel simulated robots** decides whether the policy learns at all. A second experiment tests how **domain randomization** makes the policy robust to slippery floors, pushes, weak motors and control delay.
 
 ![H1 walking](videos/demo.gif)
 
@@ -40,6 +40,42 @@ Same task, same hyperparameters, same 500 PPO iterations. The only thing that ch
 
 Why this happens, in terms of the PPO math (gradient variance, GAE, clipping): see section 15 of [`docs/math_explained.md`](docs/math_explained.md).
 
+## Domain randomization
+
+The policies above were trained and scored in almost the same simulation. Here the 4096-robot setup is trained again with the physics varied between robots, and all policies are then tested under conditions they may not have seen. Three groups, 3 seeds each, 500 iterations, same rewards, observations and PPO settings:
+
+| Group | Task | What varies in training |
+|---|---|---|
+| Baseline | `Isaac-Velocity-Flat-H1` | stock task: torso mass ×0.8–1.25, observation noise, pushes up to 0.5 m/s |
+| Domain randomization (DR) | `Isaac-Velocity-Flat-H1-DR` | also foot friction 0.3–1.25, torso centre of mass (±5 cm forward/back, ±3 cm sideways and vertically), motor gains ×0.8–1.2, pushes up to 1.0 m/s and more often |
+| DR + delay | `Isaac-Velocity-Flat-H1-DR-Delay` | also a motor command delay of 0–40 ms, constant within an episode; the policy does not observe it |
+
+![Robustness](results/robustness_delay.png)
+
+Robots that fall within one 20 s episode, % (512 robots per policy, mean ± std over seeds):
+
+| Test condition | Baseline | DR | DR + delay |
+|---|---:|---:|---:|
+| Nominal | 0.5 ± 0.1 | 0.0 ± 0.0 | 0.1 ± 0.1 |
+| Slippery floor (μ 0.3) | 28.8 ± 5.6 | 5.1 ± 0.5 | 3.0 ± 0.8 |
+| Ice (μ 0.15)* | 99.4 ± 0.3 | 89.6 ± 3.6 | 87.8 ± 3.0 |
+| Torso mass ×1.5* | 1.0 ± 0.6 | 0.1 ± 0.1 | 1.0 ± 1.3 |
+| Motor gains ×0.7* | 5.6 ± 3.8 | **0.3 ± 0.1** | 7.3 ± 5.3 |
+| Pushes 1.5 m/s* | 51.1 ± 5.2 | **0.8 ± 1.0** | 2.7 ± 2.1 |
+| Combined (moderate, no delay) | 49.4 ± 2.1 | 16.7 ± 2.5 | **7.2 ± 1.2** |
+| Delay 20 ms | 2.7 ± 1.4 | 0.2 ± 0.2 | 0.1 ± 0.1 |
+| Delay 40 ms | 98.5 ± 2.1 | 93.8 ± 6.4 | **0.1 ± 0.1** |
+| Delay 60 ms* | 100.0 ± 0.0 | 100.0 ± 0.0 | **0.7 ± 0.8** |
+
+*\* Outside the training range of every group. Delays were trained only by DR + delay. Speed errors are in [`results/robustness_delay.md`](results/robustness_delay.md).*
+
+1. **Randomization makes the policy much more robust at no cost in nominal accuracy:** falls under strong pushes drop from 51 % to 1 %, while the nominal speed error stays the same (0.060–0.065 m/s in all groups).
+2. **Delay has to be trained explicitly.** A 40 ms delay topples nearly every baseline and DR robot. Training with 0–40 ms fixes that and carries over to 60 ms.
+3. **Delay training has a price:** the policy stops falling later (iteration ~135, against ~109 for DR and ~99 for the baseline), and with weak motors it falls more often than plain DR, with a large spread between seeds. Longer training might close this gap; that is not tested.
+4. **Not solved or not known:** ice defeats every policy, and the contribution of each randomized parameter was not measured separately.
+
+**Friction in this simulator:** contact friction is the *maximum* of the foot and ground values, so with the stock ground friction of 1.0 any foot friction below 1.0 has no effect. The DR tasks and the test lower the ground friction to 0.05 so that the foot value decides.
+
 ## Task
 
 | | |
@@ -62,12 +98,16 @@ train.py            train a policy and copy the run into checkpoints/
 play.py             run a trained policy in a viewer, or record a video
 sweep.py            run the scaling sweep (several robot counts, one after another)
 plot_results.py     build comparison and scaling plots and a summary table from TensorBoard logs
+eval_robustness.py  test the trained policies under changed friction, mass, motor gains, pushes and delay
+h1_tasks/           this project's tasks: domain randomization, with and without control delay
 common.py           shared paths and helpers
 checkpoints/
   run_4096_envs/    model_*.pt every 50 iterations, exported/policy.{pt,onnx}, params/, TensorBoard events
   run_<N>_envs/     the other robot counts (64, 256, 1024, 2048), seed 42
   run_<N>_envs_s1/  the same robot counts with seed 1 (and _s2 with seed 2)
-results/            comparison.png, scaling.png, sample_efficiency.png, reward_terms_*.png, summary.md
+  run_4096_envs_dr*/  domain randomization and DR + delay (run_4096_envs_dr_delay*), 3 seeds each
+results/            comparison.png, scaling.png, sample_efficiency.png, reward_terms_*.png, summary.md,
+                    robustness_delay.* (all 3 groups), robustness.* (earlier test: baseline vs DR, no delay)
 videos/             recorded rollouts of the trained policy
 configs/            the Isaac Lab task and PPO configs used (copied for reference, BSD-3, © Isaac Lab Project Developers)
 scripts/            the original PowerShell launch scripts used for the two runs
@@ -102,6 +142,16 @@ python play.py --video --video_length 1000
 # Reproduce the whole scaling sweep: 5 robot counts × 3 seeds (about 80 min), then rebuild the plots
 python sweep.py --envs 64 256 1024 2048 4096 --seeds 42 1 2
 python plot_results.py
+
+# Train with domain randomization and control delay (repeat with --seed 1 / 2 and names ending in _s1 / _s2)
+python train.py --task Isaac-Velocity-Flat-H1-DR --name run_4096_envs_dr
+python train.py --task Isaac-Velocity-Flat-H1-DR-Delay --name run_4096_envs_dr_delay
+
+# Watch the DR + delay policy with the delay switched on
+python play.py --run run_4096_envs_dr_delay --task Isaac-Velocity-Flat-H1-DR-Delay
+
+# Repeat the robustness test (about 5 min)
+python eval_robustness.py --name robustness_delay
 ```
 
 On the first launch Omniverse Kit asks you to accept the NVIDIA Omniverse EULA (or set `OMNI_KIT_ACCEPT_EULA=YES`).
@@ -112,6 +162,8 @@ The exported policy (`checkpoints/run_4096_envs/exported/policy.onnx`) is a plai
 
 - [x] Scaling sweep: 64 / 256 / 1024 / 2048 / 4096 robots
 - [x] Repeat the sweep with 3 seeds and plot the spread
+- [x] Domain randomization and control delay, with a robustness test
+- [ ] Train DR and DR + delay longer; measure each randomized parameter separately
 - [ ] Find the threshold more precisely (384, 512, 768 robots) and check whether 256 robots learn with more iterations
 - [ ] Reward ablations: remove feet air time / action rate and compare the gait
 - [ ] Rough terrain (`Isaac-Velocity-Rough-H1`) and the Unitree G1
@@ -124,7 +176,7 @@ The exported policy (`checkpoints/run_4096_envs/exported/policy.onnx`) is a plai
 - N. Rudin, D. Hoeller, P. Reist, M. Hutter. *Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning.* CoRL 2021.
 - J. Schulman et al. *Proximal Policy Optimization Algorithms.* 2017.
 
-This project contributes the experiment design, the wrapper scripts (`train.py`, `play.py`, `sweep.py`), the analysis (`plot_results.py`) and the results.
+This project contributes the experiment design, the wrapper scripts (`train.py`, `play.py`, `sweep.py`), the domain randomization tasks (`h1_tasks/`), the analysis (`plot_results.py`, `eval_robustness.py`) and the results.
 
 ## License
 

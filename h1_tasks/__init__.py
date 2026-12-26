@@ -1,0 +1,32 @@
+"""Project tasks built on top of Isaac Lab, registered through its ``--external_callback`` hook."""
+
+from __future__ import annotations
+
+import sys
+
+import gymnasium as gym
+
+ENV_CFGS = {
+    "Isaac-Velocity-Flat-H1-DR": "H1FlatDREnvCfg",
+    "Isaac-Velocity-Flat-H1-DR-Delay": "H1FlatDRDelayEnvCfg",
+}
+
+
+def register() -> list[str]:
+    """Register the project tasks. Isaac Lab expects the arguments left for Hydra in return."""
+    for task, env_cfg in ENV_CFGS.items():
+        if task in gym.registry:
+            continue
+        gym.register(
+            id=task,
+            entry_point="isaaclab.envs:ManagerBasedRLEnv",
+            disable_env_checker=True,
+            kwargs={
+                "env_cfg_entry_point": f"{__name__}.flat_dr_env_cfg:{env_cfg}",
+                "rsl_rl_cfg_entry_point": (
+                    "isaaclab_tasks.core.velocity.config.h1.agents.rsl_rl_ppo_cfg:H1FlatPPORunnerCfg"
+                ),
+                "default_agent": "rsl_rl",
+            },
+        )
+    return sys.argv[1:]

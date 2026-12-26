@@ -1,0 +1,184 @@
+{
+  "nominal": {
+    "run_4096_envs": {
+      "fall_rate": 0.00390625,
+      "vel_error": 0.06152751296758652
+    },
+    "run_4096_envs_s1": {
+      "fall_rate": 0.009765625,
+      "vel_error": 0.06543872505426407
+    },
+    "run_4096_envs_s2": {
+      "fall_rate": 0.00390625,
+      "vel_error": 0.06653796136379242
+    },
+    "run_4096_envs_dr": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06492133438587189
+    },
+    "run_4096_envs_dr_s1": {
+      "fall_rate": 0.001953125,
+      "vel_error": 0.06387319415807724
+    },
+    "run_4096_envs_dr_s2": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06299959123134613
+    }
+  },
+  "slippery": {
+    "run_4096_envs": {
+      "fall_rate": 0.353515625,
+      "vel_error": 0.07765811681747437
+    },
+    "run_4096_envs_s1": {
+      "fall_rate": 0.251953125,
+      "vel_error": 0.07796694338321686
+    },
+    "run_4096_envs_s2": {
+      "fall_rate": 0.23046875,
+      "vel_error": 0.08143601566553116
+    },
+    "run_4096_envs_dr": {
+      "fall_rate": 0.04296875,
+      "vel_error": 0.06674757599830627
+    },
+    "run_4096_envs_dr_s1": {
+      "fall_rate": 0.056640625,
+      "vel_error": 0.06734119355678558
+    },
+    "run_4096_envs_dr_s2": {
+      "fall_rate": 0.0703125,
+      "vel_error": 0.0660385712981224
+    }
+  },
+  "ice": {
+    "run_4096_envs": {
+      "fall_rate": 0.998046875,
+      "vel_error": 0.37323594093322754
+    },
+    "run_4096_envs_s1": {
+      "fall_rate": 0.99609375,
+      "vel_error": 0.32269468903541565
+    },
+    "run_4096_envs_s2": {
+      "fall_rate": 0.99609375,
+      "vel_error": 0.37650516629219055
+    },
+    "run_4096_envs_dr": {
+      "fall_rate": 0.912109375,
+      "vel_error": 0.1608017235994339
+    },
+    "run_4096_envs_dr_s1": {
+      "fall_rate": 0.89453125,
+      "vel_error": 0.14512306451797485
+    },
+    "run_4096_envs_dr_s2": {
+      "fall_rate": 0.91796875,
+      "vel_error": 0.17010203003883362
+    }
+  },
+  "heavy": {
+    "run_4096_envs": {
+      "fall_rate": 0.005859375,
+      "vel_error": 0.07774268835783005
+    },
+    "run_4096_envs_s1": {
+      "fall_rate": 0.015625,
+      "vel_error": 0.08015894889831543
+    },
+    "run_4096_envs_s2": {
+      "fall_rate": 0.009765625,
+      "vel_error": 0.07357446104288101
+    },
+    "run_4096_envs_dr": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06901275366544724
+    },
+    "run_4096_envs_dr_s1": {
+      "fall_rate": 0.0,
+      "vel_error": 0.07056970149278641
+    },
+    "run_4096_envs_dr_s2": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06773383915424347
+    }
+  },
+  "weak": {
+    "run_4096_envs": {
+      "fall_rate": 0.041015625,
+      "vel_error": 0.08642038702964783
+    },
+    "run_4096_envs_s1": {
+      "fall_rate": 0.109375,
+      "vel_error": 0.0940878614783287
+    },
+    "run_4096_envs_s2": {
+      "fall_rate": 0.02734375,
+      "vel_error": 0.07568660378456116
+    },
+    "run_4096_envs_dr": {
+      "fall_rate": 0.0,
+      "vel_error": 0.07107895612716675
+    },
+    "run_4096_envs_dr_s1": {
+      "fall_rate": 0.0,
+      "vel_error": 0.07372558861970901
+    },
+    "run_4096_envs_dr_s2": {
+      "fall_rate": 0.001953125,
+      "vel_error": 0.06683185696601868
+    }
+  },
+  "pushes": {
+    "run_4096_envs": {
+      "fall_rate": 0.583984375,
+      "vel_error": 0.1326565444469452
+    },
+    "run_4096_envs_s1": {
+      "fall_rate": 0.5390625,
+      "vel_error": 0.13850794732570648
+    },
+    "run_4096_envs_s2": {
+      "fall_rate": 0.4765625,
+      "vel_error": 0.13453611731529236
+    },
+    "run_4096_envs_dr": {
+      "fall_rate": 0.001953125,
+      "vel_error": 0.1042991653084755
+    },
+    "run_4096_envs_dr_s1": {
+      "fall_rate": 0.005859375,
+      "vel_error": 0.10032929480075836
+    },
+    "run_4096_envs_dr_s2": {
+      "fall_rate": 0.01171875,
+      "vel_error": 0.0984085276722908
+    }
+  },
+  "combined": {
+    "run_4096_envs": {
+      "fall_rate": 0.513671875,
+      "vel_error": 0.12937502562999725
+    },
+    "run_4096_envs_s1": {
+      "fall_rate": 0.51171875,
+      "vel_error": 0.12612968683242798
+    },
+    "run_4096_envs_s2": {
+      "fall_rate": 0.466796875,
+      "vel_error": 0.12255064398050308
+    },
+    "run_4096_envs_dr": {
+      "fall_rate": 0.173828125,
+      "vel_error": 0.09268353134393692
+    },
+    "run_4096_envs_dr_s1": {
+      "fall_rate": 0.1796875,
+      "vel_error": 0.09662419557571411
+    },
+    "run_4096_envs_dr_s2": {
+      "fall_rate": 0.19921875,
+      "vel_error": 0.09027726203203201
+    }
+  }
+}

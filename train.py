@@ -8,6 +8,7 @@ Examples:
     python train.py                              # 4096 robots, 500 iterations, headless
     python train.py --num_envs 64 --viz          # few robots, with a viewer window
     python train.py --num_envs 1024 --iterations 1000 --name scale_1024
+    python train.py --task Isaac-Velocity-Flat-H1-DR --name run_4096_envs_dr   # domain randomization
 """
 
 from __future__ import annotations
@@ -18,7 +19,7 @@ import sys
 import time
 from pathlib import Path
 
-from common import CHECKPOINTS_DIR, DEFAULT_ISAACLAB, DEFAULT_TASK, isaaclab_script, run
+from common import CHECKPOINTS_DIR, DEFAULT_ISAACLAB, DEFAULT_TASK, isaaclab_script, run, task_args
 
 
 def parse_args() -> argparse.Namespace:
@@ -34,11 +35,11 @@ def parse_args() -> argparse.Namespace:
     return p.parse_args()
 
 
-def find_new_run(logs_root: Path, started: float) -> Path | None:
-    """Newest rsl_rl run folder created after `started`."""
+def find_new_run(logs_root: Path, started: float, name: str) -> Path | None:
+    """Newest rsl_rl run folder of `name` created after `started` (other trainings may run in parallel)."""
     if not logs_root.is_dir():
         return None
-    runs = [d for d in logs_root.glob("*/*") if d.is_dir() and d.stat().st_ctime >= started]
+    runs = [d for d in logs_root.glob(f"*/*_{name}") if d.is_dir() and d.stat().st_ctime >= started]
     return max(runs, key=lambda d: d.stat().st_ctime) if runs else None
 
 
@@ -57,6 +58,8 @@ def main() -> int:
         "--num_envs", args.num_envs,
         "--max_iterations", args.iterations,
         "--seed", args.seed,
+        "--run_name", name,
+        *task_args(args.task),
     ]
     if args.viz:
         cmd += ["--visualizer", "newton_gl"]
@@ -67,7 +70,7 @@ def main() -> int:
         print(f"[ERROR] Training exited with code {code}")
         return code
 
-    src = find_new_run(isaaclab / "logs" / "rsl_rl", started)
+    src = find_new_run(isaaclab / "logs" / "rsl_rl", started, name)
     if src is None:
         print("[WARN] Training finished, but no new run folder was found to copy.")
         return 1

@@ -15,7 +15,16 @@ import sys
 import time
 from pathlib import Path
 
-from common import CHECKPOINTS_DIR, DEFAULT_ISAACLAB, DEFAULT_TASK, VIDEOS_DIR, isaaclab_script, latest_model, run
+from common import (
+    CHECKPOINTS_DIR,
+    DEFAULT_ISAACLAB,
+    DEFAULT_TASK,
+    VIDEOS_DIR,
+    isaaclab_script,
+    latest_model,
+    run,
+    task_args,
+)
 
 
 def parse_args() -> argparse.Namespace:
@@ -61,6 +70,7 @@ def main() -> int:
         "--task", args.task,
         "--num_envs", args.num_envs,
         "--checkpoint", model.resolve(),
+        *task_args(args.task),
     ]
     if args.video:
         cmd += ["--video", "--video_length", args.video_length]

@@ -48,13 +48,18 @@ JOINTS = {
 class H1:
     """The robot in MuJoCo, with the same observations, actions and motor controller as in training."""
 
-    def __init__(self, policy: Path, delay_ms: float = 0.0, friction: float = 1.0, backpack_kg: float = 0.0):
+    def __init__(self, policy: Path, delay_ms: float = 0.0, friction: float = 1.0, backpack_kg: float = 0.0,
+                 backpack_com: tuple[float, float, float] = (0.0, 0.0, 0.0)):
         spec = mujoco.MjSpec.from_file(str(SCENE))
         if backpack_kg > 0:
             # a rigid box fixed to the back; it adds weight but does not collide with anything
             pack = spec.body("torso_link").add_body(name="backpack", pos=[-0.2, 0, 0.25])
-            pack.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.1, 0.15, 0.2], mass=backpack_kg,
+            pack.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.1, 0.15, 0.2], mass=0,
                           contype=0, conaffinity=0, rgba=[0.9, 0.35, 0.1, 1])
+            # the load may be packed off-centre; its inertia is that of the full box
+            pack.explicitinertial = True
+            pack.mass, pack.ipos = backpack_kg, backpack_com
+            pack.inertia = [backpack_kg * i / 12 for i in (0.3**2 + 0.4**2, 0.2**2 + 0.4**2, 0.2**2 + 0.3**2)]
         self.model = spec.compile()
         self.model.opt.timestep = SIM_DT
         self.model.geom("floor").friction[0] = friction
@@ -189,6 +194,8 @@ def main() -> int:
     p.add_argument("--friction", type=float, default=1.0, help="friction between the feet and the floor")
     p.add_argument("--delay_ms", type=float, default=0.0, help="delay of the motor commands, ms")
     p.add_argument("--backpack", type=float, default=0.0, help="weight of a backpack on the torso, kg")
+    p.add_argument("--backpack_com", type=float, nargs=3, default=(0.0, 0.0, 0.0), metavar=("X", "Y", "Z"),
+                   help="shift of the load from the backpack's middle: forward, left, up, m")
     p.add_argument("--seconds", type=float, default=20.0, help="length of a --headless or --video run")
     p.add_argument("--headless", action="store_true", help="no window, only print the result")
     p.add_argument("--video", type=Path, default=None, help="write an mp4 instead of opening a window")
@@ -197,7 +204,7 @@ def main() -> int:
     policy = PROJECT_DIR / "checkpoints" / args.run / "exported" / "policy.onnx"
     if not policy.is_file():
         raise SystemExit(f"[ERROR] {policy} not found. Create it with: python export_onnx.py --run {args.run}")
-    robot = H1(policy, args.delay_ms, args.friction, args.backpack)
+    robot = H1(policy, args.delay_ms, args.friction, args.backpack, args.backpack_com)
     command = np.array([args.vx, 0.0, args.yaw])
 
     if not args.headless and not args.video:

@@ -24,7 +24,8 @@ class H1BackpackEnvCfg(H1FlatDRDelayEnvCfg):
                 "asset_cfg": SceneEntityCfg("robot", body_names="torso_link"),
                 "mass_range": (0.0, 25.0),
                 "empty_fraction": 0.2,
-                "position_range": {"x": (-0.25, -0.15), "y": (-0.05, 0.05), "z": (0.15, 0.35)},
+                # centre of mass of the load: badly packed backpacks are off-centre, high, low or far back
+                "position_range": {"x": (-0.30, -0.12), "y": (-0.10, 0.10), "z": (0.08, 0.42)},
             },
         )
         # the stock task lets the robot stand in only 2% of the commands, so it barely learns to stand

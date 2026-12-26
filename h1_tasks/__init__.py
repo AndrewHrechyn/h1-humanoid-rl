@@ -7,8 +7,10 @@ import sys
 import gymnasium as gym
 
 ENV_CFGS = {
-    "Isaac-Velocity-Flat-H1-DR": "H1FlatDREnvCfg",
-    "Isaac-Velocity-Flat-H1-DR-Delay": "H1FlatDRDelayEnvCfg",
+    "Isaac-Velocity-Flat-H1-DR": "flat_dr_env_cfg:H1FlatDREnvCfg",
+    "Isaac-Velocity-Flat-H1-DR-Delay": "flat_dr_env_cfg:H1FlatDRDelayEnvCfg",
+    "Isaac-Velocity-Flat-H1-Backpack": "backpack_env_cfg:H1BackpackEnvCfg",
+    "Isaac-Velocity-Flat-H1-Backpack-Upright": "backpack_env_cfg:H1BackpackUprightEnvCfg",
 }
 
 
@@ -22,7 +24,7 @@ def register() -> list[str]:
             entry_point="isaaclab.envs:ManagerBasedRLEnv",
             disable_env_checker=True,
             kwargs={
-                "env_cfg_entry_point": f"{__name__}.flat_dr_env_cfg:{env_cfg}",
+                "env_cfg_entry_point": f"{__name__}.{env_cfg}",
                 "rsl_rl_cfg_entry_point": (
                     "isaaclab_tasks.core.velocity.config.h1.agents.rsl_rl_ppo_cfg:H1FlatPPORunnerCfg"
                 ),

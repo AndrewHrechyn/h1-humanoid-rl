@@ -14,7 +14,12 @@ VIDEOS_DIR = PROJECT_DIR / "videos"
 RESULTS_DIR = PROJECT_DIR / "results"
 
 DEFAULT_TASK = "Isaac-Velocity-Flat-H1"
-PROJECT_TASKS = ("Isaac-Velocity-Flat-H1-DR", "Isaac-Velocity-Flat-H1-DR-Delay")  # registered by h1_tasks
+PROJECT_TASKS = (  # registered by h1_tasks
+    "Isaac-Velocity-Flat-H1-DR",
+    "Isaac-Velocity-Flat-H1-DR-Delay",
+    "Isaac-Velocity-Flat-H1-Backpack",
+    "Isaac-Velocity-Flat-H1-Backpack-Upright",
+)
 DEFAULT_ISAACLAB = os.environ.get("ISAACLAB_PATH", r"C:\isaac\IsaacLab")
 
 

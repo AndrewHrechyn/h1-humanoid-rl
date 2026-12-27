@@ -2,8 +2,11 @@
 
 Needs: pip install mujoco onnxruntime numpy pillow imageio imageio-ffmpeg
 
-Example:
+Examples:
     python scripts/make_backpack_video.py        # writes videos/backpack.mp4 and videos/backpack.gif
+    python scripts/make_backpack_video.py --left run_4096_envs_backpack_2k --right run_4096_envs_rough_blind \
+        --titles "Trained on a flat floor" "Trained on uneven ground" --kg 20 --terrain blocks --terrain_size 0.16 \
+        --out videos/terrain.mp4
 """
 
 from __future__ import annotations
@@ -21,14 +24,16 @@ from PIL import Image, ImageDraw, ImageFont
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_DIR))
+from mujoco_terrain import TERRAINS  # noqa: E402
 from play_mujoco import CONTROL_DT, H1  # noqa: E402
 
 W, H = 640, 640
 EVERY = 2  # 25 frames per second
 
 
-def record(run: str, title: str, kg: float, walk_s: float, stop_s: float, vx: float) -> list[Image.Image]:
-    robot = H1(PROJECT_DIR / "checkpoints" / run / "exported" / "policy.onnx", backpack_kg=kg)
+def record(run: str, title: str, kg: float, walk_s: float, stop_s: float, vx: float,
+           terrain: tuple[str, float] | None) -> list[Image.Image]:
+    robot = H1(PROJECT_DIR / "checkpoints" / run / "exported" / "policy.onnx", backpack_kg=kg, terrain=terrain)
     robot.model.vis.global_.offwidth, robot.model.vis.global_.offheight = W, H
     renderer = mujoco.Renderer(robot.model, H, W)
     camera = mujoco.MjvCamera()
@@ -67,11 +72,15 @@ def main() -> int:
     p.add_argument("--right", default="run_4096_envs_backpack_2k")
     p.add_argument("--kg", type=float, default=25)
     p.add_argument("--vx", type=float, default=0.8)
+    p.add_argument("--titles", nargs=2, default=("Trained without a backpack", "Trained with random backpacks"))
+    p.add_argument("--terrain", choices=list(TERRAINS), default=None)
+    p.add_argument("--terrain_size", type=float, default=0.16)
     p.add_argument("--out", type=Path, default=PROJECT_DIR / "videos" / "backpack.mp4")
     args = p.parse_args()
 
-    left = record(args.left, "Trained without a backpack", args.kg, 6, 3, args.vx)
-    right = record(args.right, "Trained with random backpacks", args.kg, 6, 3, args.vx)
+    terrain = (args.terrain, args.terrain_size) if args.terrain else None
+    left = record(args.left, args.titles[0], args.kg, 6, 3, args.vx, terrain)
+    right = record(args.right, args.titles[1], args.kg, 6, 3, args.vx, terrain)
     pairs = [np.hstack([np.asarray(a), np.full((H, 8, 3), 255, np.uint8), np.asarray(b)]) for a, b in zip(left, right)]
     fps = round(1 / CONTROL_DT / EVERY)
     imageio.mimsave(args.out, pairs, fps=fps, macro_block_size=8)

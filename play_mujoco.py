@@ -10,6 +10,7 @@ Examples:
     python play_mujoco.py --vx 0.8 --yaw 0.3
     python play_mujoco.py --headless --delay_ms 40         # only print the result
     python play_mujoco.py --backpack 10                    # carry 10 kg on the back
+    python play_mujoco.py --terrain bumps --terrain_size 0.06
     python play_mujoco.py --video videos/h1_mujoco.mp4
 """
 
@@ -23,6 +24,8 @@ from pathlib import Path
 import mujoco
 import numpy as np
 import onnxruntime as ort
+
+import mujoco_terrain
 
 PROJECT_DIR = Path(__file__).resolve().parent
 SCENE = PROJECT_DIR / "assets" / "unitree_h1" / "scene.xml"
@@ -49,8 +52,12 @@ class H1:
     """The robot in MuJoCo, with the same observations, actions and motor controller as in training."""
 
     def __init__(self, policy: Path, delay_ms: float = 0.0, friction: float = 1.0, backpack_kg: float = 0.0,
-                 backpack_com: tuple[float, float, float] = (0.0, 0.0, 0.0)):
+                 backpack_com: tuple[float, float, float] = (0.0, 0.0, 0.0),
+                 terrain: tuple[str, float] | None = None, terrain_seed: int = 0):
         spec = mujoco.MjSpec.from_file(str(SCENE))
+        self.ground = mujoco_terrain.heights(*terrain, terrain_seed) if terrain else None
+        if terrain:
+            mujoco_terrain.replace_floor(spec, self.ground)
         if backpack_kg > 0:
             # a rigid box fixed to the back; it adds weight but does not collide with anything
             pack = spec.body("torso_link").add_body(name="backpack", pos=[-0.2, 0, 0.25])
@@ -121,7 +128,8 @@ class H1:
 
     def fallen(self) -> bool:
         pelvis = self.data.body("pelvis")
-        return pelvis.xpos[2] < 0.6 or pelvis.xmat[8] < 0.5
+        ground = 0.0 if self.ground is None else mujoco_terrain.height_at(self.ground, *pelvis.xpos[:2])
+        return pelvis.xpos[2] - ground < 0.6 or pelvis.xmat[8] < 0.5
 
 
 def view(robot: H1, command: np.ndarray) -> None:
@@ -196,6 +204,10 @@ def main() -> int:
     p.add_argument("--backpack", type=float, default=0.0, help="weight of a backpack on the torso, kg")
     p.add_argument("--backpack_com", type=float, nargs=3, default=(0.0, 0.0, 0.0), metavar=("X", "Y", "Z"),
                    help="shift of the load from the backpack's middle: forward, left, up, m")
+    p.add_argument("--terrain", choices=list(mujoco_terrain.TERRAINS), default=None,
+                   help="uneven ground instead of a flat floor: "
+                        + "; ".join(f"{k}: {v}" for k, v in mujoco_terrain.TERRAINS.items()))
+    p.add_argument("--terrain_size", type=float, default=0.06, help="how uneven the terrain is, see --terrain")
     p.add_argument("--seconds", type=float, default=20.0, help="length of a --headless or --video run")
     p.add_argument("--headless", action="store_true", help="no window, only print the result")
     p.add_argument("--video", type=Path, default=None, help="write an mp4 instead of opening a window")
@@ -204,7 +216,8 @@ def main() -> int:
     policy = PROJECT_DIR / "checkpoints" / args.run / "exported" / "policy.onnx"
     if not policy.is_file():
         raise SystemExit(f"[ERROR] {policy} not found. Create it with: python export_onnx.py --run {args.run}")
-    robot = H1(policy, args.delay_ms, args.friction, args.backpack, args.backpack_com)
+    robot = H1(policy, args.delay_ms, args.friction, args.backpack, args.backpack_com,
+               (args.terrain, args.terrain_size) if args.terrain else None)
     command = np.array([args.vx, 0.0, args.yaw])
 
     if not args.headless and not args.video:

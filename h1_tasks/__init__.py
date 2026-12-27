@@ -11,6 +11,7 @@ ENV_CFGS = {
     "Isaac-Velocity-Flat-H1-DR-Delay": "flat_dr_env_cfg:H1FlatDRDelayEnvCfg",
     "Isaac-Velocity-Flat-H1-Backpack": "backpack_env_cfg:H1BackpackEnvCfg",
     "Isaac-Velocity-Flat-H1-Backpack-Upright": "backpack_env_cfg:H1BackpackUprightEnvCfg",
+    "Isaac-Velocity-Rough-H1-Blind": "rough_env_cfg:H1RoughBlindEnvCfg",
 }
 
 

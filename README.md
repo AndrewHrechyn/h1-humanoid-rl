@@ -1,6 +1,6 @@
 # H1 Humanoid Locomotion with Massively Parallel RL
 
-Training a **Unitree H1** humanoid to walk and follow velocity commands in **NVIDIA Isaac Lab**, using **PPO** ([rsl_rl](https://github.com/leggedrobotics/rsl_rl)), and an experiment on how the **number of parallel simulated robots** decides how fast the policy learns. A second experiment tests how **domain randomization** makes the policy robust to slippery floors, pushes, weak motors and control delay. A third teaches the robot to **carry a backpack of unknown weight**. The trained policies also run in **plain MuJoCo**, without Isaac Lab or a GPU.
+Training a **Unitree H1** humanoid to walk and follow velocity commands in **NVIDIA Isaac Lab**, using **PPO** ([rsl_rl](https://github.com/leggedrobotics/rsl_rl)), and an experiment on how the **number of parallel simulated robots** decides how fast the policy learns. A second experiment tests how **domain randomization** makes the policy robust to slippery floors, pushes, weak motors and control delay. A third teaches the robot to **carry a backpack of unknown weight**, and a fourth to walk with it on **uneven ground it cannot see**. The trained policies also run in **plain MuJoCo**, without Isaac Lab or a GPU.
 
 **Trained models:** [huggingface.co/Hre4ka/h1-humanoid-rl](https://huggingface.co/Hre4ka/h1-humanoid-rl)
 
@@ -147,6 +147,35 @@ Falls in plain MuJoCo, % of 20 episodes per policy, mean over 3 seeds, all group
 
 **A variant that did not work:** `Isaac-Velocity-Flat-H1-Backpack-Upright` also penalizes a low pelvis and motor torque, to remove the crouched gait. The knees did straighten (about 10° of bend instead of 70°), but 2 of 3 trainings stopped when the simulation returned NaN, and the finished policy often fell while standing with a load. The cause is not known yet.
 
+## Uneven ground, without seeing it
+
+![Before and after training on uneven ground](videos/terrain.gif)
+
+*Both robots carry 20 kg over blocks that differ in height by up to 16 cm ([mp4](videos/terrain.mp4)).*
+
+The Backpack policies learned on a perfectly flat floor. In the task `Isaac-Velocity-Rough-H1-Blind` they continue for 500 iterations (about 9 minutes) on bumps, blocks and slopes, still with random backpacks, pushes and delay. Observations, rewards and the network stay the same, so the robot does not see the ground and can only feel it through its own motion. Robots that walk far enough move on to harder ground.
+
+![Falls on uneven ground](results/terrain.png)
+
+Falls in plain MuJoCo, % of 20 episodes per policy, mean over 3 seeds:
+
+| Ground | No load: before | after | 20 kg: before | after |
+|---|---:|---:|---:|---:|
+| Flat | 0 | 0 | 0 | 0 |
+| Bumps, 10 cm | 12 | **0** | 40 | **0** |
+| Bumps, 14 cm* | 33 | **2** | 75 | **0** |
+| Blocks, 12 cm | 28 | **0** | 67 | **0** |
+| Blocks, 16 cm | 97 | **5** | 92 | **10** |
+| Uphill 40 % | 82 | **2** | 78 | **12** |
+| Downhill 30 % | 57 | **0** | 75 | **0** |
+| Downhill 40 % | 97 | **0** | 100 | **37** |
+
+*\* Rougher than the bumps used in training (10 cm). Sizes are the difference between the lowest and the highest point. All cases, single seeds and speed errors: [`results/terrain.md`](results/terrain.md).*
+
+1. **Nothing is lost on the flat floor**, and the speed is followed better on every kind of ground, for example 0.10 instead of 0.27 m/s of error on 10 cm bumps with 20 kg.
+2. **The weak spot is a steep descent with a load:** at 40 % with 20 kg about every third episode ends in a fall.
+3. **Limits:** stairs were not tested. The effect of the 500 extra iterations was not separated from that of the uneven ground. During this training the exploration noise kept growing (action std from 0.7 to about 1.15), so longer training with the same settings may become unstable.
+
 ## Task
 
 | | |
@@ -176,7 +205,7 @@ pip install -U huggingface_hub
 hf download Hre4ka/h1-humanoid-rl --include "run_*" --local-dir checkpoints
 ```
 
-The 2000-iteration policies (`*_2k*`), including the backpack ones, are not published yet. To get them, train them with the commands below.
+The 2000-iteration policies (`*_2k*`), including the backpack ones, and the uneven-ground policies (`*_rough_blind*`) are not published yet. To get them, train them with the commands below.
 
 ## Repository layout
 
@@ -190,7 +219,9 @@ play_mujoco.py      run an exported policy in plain MuJoCo (viewer, video or hea
 export_onnx.py      export a checkpoint to ONNX without starting Isaac Lab
 eval_mujoco.py      count falls of all policies in plain MuJoCo
 eval_backpack.py    count falls with backpacks of different weight in plain MuJoCo
-h1_tasks/           this project's tasks: domain randomization, control delay, backpack
+eval_terrain.py     count falls on bumps, blocks and slopes in plain MuJoCo
+mujoco_terrain.py   uneven ground for the MuJoCo scripts
+h1_tasks/           this project's tasks: domain randomization, control delay, backpack, uneven ground
 common.py           shared paths and helpers
 checkpoints/
   run_4096_envs/    model_*.pt every 50 iterations, exported/policy.{pt,onnx}, params/, TensorBoard events
@@ -198,10 +229,11 @@ checkpoints/
   run_<N>_envs_s1/  the same robot counts with seed 1 (and _s2 with seed 2)
   run_4096_envs_dr*/  domain randomization and DR + delay (run_4096_envs_dr_delay*), 3 seeds each
   *_2k*/            2000-iteration runs, including the backpack policies (not in the repository, see Trained models)
+  *_rough_blind*/   backpack policies continued on uneven ground (not in the repository either)
 results/            comparison.png, scaling.png, sample_efficiency.png, reward_terms_*.png, summary.md,
                     robustness_delay.* (all 3 groups), robustness.* (earlier test: baseline vs DR, no delay),
                     robustness_2k.* (500 against 2000 iterations), mujoco.md (test in plain MuJoCo),
-                    backpack.* (backpacks of 0–30 kg in MuJoCo)
+                    backpack.* (backpacks of 0–30 kg in MuJoCo), terrain.* (uneven ground in MuJoCo)
 assets/             architecture diagram, H1 model for MuJoCo (BSD-3, © Unitree Robotics)
 videos/             recorded rollouts of the trained policy
 configs/            the Isaac Lab task and PPO configs used (copied for reference, BSD-3, © Isaac Lab Project Developers)
@@ -249,6 +281,9 @@ python play.py --run run_4096_envs_dr_delay --task Isaac-Velocity-Flat-H1-DR-Del
 python train.py --task Isaac-Velocity-Flat-H1-Backpack --iterations 2000 --name run_4096_envs_backpack_2k
 python export_onnx.py --run run_4096_envs_backpack_2k    # for play_mujoco.py
 
+# Continue the backpack policy on uneven ground, 500 more iterations
+python train.py --task Isaac-Velocity-Rough-H1-Blind --init_from run_4096_envs_backpack_2k --name run_4096_envs_rough_blind
+
 # Repeat the robustness test (about 5 min)
 python eval_robustness.py --name robustness_delay
 ```
@@ -260,10 +295,12 @@ python play_mujoco.py                       # arrow keys: speed and turning, spa
 python play_mujoco.py --delay_ms 40         # the baseline falls with a 40 ms motor delay...
 python play_mujoco.py --delay_ms 40 --run run_4096_envs_dr_delay    # ...the policy trained with delay walks on
 python play_mujoco.py --backpack 25         # the baseline with 25 kg on its back
+python play_mujoco.py --terrain blocks --terrain_size 0.12    # also: bumps, uphill, downhill
 
-# These need the 2000-iteration runs (see Trained models)
+# These need runs that are not in the repository (see Trained models)
 python play_mujoco.py --backpack 25 --run run_4096_envs_backpack_2k
 python eval_backpack.py --jobs 16           # the backpack test, about 4 min, also needs torch and onnx
+python eval_terrain.py --jobs 14            # the uneven-ground test, about 2 min, also needs torch and onnx
 ```
 
 On the first launch Omniverse Kit asks you to accept the NVIDIA Omniverse EULA (or set `OMNI_KIT_ACCEPT_EULA=YES`).
@@ -281,7 +318,9 @@ The exported policy (`checkpoints/run_4096_envs/exported/policy.onnx`) is a plai
 - [ ] Measure each randomized parameter separately
 - [ ] A straighter gait without the instability of the Upright variant
 - [ ] Reward ablations: remove feet air time / action rate and compare the gait
-- [ ] Rough terrain (`Isaac-Velocity-Rough-H1`) and the Unitree G1
+- [x] Uneven ground without seeing it
+- [ ] Stairs, with a height map of the ground around the robot
+- [ ] The Unitree G1
 - [x] Sim-to-sim: run the ONNX policy in MuJoCo
 
 ## Credits
@@ -292,7 +331,7 @@ The exported policy (`checkpoints/run_4096_envs/exported/policy.onnx`) is a plai
 - N. Rudin, D. Hoeller, P. Reist, M. Hutter. *Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning.* CoRL 2021.
 - J. Schulman et al. *Proximal Policy Optimization Algorithms.* 2017.
 
-This project contributes the experiment design, the wrapper scripts (`train.py`, `play.py`, `sweep.py`), the domain randomization and backpack tasks (`h1_tasks/`), the analysis (`plot_results.py`, `eval_robustness.py`), the MuJoCo transfer (`play_mujoco.py`, `eval_mujoco.py`, `eval_backpack.py`) and the results.
+This project contributes the experiment design, the wrapper scripts (`train.py`, `play.py`, `sweep.py`), the domain randomization, backpack and uneven-ground tasks (`h1_tasks/`), the analysis (`plot_results.py`, `eval_robustness.py`), the MuJoCo transfer (`play_mujoco.py`, `eval_mujoco.py`, `eval_backpack.py`, `eval_terrain.py`) and the results.
 
 ## License
 

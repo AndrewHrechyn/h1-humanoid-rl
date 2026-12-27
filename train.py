@@ -9,6 +9,7 @@ Examples:
     python train.py --num_envs 64 --viz          # few robots, with a viewer window
     python train.py --num_envs 1024 --iterations 1000 --name scale_1024
     python train.py --task Isaac-Velocity-Flat-H1-DR --name run_4096_envs_dr   # domain randomization
+    python train.py --task Isaac-Velocity-Rough-H1-Blind --init_from run_4096_envs_backpack_2k --name run_4096_envs_rough_blind
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ import sys
 import time
 from pathlib import Path
 
-from common import CHECKPOINTS_DIR, DEFAULT_ISAACLAB, DEFAULT_TASK, isaaclab_script, run, task_args
+from common import CHECKPOINTS_DIR, DEFAULT_ISAACLAB, DEFAULT_TASK, isaaclab_script, latest_model, run, task_args
 
 
 def parse_args() -> argparse.Namespace:
@@ -28,6 +29,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--num_envs", type=int, default=4096, help="number of parallel robots")
     p.add_argument("--iterations", type=int, default=500, help="PPO iterations")
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--init_from", default=None, metavar="RUN",
+                   help="continue from the last model of this run in ./checkpoints (its iterations are added on top)")
     p.add_argument("--viz", action="store_true", help="open the newton_gl viewer (slower with many robots)")
     p.add_argument("--name", default=None, help="run folder name under ./checkpoints (default: run_<num_envs>_envs)")
     p.add_argument("--isaaclab", default=DEFAULT_ISAACLAB, help="Isaac Lab repo path (or set ISAACLAB_PATH)")
@@ -61,6 +64,8 @@ def main() -> int:
         "--run_name", name,
         *task_args(args.task),
     ]
+    if args.init_from:
+        cmd += ["--checkpoint", latest_model(CHECKPOINTS_DIR / args.init_from), "--resume_optimizer_state"]
     if args.viz:
         cmd += ["--visualizer", "newton_gl"]
 

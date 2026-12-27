@@ -1,0 +1,808 @@
+{
+ "flat 0": {
+  "0": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.06460884839542703
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.05963952201709656
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.07222995548146853
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.0835578775379968
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.065442649147889
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.047830502545089845
+    }
+   }
+  },
+  "20": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.10548979920738233
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.09769301815803057
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.09831038688388097
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.06738907080907042
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.06267065506294632
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.043998124623254115
+    }
+   }
+  }
+ },
+ "bumps 0.06": {
+  "0": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 5.0,
+     "speed_error": 0.1192133403742424
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.10118110352455947
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.1366892759654666
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.08457724455315925
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.06887868014095096
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.06245358679104187
+    }
+   }
+  },
+  "20": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 35.0,
+     "speed_error": 0.21136409083807617
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 25.0,
+     "speed_error": 0.1667196362807036
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 25.0,
+     "speed_error": 0.190304805838484
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.07535034368829938
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.06947409870553617
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.06120890393729685
+    }
+   }
+  }
+ },
+ "bumps 0.1": {
+  "0": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 10.0,
+     "speed_error": 0.15810873825733465
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 10.0,
+     "speed_error": 0.13990235777433035
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 15.0,
+     "speed_error": 0.16289014081635947
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.0912892195293635
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.07796978612786429
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.07947474273769123
+    }
+   }
+  },
+  "20": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 30.0,
+     "speed_error": 0.31238429654889094
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 50.0,
+     "speed_error": 0.2521092639801754
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 40.0,
+     "speed_error": 0.252403500690976
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.10504056060824467
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.0907445034418709
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.09118652506011019
+    }
+   }
+  }
+ },
+ "bumps 0.14": {
+  "0": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 30.0,
+     "speed_error": 0.2063829161104722
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 30.0,
+     "speed_error": 0.20458441299645572
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 40.0,
+     "speed_error": 0.2031213784772684
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.10490953783260411
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.09428772203343783
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 5.0,
+     "speed_error": 0.10873058649529466
+    }
+   }
+  },
+  "20": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 65.0,
+     "speed_error": 0.34514867511002734
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 75.0,
+     "speed_error": 0.397838571459766
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 85.0,
+     "speed_error": 0.3418630767792256
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.1487082283788526
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.12512601961253775
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.13206167047368758
+    }
+   }
+  }
+ },
+ "blocks 0.08": {
+  "0": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 5.0,
+     "speed_error": 0.10484558331774789
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.08814548263119416
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 5.0,
+     "speed_error": 0.12454518415902414
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.08507076285452322
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.07013083005062921
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.061919506780948944
+    }
+   }
+  },
+  "20": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 45.0,
+     "speed_error": 0.2264967026080372
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 35.0,
+     "speed_error": 0.17949673395130805
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 25.0,
+     "speed_error": 0.20839185640510768
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.08323256366084954
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.0715798858627946
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.06116694219432765
+    }
+   }
+  }
+ },
+ "blocks 0.12": {
+  "0": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 25.0,
+     "speed_error": 0.13907757206545163
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 25.0,
+     "speed_error": 0.11753808685753366
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 35.0,
+     "speed_error": 0.14261957195113978
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.08930834338739216
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.07636735830017832
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.07336280250468853
+    }
+   }
+  },
+  "20": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 75.0,
+     "speed_error": 0.3064135983452011
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 60.0,
+     "speed_error": 0.21892878058289938
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 65.0,
+     "speed_error": 0.2920446141312553
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.09708650362751572
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.08650450052883657
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.08403895526280405
+    }
+   }
+  }
+ },
+ "blocks 0.16": {
+  "0": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 95.0,
+     "speed_error": 0.18362114852943145
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 95.0,
+     "speed_error": 0.27634077922835665
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 5.0,
+     "speed_error": 0.10529105924947497
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.0910697498846453
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 10.0,
+     "speed_error": 0.09605173824930463
+    }
+   }
+  },
+  "20": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 95.0,
+     "speed_error": 0.31420469105686544
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 80.0,
+     "speed_error": 0.25548726360849283
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 5.0,
+     "speed_error": 0.11294941340826448
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 10.0,
+     "speed_error": 0.10591922642406025
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 15.0,
+     "speed_error": 0.11241745018959354
+    }
+   }
+  }
+ },
+ "uphill 0.2": {
+  "0": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.10994158283379449
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.10090629435980969
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.13349437852661605
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.08908660019814425
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.0709623649023455
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.07908895503450487
+    }
+   }
+  },
+  "20": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 40.0,
+     "speed_error": 0.23234885066458436
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 25.0,
+     "speed_error": 0.19834315716779535
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 35.0,
+     "speed_error": 0.2630935307297294
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.11400122037859328
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.08202551101944153
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.09924924505618013
+    }
+   }
+  }
+ },
+ "uphill 0.3": {
+  "0": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 70.0,
+     "speed_error": 0.256767107304364
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 30.0,
+     "speed_error": 0.21105790525556906
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 45.0,
+     "speed_error": 0.1636990109821114
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.12787934280574562
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.09934979173544173
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.12271257515910687
+    }
+   }
+  },
+  "20": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 75.0,
+     "speed_error": 0.28200860478682827
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 75.0,
+     "speed_error": 0.28891365306942085
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 85.0,
+     "speed_error": 0.39616593814670914
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 5.0,
+     "speed_error": 0.21318174329590062
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.12792667547562028
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 5.0,
+     "speed_error": 0.14627699240097333
+    }
+   }
+  }
+ },
+ "uphill 0.4": {
+  "0": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 90.0,
+     "speed_error": 0.22196601511798328
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 70.0,
+     "speed_error": 0.29767899843636964
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 85.0,
+     "speed_error": 0.2949381839350475
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.18226597368151715
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 5.0,
+     "speed_error": 0.11656915713922308
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.1428639356727617
+    }
+   }
+  },
+  "20": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 80.0,
+     "speed_error": 0.30954644834141387
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 80.0,
+     "speed_error": 0.3353111463862105
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 75.0,
+     "speed_error": 0.3391276100568366
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 10.0,
+     "speed_error": 0.22893141025471936
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 20.0,
+     "speed_error": 0.1343843428868072
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 5.0,
+     "speed_error": 0.17776772097521007
+    }
+   }
+  }
+ },
+ "downhill 0.2": {
+  "0": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 5.0,
+     "speed_error": 0.11358617004438204
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 5.0,
+     "speed_error": 0.10529739539970835
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 5.0,
+     "speed_error": 0.11459303847259253
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.08435312551763724
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.09866432263628831
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.07908193980895858
+    }
+   }
+  },
+  "20": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 25.0,
+     "speed_error": 0.1579675997475323
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 35.0,
+     "speed_error": 0.1415025912594897
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 25.0,
+     "speed_error": 0.17414352810422587
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.10743569971904769
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.08586196663849247
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.06698644221154995
+    }
+   }
+  }
+ },
+ "downhill 0.3": {
+  "0": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 55.0,
+     "speed_error": 0.22284513395591776
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 50.0,
+     "speed_error": 0.18993867000594952
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 65.0,
+     "speed_error": 0.1707201754922296
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.10932953069937157
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.12292770181773875
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.11147073457107821
+    }
+   }
+  },
+  "20": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 65.0,
+     "speed_error": 0.12232304829442411
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 80.0,
+     "speed_error": 0.1438265996877131
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 80.0,
+     "speed_error": 0.14991622369692392
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.14337455485418987
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.11117644857606106
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.11434660043025942
+    }
+   }
+  }
+ },
+ "downhill 0.4": {
+  "0": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 90.0,
+     "speed_error": 0.32414078860631346
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.14181476688278444
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.15076267637553062
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.15867997001594591
+    }
+   }
+  },
+  "20": {
+   "Flat floor only": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "Uneven ground": {
+    "run_4096_envs_rough_blind": {
+     "falls": 40.0,
+     "speed_error": 0.19212784634726485
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 35.0,
+     "speed_error": 0.14740524332579621
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 35.0,
+     "speed_error": 0.15714610664793555
+    }
+   }
+  }
+ }
+}

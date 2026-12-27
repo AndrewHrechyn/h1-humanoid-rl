@@ -19,6 +19,7 @@ PROJECT_TASKS = (  # registered by h1_tasks
     "Isaac-Velocity-Flat-H1-DR-Delay",
     "Isaac-Velocity-Flat-H1-Backpack",
     "Isaac-Velocity-Flat-H1-Backpack-Upright",
+    "Isaac-Velocity-Rough-H1-Blind",
 )
 DEFAULT_ISAACLAB = os.environ.get("ISAACLAB_PATH", r"C:\isaac\IsaacLab")
 

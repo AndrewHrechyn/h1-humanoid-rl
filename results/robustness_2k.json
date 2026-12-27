@@ -1,0 +1,622 @@
+{
+  "nominal": {
+    "run_4096_envs_dr": {
+      "fall_rate": 0.001953125,
+      "vel_error": 0.06541845202445984
+    },
+    "run_4096_envs_dr_s1": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06424156576395035
+    },
+    "run_4096_envs_dr_s2": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06320640444755554
+    },
+    "run_4096_envs_dr_delay": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06042032688856125
+    },
+    "run_4096_envs_dr_delay_s1": {
+      "fall_rate": 0.001953125,
+      "vel_error": 0.05982576683163643
+    },
+    "run_4096_envs_dr_delay_s2": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06270042806863785
+    },
+    "run_256_envs_2k": {
+      "fall_rate": 0.06640625,
+      "vel_error": 0.08288140594959259
+    },
+    "run_256_envs_2k_s1": {
+      "fall_rate": 0.03515625,
+      "vel_error": 0.08641155809164047
+    },
+    "run_256_envs_2k_s2": {
+      "fall_rate": 0.10546875,
+      "vel_error": 0.10004008561372757
+    },
+    "run_4096_envs_dr_2k": {
+      "fall_rate": 0.0,
+      "vel_error": 0.05717156454920769
+    },
+    "run_4096_envs_dr_2k_s1": {
+      "fall_rate": 0.0,
+      "vel_error": 0.05623972415924072
+    },
+    "run_4096_envs_dr_2k_s2": {
+      "fall_rate": 0.0,
+      "vel_error": 0.05506395921111107
+    },
+    "run_4096_envs_dr_delay_2k": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06254086643457413
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06349694728851318
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06877651810646057
+    }
+  },
+  "slippery": {
+    "run_4096_envs_dr": {
+      "fall_rate": 0.033203125,
+      "vel_error": 0.0663703978061676
+    },
+    "run_4096_envs_dr_s1": {
+      "fall_rate": 0.0390625,
+      "vel_error": 0.06650526821613312
+    },
+    "run_4096_envs_dr_s2": {
+      "fall_rate": 0.072265625,
+      "vel_error": 0.06694313138723373
+    },
+    "run_4096_envs_dr_delay": {
+      "fall_rate": 0.044921875,
+      "vel_error": 0.06302160769701004
+    },
+    "run_4096_envs_dr_delay_s1": {
+      "fall_rate": 0.0234375,
+      "vel_error": 0.06019514054059982
+    },
+    "run_4096_envs_dr_delay_s2": {
+      "fall_rate": 0.025390625,
+      "vel_error": 0.06262590736150742
+    },
+    "run_256_envs_2k": {
+      "fall_rate": 0.37109375,
+      "vel_error": 0.08691798150539398
+    },
+    "run_256_envs_2k_s1": {
+      "fall_rate": 0.431640625,
+      "vel_error": 0.09711261838674545
+    },
+    "run_256_envs_2k_s2": {
+      "fall_rate": 0.421875,
+      "vel_error": 0.10122556984424591
+    },
+    "run_4096_envs_dr_2k": {
+      "fall_rate": 0.056640625,
+      "vel_error": 0.05963626503944397
+    },
+    "run_4096_envs_dr_2k_s1": {
+      "fall_rate": 0.05078125,
+      "vel_error": 0.05868443101644516
+    },
+    "run_4096_envs_dr_2k_s2": {
+      "fall_rate": 0.091796875,
+      "vel_error": 0.05712011456489563
+    },
+    "run_4096_envs_dr_delay_2k": {
+      "fall_rate": 0.03125,
+      "vel_error": 0.06295368075370789
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+      "fall_rate": 0.072265625,
+      "vel_error": 0.06438133865594864
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+      "fall_rate": 0.013671875,
+      "vel_error": 0.0699605941772461
+    }
+  },
+  "ice": {
+    "run_4096_envs_dr": {
+      "fall_rate": 0.908203125,
+      "vel_error": 0.16312703490257263
+    },
+    "run_4096_envs_dr_s1": {
+      "fall_rate": 0.87109375,
+      "vel_error": 0.14098095893859863
+    },
+    "run_4096_envs_dr_s2": {
+      "fall_rate": 0.931640625,
+      "vel_error": 0.181673064827919
+    },
+    "run_4096_envs_dr_delay": {
+      "fall_rate": 0.904296875,
+      "vel_error": 0.19328543543815613
+    },
+    "run_4096_envs_dr_delay_s1": {
+      "fall_rate": 0.87109375,
+      "vel_error": 0.166114941239357
+    },
+    "run_4096_envs_dr_delay_s2": {
+      "fall_rate": 0.892578125,
+      "vel_error": 0.16442888975143433
+    },
+    "run_256_envs_2k": {
+      "fall_rate": 0.986328125,
+      "vel_error": 0.21741153299808502
+    },
+    "run_256_envs_2k_s1": {
+      "fall_rate": 0.990234375,
+      "vel_error": 0.2638038396835327
+    },
+    "run_256_envs_2k_s2": {
+      "fall_rate": 0.990234375,
+      "vel_error": 0.26412925124168396
+    },
+    "run_4096_envs_dr_2k": {
+      "fall_rate": 0.794921875,
+      "vel_error": 0.12447793781757355
+    },
+    "run_4096_envs_dr_2k_s1": {
+      "fall_rate": 0.853515625,
+      "vel_error": 0.13373030722141266
+    },
+    "run_4096_envs_dr_2k_s2": {
+      "fall_rate": 0.9140625,
+      "vel_error": 0.16303035616874695
+    },
+    "run_4096_envs_dr_delay_2k": {
+      "fall_rate": 0.86328125,
+      "vel_error": 0.1507629156112671
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+      "fall_rate": 0.8984375,
+      "vel_error": 0.1742747277021408
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+      "fall_rate": 0.759765625,
+      "vel_error": 0.1352243274450302
+    }
+  },
+  "heavy": {
+    "run_4096_envs_dr": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06915414333343506
+    },
+    "run_4096_envs_dr_s1": {
+      "fall_rate": 0.001953125,
+      "vel_error": 0.0717826783657074
+    },
+    "run_4096_envs_dr_s2": {
+      "fall_rate": 0.00390625,
+      "vel_error": 0.06853994727134705
+    },
+    "run_4096_envs_dr_delay": {
+      "fall_rate": 0.00390625,
+      "vel_error": 0.06807667762041092
+    },
+    "run_4096_envs_dr_delay_s1": {
+      "fall_rate": 0.01953125,
+      "vel_error": 0.06990675628185272
+    },
+    "run_4096_envs_dr_delay_s2": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06927620619535446
+    },
+    "run_256_envs_2k": {
+      "fall_rate": 0.138671875,
+      "vel_error": 0.10215107351541519
+    },
+    "run_256_envs_2k_s1": {
+      "fall_rate": 0.1171875,
+      "vel_error": 0.10391350835561752
+    },
+    "run_256_envs_2k_s2": {
+      "fall_rate": 0.248046875,
+      "vel_error": 0.13588817417621613
+    },
+    "run_4096_envs_dr_2k": {
+      "fall_rate": 0.0,
+      "vel_error": 0.056792616844177246
+    },
+    "run_4096_envs_dr_2k_s1": {
+      "fall_rate": 0.0,
+      "vel_error": 0.056873004883527756
+    },
+    "run_4096_envs_dr_2k_s2": {
+      "fall_rate": 0.0,
+      "vel_error": 0.0579158179461956
+    },
+    "run_4096_envs_dr_delay_2k": {
+      "fall_rate": 0.0,
+      "vel_error": 0.0648677721619606
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+      "fall_rate": 0.001953125,
+      "vel_error": 0.06530524790287018
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+      "fall_rate": 0.0,
+      "vel_error": 0.07167059183120728
+    }
+  },
+  "weak": {
+    "run_4096_envs_dr": {
+      "fall_rate": 0.001953125,
+      "vel_error": 0.07048670202493668
+    },
+    "run_4096_envs_dr_s1": {
+      "fall_rate": 0.001953125,
+      "vel_error": 0.07451740652322769
+    },
+    "run_4096_envs_dr_s2": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06739499419927597
+    },
+    "run_4096_envs_dr_delay": {
+      "fall_rate": 0.029296875,
+      "vel_error": 0.07757092267274857
+    },
+    "run_4096_envs_dr_delay_s1": {
+      "fall_rate": 0.048828125,
+      "vel_error": 0.08072637766599655
+    },
+    "run_4096_envs_dr_delay_s2": {
+      "fall_rate": 0.09375,
+      "vel_error": 0.12310920655727386
+    },
+    "run_256_envs_2k": {
+      "fall_rate": 0.365234375,
+      "vel_error": 0.12994717061519623
+    },
+    "run_256_envs_2k_s1": {
+      "fall_rate": 0.267578125,
+      "vel_error": 0.12036331743001938
+    },
+    "run_256_envs_2k_s2": {
+      "fall_rate": 0.4375,
+      "vel_error": 0.1566106677055359
+    },
+    "run_4096_envs_dr_2k": {
+      "fall_rate": 0.0,
+      "vel_error": 0.08674152940511703
+    },
+    "run_4096_envs_dr_2k_s1": {
+      "fall_rate": 0.0,
+      "vel_error": 0.07956328988075256
+    },
+    "run_4096_envs_dr_2k_s2": {
+      "fall_rate": 0.005859375,
+      "vel_error": 0.06618987768888474
+    },
+    "run_4096_envs_dr_delay_2k": {
+      "fall_rate": 0.052734375,
+      "vel_error": 0.07627271115779877
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+      "fall_rate": 0.013671875,
+      "vel_error": 0.08323443681001663
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+      "fall_rate": 0.107421875,
+      "vel_error": 0.10145559906959534
+    }
+  },
+  "pushes": {
+    "run_4096_envs_dr": {
+      "fall_rate": 0.005859375,
+      "vel_error": 0.10312838107347488
+    },
+    "run_4096_envs_dr_s1": {
+      "fall_rate": 0.0078125,
+      "vel_error": 0.1006631925702095
+    },
+    "run_4096_envs_dr_s2": {
+      "fall_rate": 0.0234375,
+      "vel_error": 0.09857197850942612
+    },
+    "run_4096_envs_dr_delay": {
+      "fall_rate": 0.009765625,
+      "vel_error": 0.09724398702383041
+    },
+    "run_4096_envs_dr_delay_s1": {
+      "fall_rate": 0.03515625,
+      "vel_error": 0.10622125118970871
+    },
+    "run_4096_envs_dr_delay_s2": {
+      "fall_rate": 0.01171875,
+      "vel_error": 0.09950943291187286
+    },
+    "run_256_envs_2k": {
+      "fall_rate": 0.59375,
+      "vel_error": 0.16560715436935425
+    },
+    "run_256_envs_2k_s1": {
+      "fall_rate": 0.41015625,
+      "vel_error": 0.15027658641338348
+    },
+    "run_256_envs_2k_s2": {
+      "fall_rate": 0.654296875,
+      "vel_error": 0.18525227904319763
+    },
+    "run_4096_envs_dr_2k": {
+      "fall_rate": 0.009765625,
+      "vel_error": 0.09154873341321945
+    },
+    "run_4096_envs_dr_2k_s1": {
+      "fall_rate": 0.017578125,
+      "vel_error": 0.0915389284491539
+    },
+    "run_4096_envs_dr_2k_s2": {
+      "fall_rate": 0.013671875,
+      "vel_error": 0.08997514843940735
+    },
+    "run_4096_envs_dr_delay_2k": {
+      "fall_rate": 0.0078125,
+      "vel_error": 0.09731888771057129
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+      "fall_rate": 0.01171875,
+      "vel_error": 0.10022222995758057
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+      "fall_rate": 0.001953125,
+      "vel_error": 0.10742028802633286
+    }
+  },
+  "combined": {
+    "run_4096_envs_dr": {
+      "fall_rate": 0.16015625,
+      "vel_error": 0.09250915795564651
+    },
+    "run_4096_envs_dr_s1": {
+      "fall_rate": 0.158203125,
+      "vel_error": 0.09495031088590622
+    },
+    "run_4096_envs_dr_s2": {
+      "fall_rate": 0.146484375,
+      "vel_error": 0.09037447720766068
+    },
+    "run_4096_envs_dr_delay": {
+      "fall_rate": 0.11328125,
+      "vel_error": 0.08823952823877335
+    },
+    "run_4096_envs_dr_delay_s1": {
+      "fall_rate": 0.0703125,
+      "vel_error": 0.086141437292099
+    },
+    "run_4096_envs_dr_delay_s2": {
+      "fall_rate": 0.05859375,
+      "vel_error": 0.08657272160053253
+    },
+    "run_256_envs_2k": {
+      "fall_rate": 0.755859375,
+      "vel_error": 0.15513557195663452
+    },
+    "run_256_envs_2k_s1": {
+      "fall_rate": 0.740234375,
+      "vel_error": 0.1482032686471939
+    },
+    "run_256_envs_2k_s2": {
+      "fall_rate": 0.73828125,
+      "vel_error": 0.1781860738992691
+    },
+    "run_4096_envs_dr_2k": {
+      "fall_rate": 0.12109375,
+      "vel_error": 0.08222021907567978
+    },
+    "run_4096_envs_dr_2k_s1": {
+      "fall_rate": 0.095703125,
+      "vel_error": 0.08290316164493561
+    },
+    "run_4096_envs_dr_2k_s2": {
+      "fall_rate": 0.109375,
+      "vel_error": 0.07700376212596893
+    },
+    "run_4096_envs_dr_delay_2k": {
+      "fall_rate": 0.025390625,
+      "vel_error": 0.0800480842590332
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+      "fall_rate": 0.0625,
+      "vel_error": 0.08553028851747513
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+      "fall_rate": 0.01953125,
+      "vel_error": 0.09270074963569641
+    }
+  },
+  "delay20": {
+    "run_4096_envs_dr": {
+      "fall_rate": 0.005859375,
+      "vel_error": 0.07462149858474731
+    },
+    "run_4096_envs_dr_s1": {
+      "fall_rate": 0.0,
+      "vel_error": 0.07279343158006668
+    },
+    "run_4096_envs_dr_s2": {
+      "fall_rate": 0.0,
+      "vel_error": 0.07288148254156113
+    },
+    "run_4096_envs_dr_delay": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06666075438261032
+    },
+    "run_4096_envs_dr_delay_s1": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06416233628988266
+    },
+    "run_4096_envs_dr_delay_s2": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06367434561252594
+    },
+    "run_256_envs_2k": {
+      "fall_rate": 0.21484375,
+      "vel_error": 0.14560773968696594
+    },
+    "run_256_envs_2k_s1": {
+      "fall_rate": 0.3671875,
+      "vel_error": 0.16759765148162842
+    },
+    "run_256_envs_2k_s2": {
+      "fall_rate": 0.333984375,
+      "vel_error": 0.15723450481891632
+    },
+    "run_4096_envs_dr_2k": {
+      "fall_rate": 0.00390625,
+      "vel_error": 0.06862028688192368
+    },
+    "run_4096_envs_dr_2k_s1": {
+      "fall_rate": 0.001953125,
+      "vel_error": 0.06367351859807968
+    },
+    "run_4096_envs_dr_2k_s2": {
+      "fall_rate": 0.0,
+      "vel_error": 0.0677284374833107
+    },
+    "run_4096_envs_dr_delay_2k": {
+      "fall_rate": 0.0,
+      "vel_error": 0.058836430311203
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06086312606930733
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06323659420013428
+    }
+  },
+  "delay40": {
+    "run_4096_envs_dr": {
+      "fall_rate": 0.935546875,
+      "vel_error": 0.34468740224838257
+    },
+    "run_4096_envs_dr_s1": {
+      "fall_rate": 0.833984375,
+      "vel_error": 0.3472169041633606
+    },
+    "run_4096_envs_dr_s2": {
+      "fall_rate": 1.0,
+      "vel_error": 0.45000720024108887
+    },
+    "run_4096_envs_dr_delay": {
+      "fall_rate": 0.0,
+      "vel_error": 0.072321817278862
+    },
+    "run_4096_envs_dr_delay_s1": {
+      "fall_rate": 0.0,
+      "vel_error": 0.07185212522745132
+    },
+    "run_4096_envs_dr_delay_s2": {
+      "fall_rate": 0.0,
+      "vel_error": 0.07286333292722702
+    },
+    "run_256_envs_2k": {
+      "fall_rate": 1.0,
+      "vel_error": 0.6154485940933228
+    },
+    "run_256_envs_2k_s1": {
+      "fall_rate": 1.0,
+      "vel_error": 0.5450577735900879
+    },
+    "run_256_envs_2k_s2": {
+      "fall_rate": 1.0,
+      "vel_error": 0.6121283769607544
+    },
+    "run_4096_envs_dr_2k": {
+      "fall_rate": 0.60546875,
+      "vel_error": 0.22827324271202087
+    },
+    "run_4096_envs_dr_2k_s1": {
+      "fall_rate": 0.298828125,
+      "vel_error": 0.1906999945640564
+    },
+    "run_4096_envs_dr_2k_s2": {
+      "fall_rate": 0.6640625,
+      "vel_error": 0.22938673198223114
+    },
+    "run_4096_envs_dr_delay_2k": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06838382035493851
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+      "fall_rate": 0.0,
+      "vel_error": 0.07105451822280884
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+      "fall_rate": 0.0,
+      "vel_error": 0.06995765119791031
+    }
+  },
+  "delay60": {
+    "run_4096_envs_dr": {
+      "fall_rate": 1.0,
+      "vel_error": 0.7012601494789124
+    },
+    "run_4096_envs_dr_s1": {
+      "fall_rate": 1.0,
+      "vel_error": 0.7095786929130554
+    },
+    "run_4096_envs_dr_s2": {
+      "fall_rate": 1.0,
+      "vel_error": 0.7177847623825073
+    },
+    "run_4096_envs_dr_delay": {
+      "fall_rate": 0.0,
+      "vel_error": 0.09050619602203369
+    },
+    "run_4096_envs_dr_delay_s1": {
+      "fall_rate": 0.001953125,
+      "vel_error": 0.09470730274915695
+    },
+    "run_4096_envs_dr_delay_s2": {
+      "fall_rate": 0.015625,
+      "vel_error": 0.10019035637378693
+    },
+    "run_256_envs_2k": {
+      "fall_rate": 1.0,
+      "vel_error": 0.7543670535087585
+    },
+    "run_256_envs_2k_s1": {
+      "fall_rate": 1.0,
+      "vel_error": 0.6755479574203491
+    },
+    "run_256_envs_2k_s2": {
+      "fall_rate": 1.0,
+      "vel_error": 0.7617867588996887
+    },
+    "run_4096_envs_dr_2k": {
+      "fall_rate": 1.0,
+      "vel_error": 0.6969836354255676
+    },
+    "run_4096_envs_dr_2k_s1": {
+      "fall_rate": 1.0,
+      "vel_error": 0.6505968570709229
+    },
+    "run_4096_envs_dr_2k_s2": {
+      "fall_rate": 1.0,
+      "vel_error": 0.6142390966415405
+    },
+    "run_4096_envs_dr_delay_2k": {
+      "fall_rate": 0.0,
+      "vel_error": 0.09700816869735718
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+      "fall_rate": 0.00390625,
+      "vel_error": 0.09683667123317719
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+      "fall_rate": 0.0,
+      "vel_error": 0.09714644402265549
+    }
+  }
+}

@@ -42,8 +42,17 @@ POLICIES = {
     "Baseline": ["run_4096_envs", "run_4096_envs_s1", "run_4096_envs_s2"],
     "Domain randomization": ["run_4096_envs_dr", "run_4096_envs_dr_s1", "run_4096_envs_dr_s2"],
     "DR + delay": ["run_4096_envs_dr_delay", "run_4096_envs_dr_delay_s1", "run_4096_envs_dr_delay_s2"],
+    "256 robots, 2000 it.": ["run_256_envs_2k", "run_256_envs_2k_s1", "run_256_envs_2k_s2"],
+    "DR, 2000 it.": ["run_4096_envs_dr_2k", "run_4096_envs_dr_2k_s1", "run_4096_envs_dr_2k_s2"],
+    "DR + delay, 2000 it.": [
+        "run_4096_envs_dr_delay_2k", "run_4096_envs_dr_delay_2k_s1", "run_4096_envs_dr_delay_2k_s2",
+    ],
 }
-COLORS = {"Baseline": "#84b9f3", "Domain randomization": "#257de0", "DR + delay": "#0e3d7e"}
+DEFAULT_GROUPS = ["Baseline", "Domain randomization", "DR + delay"]
+COLORS = {
+    "Baseline": "#84b9f3", "Domain randomization": "#257de0", "DR + delay": "#0e3d7e",
+    "256 robots, 2000 it.": "#b9b9b9", "DR, 2000 it.": "#f3a65a", "DR + delay, 2000 it.": "#b3540b",
+}
 
 
 def evaluate_scenario(scenario: str, runs: list[str], num_envs: int, out: Path) -> None:
@@ -172,6 +181,7 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--num_envs", type=int, default=512, help="robots per policy and scenario")
     p.add_argument("--scenarios", nargs="+", choices=list(SCENARIOS), default=list(SCENARIOS))
+    p.add_argument("--groups", nargs="+", choices=list(POLICIES), default=DEFAULT_GROUPS, help="policy groups")
     p.add_argument("--name", default="robustness", help="base name of the files written to ./results")
     p.add_argument("--jobs", type=int, default=4, help="scenarios simulated at the same time on the GPU")
     p.add_argument("--isaaclab", default=DEFAULT_ISAACLAB, help="Isaac Lab repo path (or set ISAACLAB_PATH)")
@@ -179,7 +189,7 @@ def main() -> int:
     p.add_argument("--out", type=Path, default=None, help=argparse.SUPPRESS)
     args = p.parse_args()
 
-    runs = [r for group in POLICIES.values() for r in group if (CHECKPOINTS_DIR / r).is_dir()]
+    runs = [r for g in args.groups for r in POLICIES[g] if (CHECKPOINTS_DIR / r).is_dir()]
     if args.worker:
         evaluate_scenario(args.worker, runs, args.num_envs, args.out)
         return 0
@@ -191,7 +201,7 @@ def main() -> int:
             with log.open("w", encoding="utf-8") as f:
                 subprocess.call(
                     [sys.executable, str(Path(__file__).resolve()), "--worker", s, "--out", str(out),
-                     "--num_envs", str(args.num_envs)],
+                     "--num_envs", str(args.num_envs), "--groups", *args.groups],
                     cwd=args.isaaclab, env={**task_env(), "PYTHONUTF8": "1"}, stdout=f, stderr=subprocess.STDOUT,
                 )
             text = log.read_text(encoding="utf-8", errors="replace")

@@ -13,6 +13,9 @@ logs/
 checkpoints/*/git/
 checkpoints/*/videos/
 
+# 2000-iteration runs (about 46 MB each)
+checkpoints/*_2k*/
+
 # Editors / OS
 .vscode/
 .idea/

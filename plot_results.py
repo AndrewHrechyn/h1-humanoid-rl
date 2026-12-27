@@ -64,7 +64,9 @@ def read_int(path: Path, pattern: str) -> int | None:
 
 
 def is_scaling_run(run_dir: Path) -> bool:
-    """Runs of other tasks (e.g. domain randomization) must not be averaged into the scaling experiment."""
+    """Runs of other tasks or training lengths must not be averaged into the scaling experiment."""
+    if read_int(run_dir / "params" / "agent.yaml", r"^max_iterations:\s*(\d+)") not in (None, ITERATIONS):
+        return False
     manifest = run_dir / "run.json"
     return not manifest.is_file() or json.loads(manifest.read_text(encoding="utf-8")).get("task") == DEFAULT_TASK
 

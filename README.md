@@ -1,12 +1,16 @@
 # H1 Humanoid Locomotion with Massively Parallel RL
 
-Training a **Unitree H1** humanoid to walk and follow velocity commands in **NVIDIA Isaac Lab**, using **PPO** ([rsl_rl](https://github.com/leggedrobotics/rsl_rl)), and an experiment on how the **number of parallel simulated robots** decides whether the policy learns at all. A second experiment tests how **domain randomization** makes the policy robust to slippery floors, pushes, weak motors and control delay. The trained policies also run in **plain MuJoCo**, without Isaac Lab or a GPU.
+Training a **Unitree H1** humanoid to walk and follow velocity commands in **NVIDIA Isaac Lab**, using **PPO** ([rsl_rl](https://github.com/leggedrobotics/rsl_rl)), and an experiment on how the **number of parallel simulated robots** decides how fast the policy learns. A second experiment tests how **domain randomization** makes the policy robust to slippery floors, pushes, weak motors and control delay. A third teaches the robot to **carry a backpack of unknown weight**. The trained policies also run in **plain MuJoCo**, without Isaac Lab or a GPU.
 
 **Trained models:** [huggingface.co/Hre4ka/h1-humanoid-rl](https://huggingface.co/Hre4ka/h1-humanoid-rl)
 
 ![H1 walking](videos/demo.gif)
 
 *16 robots running the final policy (iteration 499) and following random velocity commands (arrows). Full 20 s video: [`videos/h1_walking_4096_envs.mp4`](videos/h1_walking_4096_envs.mp4).*
+
+![Falling and walking with a 25 kg backpack](videos/backpack.gif)
+
+*The same 25 kg backpack and the same commands in MuJoCo: a policy that never trained with a load (left) and one that trained with random backpacks (right). [Details](#carrying-a-backpack-of-unknown-weight), [mp4](videos/backpack.mp4).*
 
 ## Scaling experiment
 
@@ -35,7 +39,8 @@ Same task, same hyperparameters, same 500 PPO iterations. The only thing that ch
 
 ### Takeaways
 
-1. **There is a threshold.** With 64 or 256 robots H1 never learns to stay on its feet in 500 iterations, in **none of the 3 seeds**. With 1024 or more it walks in **every seed**, falls in at most 2 % of episodes and tracks the commanded velocity (linear tracking reward ≈ 0.9 per episode, term weight 1.0). One PPO iteration collects `num_envs × 24` transitions, so below the threshold each update is computed from too few, too noisy samples.
+1. **Within 500 iterations there is a threshold.** With 64 or 256 robots H1 does not learn to stay on its feet, in **none of the 3 seeds**. With 1024 or more it walks in **every seed**, falls in at most 2 % of episodes and tracks the commanded velocity (linear tracking reward ≈ 0.9 per episode, term weight 1.0). One PPO iteration collects `num_envs × 24` transitions, so fewer robots also means less experience in total.
+   **For 256 robots the missing part was experience:** trained for 2000 iterations, they learn to walk in all 3 seeds and stop falling at iteration 680–910. That is 12.3 M steps, as many as 1024 robots collect in 500 iterations. The result is still worse: reward 17–22 against 24.7, and many falls once conditions change ([`results/robustness_2k.md`](results/robustness_2k.md)). 64 robots were not trained longer.
 2. **More robots learn in fewer iterations:** the policy stops falling at iteration 164 / 122 / 99 for 1024 / 2048 / 4096 robots, and the final reward keeps rising with scale (24.7 → 28.7 → 31.9). The spread between seeds (±2–5 iterations, ±0.2–0.8 reward) is much smaller than the gaps between robot counts, so the ordering is not a seed effect.
 3. **Per sample, 1024 robots is the most efficient** (left plot above): it starts walking after about 4 M environment steps, while 4096 robots need about 10 M. Bigger batches give smoother gradients, but each step of experience is worth a little less.
 4. **Per minute, more robots win** (right plot): the GPU simulates 4096 robots at about 140 k steps/s against about 3 k for 64 robots, so the whole 500-iteration run still takes 4–7 minutes. Massive parallelism trades cheap simulated experience for wall-clock time, the core idea behind *Learning to Walk in Minutes* (Rudin et al., 2021).
@@ -73,8 +78,24 @@ Robots that fall within one 20 s episode, % (512 robots per policy, mean ± std 
 
 1. **Randomization makes the policy much more robust at no cost in nominal accuracy:** falls under strong pushes drop from 51 % to 1 %, while the nominal speed error stays the same (0.060–0.065 m/s in all groups).
 2. **Delay has to be trained explicitly.** A 40 ms delay topples nearly every baseline and DR robot. Training with 0–40 ms fixes that and carries over to 60 ms.
-3. **Delay training has a price:** the policy stops falling later (iteration ~135, against ~109 for DR and ~99 for the baseline), and with weak motors it falls more often than plain DR, with a large spread between seeds. Longer training might close this gap; that is not tested.
+3. **Delay training has a price:** the policy stops falling later (iteration ~135, against ~109 for DR and ~99 for the baseline), and with weak motors it falls more often than plain DR, with a large spread between seeds. Longer training does not close this gap (next section).
 4. **Not solved or not known:** ice defeats every policy, and the contribution of each randomized parameter was not measured separately.
+
+### Does longer training help?
+
+DR and DR + delay were trained again for 2000 iterations instead of 500, with 3 seeds each. Falls in % (512 robots per policy); conditions with at most 1 % falls in all four groups are left out:
+
+| Test condition | DR, 500 | DR, 2000 | DR + delay, 500 | DR + delay, 2000 |
+|---|---:|---:|---:|---:|
+| Slippery floor (μ 0.3) | 4.8 ± 2.1 | 6.6 ± 2.2 | 3.1 ± 1.2 | 3.9 ± 3.0 |
+| Ice (μ 0.15)* | 90.4 ± 3.1 | 85.4 ± 6.0 | 88.9 ± 1.7 | 84.0 ± 7.2 |
+| Motor gains ×0.7* | 0.1 ± 0.1 | 0.2 ± 0.3 | 5.7 ± 3.3 | 5.8 ± 4.7 |
+| Pushes 1.5 m/s* | 1.2 ± 1.0 | 1.4 ± 0.4 | 1.9 ± 1.4 | 0.7 ± 0.5 |
+| Combined (moderate, no delay) | 15.5 ± 0.7 | **10.9 ± 1.3** | 8.1 ± 2.9 | **3.6 ± 2.3** |
+| Delay 40 ms | 92.3 ± 8.4 | **52.3 ± 19.6** | 0.0 ± 0.0 | 0.0 ± 0.0 |
+| Delay 60 ms* | 100.0 ± 0.0 | 100.0 ± 0.0 | 0.6 ± 0.9 | 0.1 ± 0.2 |
+
+It helps when several problems come together, but it does not replace variety: DR never trained with delay, and after four times as much training it still falls in half of the episodes at 40 ms. All conditions, speed errors and the 256-robot runs are in [`results/robustness_2k.md`](results/robustness_2k.md). The 500-iteration numbers differ slightly from the table above because it is a separate test run.
 
 **Friction in this simulator:** contact friction is the *maximum* of the foot and ground values, so with the stock ground friction of 1.0 any foot friction below 1.0 has no effect. The DR tasks and the test lower the ground friction to 0.05 so that the foot value decides.
 
@@ -93,6 +114,38 @@ Falls, % of 20 episodes of 20 s per policy with random walking commands and no p
 | Delay 60 ms | 100 | 100 | **0** |
 
 All policies walk in the second simulator, and the main result holds there too: only the policies trained with delay survive 40 ms and more. Differences of a few percent are 1–4 falls out of 60 and mean nothing. Isaac Lab uses MuJoCo-Warp physics here, so the two simulators are related: this tests the export, the control loop and another robot model rather than entirely different physics.
+
+## Carrying a backpack of unknown weight
+
+**Problem.** In MuJoCo, all policies above fall more and more often from about 15 kg on the back. Standing is hard for them too: they tip over backwards. The load pulls the robot back, and the stock task asks it to stand in only 2 % of the commands.
+
+**Training.** The task `Isaac-Velocity-Flat-H1-Backpack` adds to DR + delay:
+
+- a load of 0–25 kg fixed to the torso, different for every robot, with 20 % of the robots carrying nothing;
+- a random centre of mass of the load, up to 10 cm sideways and at different heights and distances from the back;
+- standing in 20 % of the commands instead of 2 %.
+
+The policy does not observe the load. The rewards are unchanged; 3 seeds, 2000 iterations.
+
+![Falls with a backpack](results/backpack.png)
+
+Falls in plain MuJoCo, % of 20 episodes per policy, mean over 3 seeds, all groups trained for 2000 iterations:
+
+| Situation | Load | DR | DR + delay | Backpack |
+|---|---|---:|---:|---:|
+| Walking | 20 kg | 28 | 57 | **0** |
+| Walking | 25 kg | 63 | 100 | **0** |
+| Walking | 30 kg (more than in training) | 90 | 100 | **0** |
+| Walking | 20 kg, packed off-centre | 72 | 100 | **0** |
+| Standing | 20 kg | 27 | 60 | **0** |
+| Walking, then stopping | 20 kg | 43 | 65 | **0** |
+
+1. **The Backpack policies did not fall once in this test:** 1440 episodes over 3 seeds, 8 loads and 3 situations. The true fall rate is low, not exactly zero; a smaller earlier test had 2 falls in 30 episodes of standing without a load.
+2. **They also follow the commanded speed better:** the error with 20 kg is 0.11 m/s, against 0.43 for DR and 0.80 for DR + delay. Without a load all groups are equal (0.07 m/s).
+3. **Longer training alone does not help with loads.** The 500-iteration policies are in [`results/backpack.md`](results/backpack.md) and fail in the same range.
+4. **Not separated:** the load and the extra standing commands were added together, so their individual effect is unknown. The backpack is a rigid box that does not touch anything, and there are no pushes in this test.
+
+**A variant that did not work:** `Isaac-Velocity-Flat-H1-Backpack-Upright` also penalizes a low pelvis and motor torque, to remove the crouched gait. The knees did straighten (about 10° of bend instead of 70°), but 2 of 3 trainings stopped when the simulation returned NaN, and the finished policy often fell while standing with a load. The cause is not known yet.
 
 ## Task
 
@@ -123,6 +176,8 @@ pip install -U huggingface_hub
 hf download Hre4ka/h1-humanoid-rl --include "run_*" --local-dir checkpoints
 ```
 
+The 2000-iteration policies (`*_2k*`), including the backpack ones, are not published yet. To get them, train them with the commands below.
+
 ## Repository layout
 
 ```
@@ -134,20 +189,23 @@ eval_robustness.py  test the trained policies under changed friction, mass, moto
 play_mujoco.py      run an exported policy in plain MuJoCo (viewer, video or headless)
 export_onnx.py      export a checkpoint to ONNX without starting Isaac Lab
 eval_mujoco.py      count falls of all policies in plain MuJoCo
-h1_tasks/           this project's tasks: domain randomization, with and without control delay
+eval_backpack.py    count falls with backpacks of different weight in plain MuJoCo
+h1_tasks/           this project's tasks: domain randomization, control delay, backpack
 common.py           shared paths and helpers
 checkpoints/
   run_4096_envs/    model_*.pt every 50 iterations, exported/policy.{pt,onnx}, params/, TensorBoard events
   run_<N>_envs/     the other robot counts (64, 256, 1024, 2048), seed 42
   run_<N>_envs_s1/  the same robot counts with seed 1 (and _s2 with seed 2)
   run_4096_envs_dr*/  domain randomization and DR + delay (run_4096_envs_dr_delay*), 3 seeds each
+  *_2k*/            2000-iteration runs, including the backpack policies (not in the repository, see Trained models)
 results/            comparison.png, scaling.png, sample_efficiency.png, reward_terms_*.png, summary.md,
                     robustness_delay.* (all 3 groups), robustness.* (earlier test: baseline vs DR, no delay),
-                    mujoco.md (test in plain MuJoCo)
+                    robustness_2k.* (500 against 2000 iterations), mujoco.md (test in plain MuJoCo),
+                    backpack.* (backpacks of 0–30 kg in MuJoCo)
 assets/             architecture diagram, H1 model for MuJoCo (BSD-3, © Unitree Robotics)
 videos/             recorded rollouts of the trained policy
 configs/            the Isaac Lab task and PPO configs used (copied for reference, BSD-3, © Isaac Lab Project Developers)
-scripts/            make_arch_diagram.py and the original PowerShell launch scripts
+scripts/            make_arch_diagram.py, make_backpack_video.py and the original PowerShell launch scripts
 docs/               learning notes on RL for robotics (in Ukrainian)
 ```
 
@@ -187,6 +245,10 @@ python train.py --task Isaac-Velocity-Flat-H1-DR-Delay --name run_4096_envs_dr_d
 # Watch the DR + delay policy with the delay switched on
 python play.py --run run_4096_envs_dr_delay --task Isaac-Velocity-Flat-H1-DR-Delay
 
+# Train with random backpacks, 2000 iterations
+python train.py --task Isaac-Velocity-Flat-H1-Backpack --iterations 2000 --name run_4096_envs_backpack_2k
+python export_onnx.py --run run_4096_envs_backpack_2k    # for play_mujoco.py
+
 # Repeat the robustness test (about 5 min)
 python eval_robustness.py --name robustness_delay
 ```
@@ -197,6 +259,11 @@ python eval_robustness.py --name robustness_delay
 python play_mujoco.py                       # arrow keys: speed and turning, space: stop
 python play_mujoco.py --delay_ms 40         # the baseline falls with a 40 ms motor delay...
 python play_mujoco.py --delay_ms 40 --run run_4096_envs_dr_delay    # ...the policy trained with delay walks on
+python play_mujoco.py --backpack 25         # the baseline with 25 kg on its back
+
+# These need the 2000-iteration runs (see Trained models)
+python play_mujoco.py --backpack 25 --run run_4096_envs_backpack_2k
+python eval_backpack.py --jobs 16           # the backpack test, about 4 min, also needs torch and onnx
 ```
 
 On the first launch Omniverse Kit asks you to accept the NVIDIA Omniverse EULA (or set `OMNI_KIT_ACCEPT_EULA=YES`).
@@ -208,8 +275,11 @@ The exported policy (`checkpoints/run_4096_envs/exported/policy.onnx`) is a plai
 - [x] Scaling sweep: 64 / 256 / 1024 / 2048 / 4096 robots
 - [x] Repeat the sweep with 3 seeds and plot the spread
 - [x] Domain randomization and control delay, with a robustness test
-- [ ] Train DR and DR + delay longer; measure each randomized parameter separately
-- [ ] Find the threshold more precisely (384, 512, 768 robots) and check whether 256 robots learn with more iterations
+- [x] Train DR and DR + delay longer
+- [x] Check whether 256 robots learn with more iterations
+- [x] Carry a backpack of unknown weight
+- [ ] Measure each randomized parameter separately
+- [ ] A straighter gait without the instability of the Upright variant
 - [ ] Reward ablations: remove feet air time / action rate and compare the gait
 - [ ] Rough terrain (`Isaac-Velocity-Rough-H1`) and the Unitree G1
 - [x] Sim-to-sim: run the ONNX policy in MuJoCo
@@ -222,7 +292,7 @@ The exported policy (`checkpoints/run_4096_envs/exported/policy.onnx`) is a plai
 - N. Rudin, D. Hoeller, P. Reist, M. Hutter. *Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning.* CoRL 2021.
 - J. Schulman et al. *Proximal Policy Optimization Algorithms.* 2017.
 
-This project contributes the experiment design, the wrapper scripts (`train.py`, `play.py`, `sweep.py`), the domain randomization tasks (`h1_tasks/`), the analysis (`plot_results.py`, `eval_robustness.py`), the MuJoCo transfer (`play_mujoco.py`, `eval_mujoco.py`) and the results.
+This project contributes the experiment design, the wrapper scripts (`train.py`, `play.py`, `sweep.py`), the domain randomization and backpack tasks (`h1_tasks/`), the analysis (`plot_results.py`, `eval_robustness.py`), the MuJoCo transfer (`play_mujoco.py`, `eval_mujoco.py`, `eval_backpack.py`) and the results.
 
 ## License
 

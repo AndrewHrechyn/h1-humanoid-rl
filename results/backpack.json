@@ -1,0 +1,2072 @@
+{
+ "walk": {
+  "0 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 0.0,
+     "speed_error": 0.04946973192647156
+    },
+    "run_4096_envs_s1": {
+     "falls": 0.0,
+     "speed_error": 0.07478075446234184
+    },
+    "run_4096_envs_s2": {
+     "falls": 0.0,
+     "speed_error": 0.07521300353889503
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 0.0,
+     "speed_error": 0.05229851884798191
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 0.0,
+     "speed_error": 0.06133564056320097
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 0.0,
+     "speed_error": 0.06160740020224449
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 0.0,
+     "speed_error": 0.06927574198149065
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 0.0,
+     "speed_error": 0.058341076192347775
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 0.0,
+     "speed_error": 0.06793059117015071
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 0.0,
+     "speed_error": 0.0665566365229475
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.06850967414006706
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.07501453892476113
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 0.0,
+     "speed_error": 0.07145805947065538
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.07153602088792699
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.07505576347448624
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.06994632715173772
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.06509267541907635
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.07518338270711299
+    }
+   }
+  },
+  "5 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 10.0,
+     "speed_error": 0.14595603328907203
+    },
+    "run_4096_envs_s1": {
+     "falls": 0.0,
+     "speed_error": 0.1652885963929334
+    },
+    "run_4096_envs_s2": {
+     "falls": 0.0,
+     "speed_error": 0.15631385392697397
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 0.0,
+     "speed_error": 0.09840879172417837
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 0.0,
+     "speed_error": 0.0991757861015034
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 0.0,
+     "speed_error": 0.09992431379451162
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 0.0,
+     "speed_error": 0.06837628164420483
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 0.0,
+     "speed_error": 0.09640534518658142
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 0.0,
+     "speed_error": 0.10194558044159668
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 0.0,
+     "speed_error": 0.09698992067037032
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.10542908708050255
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.1190990784748041
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 0.0,
+     "speed_error": 0.14417773534306227
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.12899362394539987
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.16038217229692955
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.07779811499562758
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.0744257897369108
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.0806981612898326
+    }
+   }
+  },
+  "10 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 10.0,
+     "speed_error": 0.25000023696010204
+    },
+    "run_4096_envs_s1": {
+     "falls": 0.0,
+     "speed_error": 0.23700803429807357
+    },
+    "run_4096_envs_s2": {
+     "falls": 0.0,
+     "speed_error": 0.24064127832270507
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 0.0,
+     "speed_error": 0.1733735698122843
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 0.0,
+     "speed_error": 0.15096256194022742
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 0.0,
+     "speed_error": 0.15595208587179757
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 0.0,
+     "speed_error": 0.07235321286615264
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 5.0,
+     "speed_error": 0.1430467106133169
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 0.0,
+     "speed_error": 0.15183276769826556
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 0.0,
+     "speed_error": 0.17424828930689543
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.17363979151068903
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.21931977159428506
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 0.0,
+     "speed_error": 0.23061629979311052
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.22951717179175177
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.26860519650838344
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.09008757084463485
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.08630597314144133
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.08883190949120347
+    }
+   }
+  },
+  "15 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 30.0,
+     "speed_error": 0.36829905320619655
+    },
+    "run_4096_envs_s1": {
+     "falls": 5.0,
+     "speed_error": 0.3118424889187621
+    },
+    "run_4096_envs_s2": {
+     "falls": 0.0,
+     "speed_error": 0.3243504128333517
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 0.0,
+     "speed_error": 0.2560394512165002
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 10.0,
+     "speed_error": 0.17896480551675922
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 5.0,
+     "speed_error": 0.2110943729494759
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 20.0,
+     "speed_error": 0.16484413426383798
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 35.0,
+     "speed_error": 0.21872816708259674
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 10.0,
+     "speed_error": 0.206950522305455
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 5.0,
+     "speed_error": 0.2628169249744572
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 5.0,
+     "speed_error": 0.25940741093090475
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 10.0,
+     "speed_error": 0.3254125539271168
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 0.0,
+     "speed_error": 0.3611129802737638
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 10.0,
+     "speed_error": 0.2900014232859813
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 20.0,
+     "speed_error": 0.35877951905766653
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.10438992882380875
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.09773468128810521
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.09724375295774242
+    }
+   }
+  },
+  "20 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 50.0,
+     "speed_error": 0.3844324789061473
+    },
+    "run_4096_envs_s1": {
+     "falls": 5.0,
+     "speed_error": 0.4043331627144843
+    },
+    "run_4096_envs_s2": {
+     "falls": 20.0,
+     "speed_error": 0.554191049133599
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 10.0,
+     "speed_error": 0.333341873316749
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 35.0,
+     "speed_error": 0.36362827496309763
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 0.0,
+     "speed_error": 0.2853431168157575
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 90.0,
+     "speed_error": 0.3593909701833306
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 85.0,
+     "speed_error": 0.32157656449801947
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 75.0,
+     "speed_error": 0.26393778743119195
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 30.0,
+     "speed_error": 0.4222752359142883
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 5.0,
+     "speed_error": 0.3891552148714683
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 50.0,
+     "speed_error": 0.4743381752840561
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 25.0,
+     "speed_error": 0.757196752606931
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 95.0,
+     "speed_error": 1.0433840576633446
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 50.0,
+     "speed_error": 0.5905169648021215
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.119160539723824
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.10811902802336512
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.105696489342502
+    }
+   }
+  },
+  "25 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 75.0,
+     "speed_error": 0.5200708182202536
+    },
+    "run_4096_envs_s1": {
+     "falls": 5.0,
+     "speed_error": 0.6053877259089433
+    },
+    "run_4096_envs_s2": {
+     "falls": 65.0,
+     "speed_error": 0.6565434335747105
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 30.0,
+     "speed_error": 0.41851128826572465
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 80.0,
+     "speed_error": 0.6856062677531161
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 55.0,
+     "speed_error": 0.3729181387108455
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 100.0,
+     "speed_error": 0.4475024683083098
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 100.0,
+     "speed_error": 0.6868595131746542
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 55.0,
+     "speed_error": 0.6947727613516143
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 50.0,
+     "speed_error": 0.6571125523373704
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 85.0,
+     "speed_error": 0.8249186186115472
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 100.0,
+     "speed_error": 1.8953725910246453
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 100.0,
+     "speed_error": 1.1488867329335826
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.13414442895489548
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.11766096412212905
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.11529351776892886
+    }
+   }
+  },
+  "30 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 95.0,
+     "speed_error": 0.8041017030245559
+    },
+    "run_4096_envs_s1": {
+     "falls": 70.0,
+     "speed_error": 0.9959952923943877
+    },
+    "run_4096_envs_s2": {
+     "falls": 95.0,
+     "speed_error": 0.6345575397827158
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 60.0,
+     "speed_error": 0.5096896562537816
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 95.0,
+     "speed_error": 1.0827372029665883
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 95.0,
+     "speed_error": 0.5645265284267071
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 85.0,
+     "speed_error": 0.9889067435525343
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 90.0,
+     "speed_error": 0.7502893744176139
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 95.0,
+     "speed_error": 0.7525113122254176
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.15017848851461343
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.12599705416221127
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.12672897059155475
+    }
+   }
+  },
+  "20 kg off-centre": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 95.0,
+     "speed_error": 0.7122677093603672
+    },
+    "run_4096_envs_s1": {
+     "falls": 40.0,
+     "speed_error": 0.8852957473964383
+    },
+    "run_4096_envs_s2": {
+     "falls": 100.0,
+     "speed_error": 2.0565214379624526
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 80.0,
+     "speed_error": 0.5673657383407911
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 95.0,
+     "speed_error": 1.113147873451234
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 100.0,
+     "speed_error": 0.9181604998786359
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 100.0,
+     "speed_error": 0.7288110771556896
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 55.0,
+     "speed_error": 0.7919223115325043
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 95.0,
+     "speed_error": 1.1266295864056162
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 65.0,
+     "speed_error": 1.078506177917478
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 100.0,
+     "speed_error": 2.035141199545362
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.23070831404246206
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.1302333713939232
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.13185262126535494
+    }
+   }
+  }
+ },
+ "stand": {
+  "0 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   }
+  },
+  "5 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 40.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 5.0,
+     "speed_error": null
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   }
+  },
+  "10 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 5.0,
+     "speed_error": null
+    },
+    "run_4096_envs_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 45.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 10.0,
+     "speed_error": null
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   }
+  },
+  "15 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 40.0,
+     "speed_error": null
+    },
+    "run_4096_envs_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 5.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 70.0,
+     "speed_error": null
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 50.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   }
+  },
+  "20 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 90.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 15.0,
+     "speed_error": null
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 80.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 80.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   }
+  },
+  "25 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 95.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 85.0,
+     "speed_error": null
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   }
+  },
+  "30 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   }
+  },
+  "20 kg off-centre": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_s1": {
+     "falls": 15.0,
+     "speed_error": null
+    },
+    "run_4096_envs_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": null
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": null
+    }
+   }
+  }
+ },
+ "stop": {
+  "0 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 35.0,
+     "speed_error": 0.04933003437974591
+    },
+    "run_4096_envs_s1": {
+     "falls": 0.0,
+     "speed_error": 0.0750471877029324
+    },
+    "run_4096_envs_s2": {
+     "falls": 0.0,
+     "speed_error": 0.07542070732446464
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 25.0,
+     "speed_error": 0.05198516864794376
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 0.0,
+     "speed_error": 0.06134223246943843
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 0.0,
+     "speed_error": 0.06144921654503404
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 0.0,
+     "speed_error": 0.06925288696540949
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 0.0,
+     "speed_error": 0.05815392511880727
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 0.0,
+     "speed_error": 0.06786296282389025
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 0.0,
+     "speed_error": 0.06600890207128307
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.06811174130015812
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.07509405661559387
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 0.0,
+     "speed_error": 0.07173883390210763
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.07161473872019149
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.07555310372479093
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.0699526574436449
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.06486279829098264
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.07473495253235914
+    }
+   }
+  },
+  "5 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 15.0,
+     "speed_error": 0.14581383086360641
+    },
+    "run_4096_envs_s1": {
+     "falls": 0.0,
+     "speed_error": 0.16563866050635218
+    },
+    "run_4096_envs_s2": {
+     "falls": 0.0,
+     "speed_error": 0.15658415815488333
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 50.0,
+     "speed_error": 0.09874334060153996
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 0.0,
+     "speed_error": 0.1143259772527158
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 0.0,
+     "speed_error": 0.09950614883081697
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 0.0,
+     "speed_error": 0.06816650981180662
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 0.0,
+     "speed_error": 0.09901847302506986
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 0.0,
+     "speed_error": 0.1071862877309246
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 0.0,
+     "speed_error": 0.09984484845789982
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.10578405557632897
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.11951868095462914
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 0.0,
+     "speed_error": 0.14419473992009216
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.1284588041282754
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.15997414890729245
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.0778968494765765
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.07454858237250007
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.08063509031506115
+    }
+   }
+  },
+  "10 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 15.0,
+     "speed_error": 0.266205612289294
+    },
+    "run_4096_envs_s1": {
+     "falls": 0.0,
+     "speed_error": 0.23808493833673078
+    },
+    "run_4096_envs_s2": {
+     "falls": 0.0,
+     "speed_error": 0.24082465084821558
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 25.0,
+     "speed_error": 0.17759041217159488
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 0.0,
+     "speed_error": 0.15380179968853228
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 0.0,
+     "speed_error": 0.16042777267374664
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 0.0,
+     "speed_error": 0.07227925084699748
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 5.0,
+     "speed_error": 0.15875991131838182
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 10.0,
+     "speed_error": 0.1551053225214462
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 0.0,
+     "speed_error": 0.17377114839482077
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.17352973407858027
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.2219595444401975
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 0.0,
+     "speed_error": 0.23164975308400523
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.22843933361476876
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.267885886774676
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.08983983793184606
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.08585457424491794
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.08906298631960614
+    }
+   }
+  },
+  "15 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 45.0,
+     "speed_error": 0.3614454553646108
+    },
+    "run_4096_envs_s1": {
+     "falls": 0.0,
+     "speed_error": 0.31123319801481036
+    },
+    "run_4096_envs_s2": {
+     "falls": 5.0,
+     "speed_error": 0.3248130610533077
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 15.0,
+     "speed_error": 0.2524585375008864
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 10.0,
+     "speed_error": 0.24970026269244605
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 10.0,
+     "speed_error": 0.23056342568491267
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 40.0,
+     "speed_error": 0.22286559092105523
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 100.0,
+     "speed_error": 0.4422440286603846
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 55.0,
+     "speed_error": 0.2144765710044015
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 35.0,
+     "speed_error": 0.28739144461852767
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.26148138758542305
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.30194470704804
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 0.0,
+     "speed_error": 0.36744406368954124
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 15.0,
+     "speed_error": 0.28854636672664485
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 30.0,
+     "speed_error": 0.36316571808433146
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.10326414935052
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.09817236192433171
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.09759355236249836
+    }
+   }
+  },
+  "20 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 100.0,
+     "speed_error": 0.39256217799364035
+    },
+    "run_4096_envs_s1": {
+     "falls": 0.0,
+     "speed_error": 0.40285611189881826
+    },
+    "run_4096_envs_s2": {
+     "falls": 55.0,
+     "speed_error": 0.5866181778339551
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 95.0,
+     "speed_error": 0.3727707026601902
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 100.0,
+     "speed_error": 0.5236076429368279
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 5.0,
+     "speed_error": 0.2971227564657387
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 100.0,
+     "speed_error": 0.6065507643940388
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 100.0,
+     "speed_error": 0.6261936699306013
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 100.0,
+     "speed_error": 0.32664512280438635
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 65.0,
+     "speed_error": 0.4077319194974889
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 20.0,
+     "speed_error": 0.42860923380272004
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 45.0,
+     "speed_error": 0.5748188872471113
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 45.0,
+     "speed_error": 0.8534714822806134
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 100.0,
+     "speed_error": 1.301336333520138
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 50.0,
+     "speed_error": 0.6984362456688336
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.11925707502955021
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.10787187826401648
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.10640092071243099
+    }
+   }
+  },
+  "25 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 100.0,
+     "speed_error": 0.5091776683243484
+    },
+    "run_4096_envs_s1": {
+     "falls": 0.0,
+     "speed_error": 0.6392450411749897
+    },
+    "run_4096_envs_s2": {
+     "falls": 100.0,
+     "speed_error": 0.7422612987969892
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 100.0,
+     "speed_error": 0.5635780618665434
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 100.0,
+     "speed_error": 0.8639905200427733
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 95.0,
+     "speed_error": 0.45165014672011566
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 100.0,
+     "speed_error": 0.31892367966287927
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 100.0,
+     "speed_error": 0.6868595131746542
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 100.0,
+     "speed_error": 0.7752642092967746
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 45.0,
+     "speed_error": 0.6815047334568956
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 85.0,
+     "speed_error": 0.860750660324753
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 100.0,
+     "speed_error": 1.8953725910246453
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 100.0,
+     "speed_error": 0.9347840116517807
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.1344126630737324
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.11796055274486344
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.1153417413936788
+    }
+   }
+  },
+  "30 kg": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 100.0,
+     "speed_error": 1.0099385814537734
+    },
+    "run_4096_envs_s1": {
+     "falls": 100.0,
+     "speed_error": 1.0322241939524044
+    },
+    "run_4096_envs_s2": {
+     "falls": 100.0,
+     "speed_error": 0.960869680480879
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 100.0,
+     "speed_error": 0.5524593658999133
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 100.0,
+     "speed_error": 1.1706229536569517
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 100.0,
+     "speed_error": 0.7215831859350692
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 100.0,
+     "speed_error": 1.082775973184967
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 100.0,
+     "speed_error": 0.7264666577858274
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 100.0,
+     "speed_error": 0.8990118871861889
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.15078697191814464
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.12608113926756845
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.12642686082348747
+    }
+   }
+  },
+  "20 kg off-centre": {
+   "Baseline, 500 it.": {
+    "run_4096_envs": {
+     "falls": 100.0,
+     "speed_error": 0.8810290956991133
+    },
+    "run_4096_envs_s1": {
+     "falls": 45.0,
+     "speed_error": 0.8213827485377825
+    },
+    "run_4096_envs_s2": {
+     "falls": 100.0,
+     "speed_error": 2.0565214379624526
+    }
+   },
+   "DR, 500 it.": {
+    "run_4096_envs_dr": {
+     "falls": 100.0,
+     "speed_error": 1.0309263381997926
+    },
+    "run_4096_envs_dr_s1": {
+     "falls": 100.0,
+     "speed_error": 1.1671475631983974
+    },
+    "run_4096_envs_dr_s2": {
+     "falls": 100.0,
+     "speed_error": 1.0247509033489717
+    }
+   },
+   "DR + delay, 500 it.": {
+    "run_4096_envs_dr_delay": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_s1": {
+     "falls": 100.0,
+     "speed_error": 0.7288110771556896
+    },
+    "run_4096_envs_dr_delay_s2": {
+     "falls": 100.0,
+     "speed_error": null
+    }
+   },
+   "DR, 2000 it.": {
+    "run_4096_envs_dr_2k": {
+     "falls": 100.0,
+     "speed_error": 0.8490514301808928
+    },
+    "run_4096_envs_dr_2k_s1": {
+     "falls": 100.0,
+     "speed_error": 1.0531802159730894
+    },
+    "run_4096_envs_dr_2k_s2": {
+     "falls": 50.0,
+     "speed_error": 1.1596278360400774
+    }
+   },
+   "DR + delay, 2000 it.": {
+    "run_4096_envs_dr_delay_2k": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s1": {
+     "falls": 100.0,
+     "speed_error": null
+    },
+    "run_4096_envs_dr_delay_2k_s2": {
+     "falls": 100.0,
+     "speed_error": 2.035141199545362
+    }
+   },
+   "Backpack, 2000 it.": {
+    "run_4096_envs_backpack_2k": {
+     "falls": 0.0,
+     "speed_error": 0.23092957652919494
+    },
+    "run_4096_envs_backpack_2k_s1": {
+     "falls": 0.0,
+     "speed_error": 0.1295225106350949
+    },
+    "run_4096_envs_backpack_2k_s2": {
+     "falls": 0.0,
+     "speed_error": 0.13212209178908235
+    }
+   }
+  }
+ }
+}

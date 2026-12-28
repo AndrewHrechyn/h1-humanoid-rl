@@ -1,5 +1,5 @@
 # Everything that runs without Isaac Lab. Tested with Python 3.12 on Windows 11.
-# Training (train.py, play.py, sweep.py, eval_robustness.py) needs Isaac Lab instead, see docs/usage.md.
+# Training (train.py, play.py, sweep.py, eval_robustness.py) needs Isaac Lab instead, see "How to run" in README.md.
 
 # Run a policy in MuJoCo: play_mujoco.py
 mujoco==3.12.0

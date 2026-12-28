@@ -34,6 +34,9 @@ SIM_DT = 0.0025  # physics step, s
 CONTROL_DT = 0.02  # the policy acts 50 times per second, as in training
 ACTION_SCALE = 0.5
 
+# Height map of the stairs policies: points around the torso, forward and left, m (same order as in Isaac Lab)
+MAP_X, MAP_Y = (a.ravel() for a in np.meshgrid(np.linspace(-0.8, 0.8, 17), np.linspace(-0.5, 0.5, 11)))
+
 # Joint order of the policy's inputs and outputs: (default angle, stiffness, damping), from params/env.yaml
 LEG = {"hip_yaw": (0.0, 150, 5), "hip_roll": (0.0, 150, 5), "hip_pitch": (-0.28, 200, 5), "knee": (0.79, 200, 5),
        "ankle": (-0.52, 20, 4)}
@@ -55,8 +58,11 @@ class H1:
                  backpack_com: tuple[float, float, float] = (0.0, 0.0, 0.0),
                  terrain: tuple[str, float] | None = None, terrain_seed: int = 0):
         spec = mujoco.MjSpec.from_file(str(SCENE))
+        self.terrain = terrain
         self.ground = mujoco_terrain.heights(*terrain, terrain_seed) if terrain else None
-        if terrain:
+        if terrain and terrain[0].startswith("stairs"):
+            mujoco_terrain.add_stairs(spec, *terrain)
+        elif terrain:
             mujoco_terrain.replace_floor(spec, self.ground)
         if backpack_kg > 0:
             # a rigid box fixed to the back; it adds weight but does not collide with anything
@@ -74,6 +80,7 @@ class H1:
         self.model.geom_friction[self.model.geom_bodyid != 0, 0] = min(friction, 1.0)
         self.data = mujoco.MjData(self.model)
         self.policy = ort.InferenceSession(str(policy), providers=["CPUExecutionProvider"])
+        self.sees_ground = self.policy.get_inputs()[0].shape[1] > 69
 
         # look joints up by name, so nothing depends on the order inside the XML file
         joints = [self.model.joint(n) for n in JOINTS]
@@ -111,7 +118,19 @@ class H1:
             self.data.qpos[self.qpos_ids] - self.default,
             self.data.qvel[self.qvel_ids],
             self.last_action,
+            self.height_map() if self.sees_ground else [],
         ])
+
+    def ground_height(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        return np.zeros_like(x) if self.terrain is None else mujoco_terrain.heights_at(*self.terrain, self.ground, x, y)
+
+    def height_map(self) -> np.ndarray:
+        """How far each point of the ground is below the torso frame, minus 0.5 m."""
+        torso = self.data.body("torso_link")
+        forward = torso.xmat[[0, 3]] / np.linalg.norm(torso.xmat[[0, 3]])  # heading, without tilt
+        x = torso.xpos[0] + forward[0] * MAP_X - forward[1] * MAP_Y
+        y = torso.xpos[1] + forward[1] * MAP_X + forward[0] * MAP_Y
+        return np.clip(torso.xpos[2] - self.ground_height(x, y) - 0.5, -1, 1)
 
     def step(self, command: np.ndarray) -> None:
         """One control step: ask the policy for joint targets, then let the motors track them."""
@@ -128,7 +147,7 @@ class H1:
 
     def fallen(self) -> bool:
         pelvis = self.data.body("pelvis")
-        ground = 0.0 if self.ground is None else mujoco_terrain.height_at(self.ground, *pelvis.xpos[:2])
+        ground = self.ground_height(*pelvis.xpos[:2])
         return pelvis.xpos[2] - ground < 0.6 or pelvis.xmat[8] < 0.5
 
 

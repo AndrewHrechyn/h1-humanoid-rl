@@ -7,6 +7,9 @@ Examples:
     python scripts/make_backpack_video.py --left run_4096_envs_backpack_2k --right run_4096_envs_rough_blind \
         --titles "Trained on a flat floor" "Trained on uneven ground" --kg 20 --terrain blocks --terrain_size 0.16 \
         --out videos/terrain.mp4
+    python scripts/make_backpack_video.py --left run_4096_envs_stairs_blind --right run_4096_envs_stairs \
+        --titles "Blind" "With a height map" --kg 20 --terrain stairs_up --terrain_size 0.18 --walk_s 8 \
+        --camera 50 -18 --out videos/stairs.mp4
 """
 
 from __future__ import annotations
@@ -32,14 +35,14 @@ EVERY = 2  # 25 frames per second
 
 
 def record(run: str, title: str, kg: float, walk_s: float, stop_s: float, vx: float,
-           terrain: tuple[str, float] | None) -> list[Image.Image]:
+           terrain: tuple[str, float] | None, azimuth: float = 125, elevation: float = -12) -> list[Image.Image]:
     robot = H1(PROJECT_DIR / "checkpoints" / run / "exported" / "policy.onnx", backpack_kg=kg, terrain=terrain)
     robot.model.vis.global_.offwidth, robot.model.vis.global_.offheight = W, H
     renderer = mujoco.Renderer(robot.model, H, W)
     camera = mujoco.MjvCamera()
     camera.type = mujoco.mjtCamera.mjCAMERA_TRACKING
     camera.trackbodyid = robot.model.body("pelvis").id
-    camera.distance, camera.azimuth, camera.elevation = 3.6, 125, -12
+    camera.distance, camera.azimuth, camera.elevation = 3.6, azimuth, elevation
     big, small = (ImageFont.load_default(size) for size in (26, 21))
     frames, fell_at = [], None
     for i in range(round((walk_s + stop_s) / CONTROL_DT)):
@@ -72,6 +75,9 @@ def main() -> int:
     p.add_argument("--right", default="run_4096_envs_backpack_2k")
     p.add_argument("--kg", type=float, default=25)
     p.add_argument("--vx", type=float, default=0.8)
+    p.add_argument("--walk_s", type=float, default=6, help="seconds of walking before the stop command")
+    p.add_argument("--camera", type=float, nargs=2, default=(125, -12), metavar=("AZIMUTH", "ELEVATION"),
+                   help="viewing direction in degrees; an azimuth below 90 looks from behind the robot")
     p.add_argument("--titles", nargs=2, default=("Trained without a backpack", "Trained with random backpacks"))
     p.add_argument("--terrain", choices=list(TERRAINS), default=None)
     p.add_argument("--terrain_size", type=float, default=0.16)
@@ -79,8 +85,8 @@ def main() -> int:
     args = p.parse_args()
 
     terrain = (args.terrain, args.terrain_size) if args.terrain else None
-    left = record(args.left, args.titles[0], args.kg, 6, 3, args.vx, terrain)
-    right = record(args.right, args.titles[1], args.kg, 6, 3, args.vx, terrain)
+    left = record(args.left, args.titles[0], args.kg, args.walk_s, 3, args.vx, terrain, *args.camera)
+    right = record(args.right, args.titles[1], args.kg, args.walk_s, 3, args.vx, terrain, *args.camera)
     pairs = [np.hstack([np.asarray(a), np.full((H, 8, 3), 255, np.uint8), np.asarray(b)]) for a, b in zip(left, right)]
     fps = round(1 / CONTROL_DT / EVERY)
     imageio.mimsave(args.out, pairs, fps=fps, macro_block_size=8)

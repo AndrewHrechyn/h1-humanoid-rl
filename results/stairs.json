@@ -1,0 +1,994 @@
+{
+ "stairs": {
+  "stairs_up 0.1 0": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   }
+  },
+  "stairs_up 0.15 0": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "finished": 30.0,
+     "fell": 70.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "finished": 35.0,
+     "fell": 65.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "finished": 15.0,
+     "fell": 85.0,
+     "too_slow": 0.0
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   }
+  },
+  "stairs_up 0.18 0": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "finished": 0.0,
+     "fell": 100.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "finished": 2.5,
+     "fell": 97.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "finished": 0.0,
+     "fell": 100.0,
+     "too_slow": 0.0
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "finished": 82.5,
+     "fell": 17.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "finished": 85.0,
+     "fell": 15.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "finished": 85.0,
+     "fell": 15.0,
+     "too_slow": 0.0
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 90.0,
+     "fell": 0.0,
+     "too_slow": 10.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    }
+   }
+  },
+  "stairs_up 0.1 20": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "finished": 47.5,
+     "fell": 52.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "finished": 87.5,
+     "fell": 12.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "finished": 32.5,
+     "fell": 67.5,
+     "too_slow": 0.0
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "finished": 92.5,
+     "fell": 0.0,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   }
+  },
+  "stairs_up 0.15 20": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "finished": 0.0,
+     "fell": 100.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "finished": 0.0,
+     "fell": 100.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "finished": 0.0,
+     "fell": 100.0,
+     "too_slow": 0.0
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "finished": 95.0,
+     "fell": 2.5,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "finished": 80.0,
+     "fell": 17.5,
+     "too_slow": 2.5
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 92.5,
+     "fell": 0.0,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 77.5,
+     "fell": 15.0,
+     "too_slow": 7.5
+    }
+   }
+  },
+  "stairs_up 0.18 20": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "finished": 0.0,
+     "fell": 100.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "finished": 0.0,
+     "fell": 100.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "finished": 0.0,
+     "fell": 100.0,
+     "too_slow": 0.0
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "finished": 22.5,
+     "fell": 75.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "finished": 12.5,
+     "fell": 87.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "finished": 0.0,
+     "fell": 100.0,
+     "too_slow": 0.0
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "finished": 80.0,
+     "fell": 2.5,
+     "too_slow": 17.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 82.5,
+     "fell": 0.0,
+     "too_slow": 17.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 47.5,
+     "fell": 25.0,
+     "too_slow": 27.5
+    }
+   }
+  },
+  "stairs_down 0.1 0": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "finished": 85.0,
+     "fell": 0.0,
+     "too_slow": 15.0
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "finished": 72.5,
+     "fell": 0.0,
+     "too_slow": 27.5
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "finished": 92.5,
+     "fell": 0.0,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   }
+  },
+  "stairs_down 0.15 0": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "finished": 60.0,
+     "fell": 32.5,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "finished": 60.0,
+     "fell": 40.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "finished": 47.5,
+     "fell": 42.5,
+     "too_slow": 10.0
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "finished": 77.5,
+     "fell": 0.0,
+     "too_slow": 22.5
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "finished": 87.5,
+     "fell": 0.0,
+     "too_slow": 12.5
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "finished": 92.5,
+     "fell": 0.0,
+     "too_slow": 7.5
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   }
+  },
+  "stairs_down 0.18 0": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "finished": 27.5,
+     "fell": 72.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "finished": 7.5,
+     "fell": 92.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "finished": 25.0,
+     "fell": 75.0,
+     "too_slow": 0.0
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "finished": 75.0,
+     "fell": 0.0,
+     "too_slow": 25.0
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "finished": 75.0,
+     "fell": 2.5,
+     "too_slow": 22.5
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "finished": 87.5,
+     "fell": 2.5,
+     "too_slow": 10.0
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "finished": 87.5,
+     "fell": 2.5,
+     "too_slow": 10.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 90.0,
+     "fell": 7.5,
+     "too_slow": 2.5
+    }
+   }
+  },
+  "stairs_down 0.1 20": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "finished": 60.0,
+     "fell": 30.0,
+     "too_slow": 10.0
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "finished": 90.0,
+     "fell": 10.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "finished": 95.0,
+     "fell": 2.5,
+     "too_slow": 2.5
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "finished": 47.5,
+     "fell": 0.0,
+     "too_slow": 52.5
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "finished": 57.5,
+     "fell": 0.0,
+     "too_slow": 42.5
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "finished": 92.5,
+     "fell": 0.0,
+     "too_slow": 7.5
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   }
+  },
+  "stairs_down 0.15 20": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "finished": 7.5,
+     "fell": 92.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "finished": 17.5,
+     "fell": 82.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "finished": 12.5,
+     "fell": 87.5,
+     "too_slow": 0.0
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "finished": 42.5,
+     "fell": 15.0,
+     "too_slow": 42.5
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "finished": 37.5,
+     "fell": 12.5,
+     "too_slow": 50.0
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "finished": 92.5,
+     "fell": 5.0,
+     "too_slow": 2.5
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "finished": 80.0,
+     "fell": 0.0,
+     "too_slow": 20.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 92.5,
+     "fell": 2.5,
+     "too_slow": 5.0
+    }
+   }
+  },
+  "stairs_down 0.18 20": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "finished": 2.5,
+     "fell": 97.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "finished": 0.0,
+     "fell": 100.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "finished": 0.0,
+     "fell": 100.0,
+     "too_slow": 0.0
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "finished": 45.0,
+     "fell": 42.5,
+     "too_slow": 12.5
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "finished": 32.5,
+     "fell": 62.5,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "finished": 67.5,
+     "fell": 30.0,
+     "too_slow": 2.5
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "finished": 60.0,
+     "fell": 25.0,
+     "too_slow": 15.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 95.0,
+     "fell": 2.5,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 70.0,
+     "fell": 17.5,
+     "too_slow": 12.5
+    }
+   }
+  }
+ },
+ "ground": {
+  "bumps 0.14 0": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.10490953783260411
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.09428772203343783
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 5.0,
+     "speed_error": 0.10873058649529466
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "falls": 0.0,
+     "speed_error": 0.08917015419534222
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.09964812854444126
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.09580384187258217
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "falls": 5.0,
+     "speed_error": 0.09460148851863272
+    },
+    "run_4096_envs_stairs_s1": {
+     "falls": 5.0,
+     "speed_error": 0.08960058668613724
+    },
+    "run_4096_envs_stairs_s2": {
+     "falls": 0.0,
+     "speed_error": 0.08605154426810083
+    }
+   }
+  },
+  "bumps 0.14 20": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.1487082283788526
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.12512601961253775
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.13206167047368758
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "falls": 0.0,
+     "speed_error": 0.12364474889308597
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "falls": 5.0,
+     "speed_error": 0.11656358965802541
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.13596809315968353
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "falls": 15.0,
+     "speed_error": 0.10388277913373645
+    },
+    "run_4096_envs_stairs_s1": {
+     "falls": 5.0,
+     "speed_error": 0.09774041285263049
+    },
+    "run_4096_envs_stairs_s2": {
+     "falls": 0.0,
+     "speed_error": 0.099866128915962
+    }
+   }
+  },
+  "blocks 0.16 0": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "falls": 5.0,
+     "speed_error": 0.10529105924947497
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.0910697498846453
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 10.0,
+     "speed_error": 0.09605173824930463
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "falls": 0.0,
+     "speed_error": 0.08997380734400887
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.09569268246371063
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.0942315364509719
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "falls": 5.0,
+     "speed_error": 0.09412877487262797
+    },
+    "run_4096_envs_stairs_s1": {
+     "falls": 5.0,
+     "speed_error": 0.08909200246218794
+    },
+    "run_4096_envs_stairs_s2": {
+     "falls": 0.0,
+     "speed_error": 0.0864395208352789
+    }
+   }
+  },
+  "blocks 0.16 20": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "falls": 5.0,
+     "speed_error": 0.11294941340826448
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 10.0,
+     "speed_error": 0.10591922642406025
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 15.0,
+     "speed_error": 0.11241745018959354
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "falls": 5.0,
+     "speed_error": 0.10123001183268782
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.10453240249346565
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "falls": 5.0,
+     "speed_error": 0.12140703314089825
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "falls": 20.0,
+     "speed_error": 0.10606903824199922
+    },
+    "run_4096_envs_stairs_s1": {
+     "falls": 5.0,
+     "speed_error": 0.09359660212201187
+    },
+    "run_4096_envs_stairs_s2": {
+     "falls": 0.0,
+     "speed_error": 0.0956437666654236
+    }
+   }
+  },
+  "uphill 0.4 0": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.18226597368151715
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 5.0,
+     "speed_error": 0.11656915713922308
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.1428639356727617
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "falls": 0.0,
+     "speed_error": 0.16195356137562128
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.1576704155838159
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.16774582789426323
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "falls": 0.0,
+     "speed_error": 0.14717939219674467
+    },
+    "run_4096_envs_stairs_s1": {
+     "falls": 0.0,
+     "speed_error": 0.14037090859187745
+    },
+    "run_4096_envs_stairs_s2": {
+     "falls": 10.0,
+     "speed_error": 0.13987920429950787
+    }
+   }
+  },
+  "uphill 0.4 20": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "falls": 10.0,
+     "speed_error": 0.22893141025471936
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 20.0,
+     "speed_error": 0.1343843428868072
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 5.0,
+     "speed_error": 0.17776772097521007
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "falls": 15.0,
+     "speed_error": 0.20813625104155048
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.1631664488024886
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "falls": 20.0,
+     "speed_error": 0.21873694763721874
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "falls": 15.0,
+     "speed_error": 0.1990504138964658
+    },
+    "run_4096_envs_stairs_s1": {
+     "falls": 10.0,
+     "speed_error": 0.194251819023453
+    },
+    "run_4096_envs_stairs_s2": {
+     "falls": 40.0,
+     "speed_error": 0.20243717481603316
+    }
+   }
+  },
+  "downhill 0.4 0": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "falls": 0.0,
+     "speed_error": 0.14181476688278444
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.15076267637553062
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.15867997001594591
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "falls": 0.0,
+     "speed_error": 0.17293338971874003
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.1477693077626317
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.163071770083609
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "falls": 0.0,
+     "speed_error": 0.11597880103117017
+    },
+    "run_4096_envs_stairs_s1": {
+     "falls": 0.0,
+     "speed_error": 0.12973977943052487
+    },
+    "run_4096_envs_stairs_s2": {
+     "falls": 0.0,
+     "speed_error": 0.10190262645482895
+    }
+   }
+  },
+  "downhill 0.4 20": {
+   "Uneven ground, blind": {
+    "run_4096_envs_rough_blind": {
+     "falls": 40.0,
+     "speed_error": 0.19212784634726485
+    },
+    "run_4096_envs_rough_blind_s1": {
+     "falls": 35.0,
+     "speed_error": 0.14740524332579621
+    },
+    "run_4096_envs_rough_blind_s2": {
+     "falls": 35.0,
+     "speed_error": 0.15714610664793555
+    }
+   },
+   "Stairs, blind": {
+    "run_4096_envs_stairs_blind": {
+     "falls": 5.0,
+     "speed_error": 0.15538254002770685
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "falls": 0.0,
+     "speed_error": 0.12513826557831179
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "falls": 0.0,
+     "speed_error": 0.13184392427199776
+    }
+   },
+   "Stairs, height map": {
+    "run_4096_envs_stairs": {
+     "falls": 0.0,
+     "speed_error": 0.11711753099999027
+    },
+    "run_4096_envs_stairs_s1": {
+     "falls": 0.0,
+     "speed_error": 0.10722040254155327
+    },
+    "run_4096_envs_stairs_s2": {
+     "falls": 0.0,
+     "speed_error": 0.12860681932765036
+    }
+   }
+  }
+ }
+}

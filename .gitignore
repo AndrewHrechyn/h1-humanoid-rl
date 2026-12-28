@@ -16,6 +16,7 @@ checkpoints/*/videos/
 # 2000-iteration runs and the runs continued from them (up to 46 MB each)
 checkpoints/*_2k*/
 checkpoints/*_rough_blind*/
+checkpoints/*_stairs*/
 
 # Editors / OS
 .vscode/

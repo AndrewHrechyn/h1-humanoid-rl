@@ -1,0 +1,20 @@
+# Everything that runs without Isaac Lab. Tested with Python 3.12 on Windows 11.
+# Training (train.py, play.py, sweep.py, eval_robustness.py) needs Isaac Lab instead, see docs/usage.md.
+
+# Run a policy in MuJoCo: play_mujoco.py
+mujoco==3.12.0
+numpy==2.3.1
+onnxruntime==1.26.0
+
+# Export and test policies: export_onnx.py, eval_mujoco.py, eval_backpack.py, eval_terrain.py, eval_stairs.py
+onnx==1.24.0
+torch==2.11.0
+
+# Plots: plot_results.py and the eval scripts
+matplotlib==3.10.8
+tensorboard==2.20.0
+
+# Videos: play_mujoco.py --video, scripts/make_backpack_video.py
+imageio==2.37.2
+imageio-ffmpeg==0.8.2
+pillow==12.3.0

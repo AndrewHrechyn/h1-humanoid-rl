@@ -6,7 +6,7 @@
 
 ## How to run
 
-**Requirements:** Isaac Sim + [Isaac Lab](https://isaac-sim.github.io/IsaacLab) installed (tested with Isaac Lab 3.x / Isaac Sim 6.2 on Windows 11), an NVIDIA GPU. For video recording also install MoviePy in the Isaac Lab environment:
+**Requirements:** Isaac Sim + [Isaac Lab](https://isaac-sim.github.io/IsaacLab) installed (tested with Isaac Lab 3.x, Isaac Sim 6.2.0, rsl-rl-lib 5.5.1, PyTorch 2.11 and Python 3.12 on Windows 11), an NVIDIA GPU. Isaac Lab has its own installer, so it is not in `requirements.txt`; use a separate environment for that file. For video recording also install MoviePy in the Isaac Lab environment:
 
 ```bash
 python -m pip install "moviepy>=1.0.3,<2.0.0.dev0"
@@ -54,7 +54,7 @@ python train.py --task Isaac-Velocity-Stairs-H1 --iterations 2000 --name run_409
 python eval_robustness.py --name robustness_delay
 ```
 
-**Without Isaac Lab:** any Python with `pip install mujoco onnxruntime numpy` can run the policy on the CPU.
+**Without Isaac Lab:** any Python with `pip install mujoco onnxruntime numpy` can run the policy on the CPU. `pip install -r requirements.txt` adds what the MuJoCo tests, the ONNX export, the plots and the videos need, with the tested versions.
 
 ```bash
 python play_mujoco.py                       # arrow keys: speed and turning, space: stop
@@ -95,6 +95,7 @@ The later tasks in [`h1_tasks/`](../h1_tasks) keep these rewards and change the 
 ## Repository layout
 
 ```
+requirements.txt    packages for everything that runs without Isaac Lab
 train.py            train a policy and copy the run into checkpoints/
 play.py             run a trained policy in a viewer, or record a video
 sweep.py            run the scaling sweep (several robot counts, one after another)

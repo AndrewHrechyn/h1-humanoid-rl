@@ -44,10 +44,14 @@ Fifty times per second a small neural network reads the robot's state (its veloc
 Watch a trained policy, without Isaac Lab or a GPU:
 
 ```bash
+git clone https://github.com/AndrewHrechyn/h1-humanoid-rl
+cd h1-humanoid-rl
 pip install mujoco onnxruntime numpy
 python play_mujoco.py                       # arrow keys: speed and turning, space: stop
 python play_mujoco.py --delay_ms 40 --run run_4096_envs_dr_delay
 ```
+
+The MuJoCo tests, plots and videos need a few more packages: `pip install -r requirements.txt`.
 
 Train your own, in the Python environment of [Isaac Lab](https://isaac-sim.github.io/IsaacLab):
 

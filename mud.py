@@ -16,7 +16,7 @@ import warp as wp
 from newton.solvers import SolverImplicitMPM
 from scipy.spatial import ConvexHull
 
-from play_mujoco import ACTION_SCALE, CONTROL_DT, SIM_DT, H1
+from play_mujoco import ACTION_SCALE, CONTROL_DT, SIM_DT, H1, straight_ahead  # noqa: F401
 
 wp.config.quiet = True
 
@@ -138,6 +138,49 @@ class Mud:
                 robot.data.xfrc_applied[robot.model.body(name).id] = [*self.force[k], *self.torque[k]]
 
 
+def ground_mesh(height, x: np.ndarray, y: np.ndarray) -> newton.Mesh:
+    """Closed mesh of the ground over the grid x, y; `height(x, y)` gives its top."""
+    grid_x, grid_y = np.meshgrid(x, y, indexing="ij")
+    top = np.stack([grid_x, grid_y, height(grid_x, grid_y)], -1).reshape(-1, 3)
+    bottom = top.copy()
+    bottom[:, 2] = min(-0.9, top[:, 2].min() - 0.5)
+    below, ny = len(top), len(y)
+    faces = []
+    for i in range(len(x) - 1):
+        for j in range(ny - 1):
+            a, b, c, d = i * ny + j, (i + 1) * ny + j, (i + 1) * ny + j + 1, i * ny + j + 1
+            faces += [(a, b, c), (a, c, d), (a + below, c + below, b + below), (a + below, d + below, c + below)]
+    last_x, last_y = (len(x) - 1) * ny, ny - 1
+    for i in range(len(x) - 1):
+        a, b = i * ny, (i + 1) * ny
+        faces += [(a, a + below, b), (b, a + below, b + below)]
+        a, b = a + last_y, b + last_y
+        faces += [(a, b, a + below), (b, b + below, a + below)]
+    for j in range(ny - 1):
+        faces += [(j, j + 1, j + below), (j + 1, j + 1 + below, j + below)]
+        a = last_x + j
+        faces += [(a, a + below, a + 1), (a + 1, a + below, a + 1 + below)]
+    return newton.Mesh(np.vstack([top, bottom]).astype(np.float32), np.array(faces, np.int32).ravel(),
+                       compute_inertia=False)
+
+
+class MudInPits(Mud):
+    """Mud that fills pits in the ground of one robot. `points`: its particles, `size` apart; `x`, `y`: grid of the ground."""
+
+    def __init__(self, robot: H1, kind: str, points: np.ndarray, size: float, x: np.ndarray, y: np.ndarray):
+        self.points, self.size, self.x, self.y = points, size, x, y
+        super().__init__([robot], 0.0, kind)
+
+    def add_ground(self, builder: newton.ModelBuilder) -> None:
+        cfg = newton.ModelBuilder.ShapeConfig(density=0.0, mu=0.5)
+        builder.add_shape_mesh(-1, mesh=ground_mesh(self.robots[0].ground_height, self.x, self.y), cfg=cfg)
+
+    def add_mud(self, builder: newton.ModelBuilder, *_) -> None:
+        n = len(self.points)
+        builder.add_particles(pos=[tuple(map(float, p)) for p in self.points], vel=[(0.0, 0.0, 0.0)] * n,
+                              mass=[self.size**3 * DENSITY] * n, radius=[self.size / 2] * n)
+
+
 def step(robots: list[H1], mud: Mud, commands: list[np.ndarray]) -> None:
     """H1.step() for several robots that share one mud simulation. Robots that are not active stand still."""
     active = [(r, c) for r, c, on in zip(robots, commands, mud.active) if on]
@@ -158,10 +201,3 @@ def step(robots: list[H1], mud: Mud, commands: list[np.ndarray]) -> None:
             mujoco.mj_step(robot.model, data)
     for robot, _ in active:
         mujoco.mj_forward(robot.model, robot.data)
-
-
-def straight_ahead(robot: H1, speed: float) -> np.ndarray:
-    """Command that walks along the strip of mud and turns back to its middle line."""
-    rot = robot.data.body("pelvis").xmat
-    yaw = np.arctan2(rot[3], rot[0])
-    return np.array([speed, 0.0, np.clip(-4 * yaw - 6 * robot.data.qpos[1], -1, 1)])

@@ -357,6 +357,8 @@ eval_stairs.py      test the stairs policies in plain MuJoCo
 eval_map_errors.py  test the stairs policies with a wrong height map
 eval_mud.py         test the policies in particle mud (needs the Isaac Lab environment)
 mud.py              particle mud (Newton) for the robot in MuJoCo
+play_map.py         walk over a course from a CSV table
+maps/               example and blank course
 mujoco_terrain.py   uneven ground and stairs for the MuJoCo scripts
 h1_tasks/           this project's tasks: domain randomization, control delay, backpack, uneven ground, stairs, mud
 common.py           shared paths and helpers
@@ -435,6 +437,10 @@ python train.py --task Isaac-Velocity-Mud-H1-Blind --init_from run_4096_envs_rou
 python eval_mud.py                          # --missing: only policies that are not in results/mud.json yet
 python eval_mud.py --backpack 20            # with a 20 kg backpack
 python scripts/make_mud_video.py
+
+# Walk over your own course, drawn as a table in Excel: heights in cm, S = start, m20 = 20 cm of mud (see play_map.py)
+python play_map.py maps/example.csv --preview        # only draw the map
+python play_map.py maps/example.csv                  # video; mud needs Isaac Lab, --dry leaves the pits empty
 
 # Repeat the robustness test (about 5 min)
 python eval_robustness.py --name robustness_delay

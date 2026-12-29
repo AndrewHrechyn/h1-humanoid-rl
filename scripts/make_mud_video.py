@@ -18,7 +18,6 @@ from pathlib import Path
 import imageio
 import imageio_ffmpeg
 import mujoco
-import newton
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import gaussian_filter, grey_dilation
@@ -49,50 +48,14 @@ def pit(blocks: np.ndarray, bumps: np.ndarray) -> np.ndarray:
     return np.where(inside > 0, (1 - inside) * z + inside * (BOTTOM + bumps), z)
 
 
-def ground_mesh(height) -> newton.Mesh:
-    """Closed mesh of the ground around the pit, for the mud."""
-    x = np.arange(PIT_START - 0.8, PIT_END + 0.8, 0.05)
-    y = np.arange(-PIT_HALF_WIDTH - 0.8, PIT_HALF_WIDTH + 0.8, 0.05)
-    grid_x, grid_y = np.meshgrid(x, y, indexing="ij")
-    top = np.stack([grid_x, grid_y, height(grid_x, grid_y)], -1).reshape(-1, 3)
-    bottom = top.copy()
-    bottom[:, 2] = -0.9
-    below, ny = len(top), len(y)
-    faces = []
-    for i in range(len(x) - 1):
-        for j in range(ny - 1):
-            a, b, c, d = i * ny + j, (i + 1) * ny + j, (i + 1) * ny + j + 1, i * ny + j + 1
-            faces += [(a, b, c), (a, c, d), (a + below, c + below, b + below), (a + below, d + below, c + below)]
-    last_x, last_y = (len(x) - 1) * ny, ny - 1
-    for i in range(len(x) - 1):
-        a, b = i * ny, (i + 1) * ny
-        faces += [(a, a + below, b), (b, a + below, b + below)]
-        a, b = a + last_y, b + last_y
-        faces += [(a, b, a + below), (b, b + below, a + below)]
-    for j in range(ny - 1):
-        faces += [(j, j + 1, j + below), (j + 1, j + 1 + below, j + below)]
-        a = last_x + j
-        faces += [(a, a + below, a + 1), (a + 1, a + below, a + 1 + below)]
-    return newton.Mesh(np.vstack([top, bottom]).astype(np.float32), np.array(faces, np.int32).ravel(),
-                       compute_inertia=False)
-
-
-class PitMud(mud.Mud):
-    """Mud that fills the pit instead of lying on a flat floor."""
-
-    def add_ground(self, builder: newton.ModelBuilder) -> None:
-        cfg = newton.ModelBuilder.ShapeConfig(density=0.0, mu=0.5)
-        builder.add_shape_mesh(-1, mesh=ground_mesh(self.robots[0].ground_height), cfg=cfg)
-
-    def add_mud(self, builder: newton.ModelBuilder, *_) -> None:
-        size = 0.02
-        axes = (np.arange(PIT_START, PIT_END, size), np.arange(-PIT_HALF_WIDTH, PIT_HALF_WIDTH, size),
-                np.arange(BOTTOM - 0.09, SURFACE, size))
-        points = np.stack(np.meshgrid(*axes, indexing="ij"), -1).reshape(-1, 3)
-        points = points[points[:, 2] > self.robots[0].ground_height(points[:, 0], points[:, 1]) + 0.008]
-        n = len(points)
-        builder.add_particles(pos=[tuple(map(float, p)) for p in points], vel=[(0.0, 0.0, 0.0)] * n,
-                              mass=[size**3 * mud.DENSITY] * n, radius=[size / 2] * n)
+def fill_pit(robot: H1, kind: str) -> mud.MudInPits:
+    size = 0.02
+    axes = (np.arange(PIT_START, PIT_END, size), np.arange(-PIT_HALF_WIDTH, PIT_HALF_WIDTH, size),
+            np.arange(BOTTOM - 0.09, SURFACE, size))
+    points = np.stack(np.meshgrid(*axes, indexing="ij"), -1).reshape(-1, 3)
+    points = points[points[:, 2] > robot.ground_height(points[:, 0], points[:, 1]) + 0.008]
+    return mud.MudInPits(robot, kind, points, size, np.arange(PIT_START - 0.8, PIT_END + 0.8, 0.05),
+                         np.arange(-PIT_HALF_WIDTH - 0.8, PIT_HALF_WIDTH + 0.8, 0.05))
 
 
 def simulate(run: str, kind: str) -> dict:
@@ -101,7 +64,7 @@ def simulate(run: str, kind: str) -> dict:
         policy = Path(tmp) / "policy.onnx"
         export(latest_model(CHECKPOINTS_DIR / run), policy)
         robot = H1(policy, terrain=("swamp", 0.10), terrain_seed=3)
-        swamp = PitMud([robot], 0.2, kind)
+        swamp = fill_pit(robot, kind)
         shape = (round(2 * (PIT_HALF_WIDTH + MARGIN) / CELL), round((PIT_END - PIT_START + 2 * MARGIN) / CELL))
         poses, surfaces, fell_at = [], [], None
         for i in range(round(18 / CONTROL_DT)):

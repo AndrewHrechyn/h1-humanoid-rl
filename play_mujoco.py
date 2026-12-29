@@ -69,12 +69,14 @@ class H1:
     def __init__(self, policy: Path, delay_ms: float = 0.0, friction: float = 1.0, backpack_kg: float = 0.0,
                  backpack_com: tuple[float, float, float] = (0.0, 0.0, 0.0),
                  terrain: tuple[str, float] | None = None, terrain_seed: int = 0,
-                 map_error: MapError | None = None):
+                 map_error: MapError | None = None, ground: np.ndarray | None = None):
         spec = mujoco.MjSpec.from_file(str(SCENE))
+        if ground is not None:  # own height grid, in the format of mujoco_terrain.heights()
+            terrain = ("own", 0.0)
         self.terrain = terrain
         self.map_error = map_error or MapError()
         self.map_rng = np.random.default_rng(0)  # separate, so that map errors do not change anything else
-        self.ground = mujoco_terrain.heights(*terrain, terrain_seed) if terrain else None
+        self.ground = mujoco_terrain.heights(*terrain, terrain_seed) if terrain and ground is None else ground
         if terrain and terrain[0].startswith("stairs"):
             mujoco_terrain.add_stairs(spec, *terrain)
         elif terrain:
@@ -174,6 +176,13 @@ class H1:
         pelvis = self.data.body("pelvis")
         ground = self.ground_height(*pelvis.xpos[:2])
         return pelvis.xpos[2] - ground < 0.6 or pelvis.xmat[8] < 0.5
+
+
+def straight_ahead(robot: H1, speed: float) -> np.ndarray:
+    """Command that walks along the x axis and turns back to it."""
+    rot = robot.data.body("pelvis").xmat
+    yaw = np.arctan2(rot[3], rot[0])
+    return np.array([speed, 0.0, np.clip(-4 * yaw - 6 * robot.data.qpos[1], -1, 1)])
 
 
 def view(robot: H1, command: np.ndarray) -> None:

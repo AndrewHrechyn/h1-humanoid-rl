@@ -291,6 +291,19 @@ Episodes that cross 3 m of **particle mud**, %, without a load, commanded speed 
 3. **It has a price: steep descents.** On a 40 % slope down, falls rose from 4 to 25 % without a load and from 47 to 66 % with 20 kg (40 episodes per policy, mean over 3 seeds; worse in every seed). Flat floor, bumps, blocks and the climb with 20 kg did not change.
 4. **More descents in training did not fix that.** With twice as many downhill slopes and less mud (`Isaac-Velocity-Mud-H1-Blind-Downhill`, one seed) the robot crosses the same mud, but still falls on the descent in 25 % of the episodes without a load and 85 % with 20 kg. So too few slopes are not the whole reason. The stairs policies also got worse on steep slopes when their training was continued; the cause is not known.
 
+The same test **with a 20 kg backpack** (8 episodes per policy, mean over 3 seeds, [`results/mud_20kg.md`](results/mud_20kg.md)):
+
+| Mud | Uneven ground | Uneven ground + mud |
+|---|---:|---:|
+| 10 cm, runny | 100 | **100** |
+| 10 cm, thick | 58 | **100** |
+| 20 cm, runny | 0 | **100** |
+| 20 cm, thick | 0 | **100** |
+| 30 cm, runny | 0 | **100** |
+| 30 cm, thick | 0 | **0** |
+
+5. **The backpack hardly matters after training on mud:** only 30 cm of thick mud gets harder (0 % instead of 29 %). Before that training, 20 kg already caused falls in 10 cm of thick mud.
+
 **Limits.** The mud lies on a hard floor and does not touch the robot above the shins. Its properties come from a Newton example or were chosen by hand, not measured on real mud.
 
 ## Task
@@ -360,7 +373,7 @@ results/            comparison.png, scaling.png, sample_efficiency.png, reward_t
                     robustness_2k.* (500 against 2000 iterations), mujoco.md (test in plain MuJoCo),
                     backpack.* (backpacks of 0–30 kg in MuJoCo), terrain.* (uneven ground in MuJoCo),
                     stairs.* (stairs in MuJoCo), map_errors.* (stairs with a wrong height map),
-                    mud.* (particle mud)
+                    mud.* and mud_20kg.* (particle mud)
 assets/             architecture diagram, H1 model for MuJoCo (BSD-3, © Unitree Robotics)
 videos/             recorded rollouts of the trained policy
 configs/            the Isaac Lab task and PPO configs used (copied for reference, BSD-3, © Isaac Lab Project Developers)
@@ -420,6 +433,7 @@ python train.py --task Isaac-Velocity-Stairs-H1-Wrong-Map --init_from run_4096_e
 # Continue the uneven-ground policy in mud, 500 more iterations, then test the policies in particle mud (about 1 h)
 python train.py --task Isaac-Velocity-Mud-H1-Blind --init_from run_4096_envs_rough_blind --name run_4096_envs_mud_blind    # 3 seeds: also from *_s1 / *_s2 with --seed 1 / 2
 python eval_mud.py                          # --missing: only policies that are not in results/mud.json yet
+python eval_mud.py --backpack 20            # with a 20 kg backpack
 python scripts/make_mud_video.py
 
 # Repeat the robustness test (about 5 min)

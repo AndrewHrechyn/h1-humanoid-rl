@@ -1,10 +1,11 @@
 """Walk the trained policies through mud made of particles (robot in MuJoCo, mud in Newton).
 
 A strip of mud, 3 m long, lies on a hard floor in front of the robot. Only the last two groups trained on mud, on its simplified version.
-Results go to ./results/mud.{json,md}. Runs in the Isaac Lab environment and needs a GPU.
+Results go to ./results/mud.{json,md}, with a backpack to ./results/mud_<kg>kg.{json,md}. Runs in the Isaac Lab environment and needs a GPU.
 
 Examples:
     python eval_mud.py                  # all policies
+    python eval_mud.py --backpack 20    # with 20 kg, only the policies before and after training on mud
     python eval_mud.py --missing        # only policies that are not in results/mud.json yet
     python eval_mud.py --table_only     # rebuild the table from results/mud.json
 """
@@ -33,20 +34,21 @@ GROUPS = {
     "Mud": [f"run_4096_envs_mud_blind{s}" for s in SEEDS],
     "Mud, more descents": ["run_4096_envs_mud_downhill"],
 }
+BACKPACK_GROUPS = ("Uneven ground", "Mud")
 DEPTHS = (0.10, 0.20, 0.30)
 LENGTH = 3.0
 EPISODES = 8
 SECONDS = 15
 
 
-def evaluate(policy: Path, depth: float, kind: str) -> dict:
+def evaluate(policy: Path, depth: float, kind: str, backpack_kg: float = 0.0) -> dict:
     """All episodes of one policy at the same time. The dry case (depth 0) has the same starts and speeds."""
     import mud
 
     rng = np.random.default_rng(31)
     robots, speeds, outcome = [], [], ["too_slow"] * EPISODES
     for _ in range(EPISODES):
-        robots.append(H1(policy))
+        robots.append(H1(policy, backpack_kg=backpack_kg))
         robots[-1].reset(rng.uniform(-0.05, 0.05, len(JOINTS)))
         speeds.append(rng.uniform(0.4, 1.0))
     ground = mud.Mud(robots, depth, kind, LENGTH) if depth else None
@@ -77,37 +79,42 @@ def evaluate(policy: Path, depth: float, kind: str) -> dict:
     return {**result, "distance": [float(r.data.qpos[0] - mud.START) for r in robots], "sideways": float(widest)}
 
 
-def write_table(data: dict) -> None:
+def write_table(data: dict, backpack_kg: float, path: Path) -> None:
+    names = list(next(iter(data.values())))
+    load = f"{backpack_kg:g} kg backpack" if backpack_kg else "no load"
+    trained = "group" if backpack_kg else "two groups"
     lines = [f"Strip of particle mud, {LENGTH:g} m long, on a hard floor. {EPISODES} episodes per policy, commanded speed "
-             f"0.4 to 1 m/s, no load, at most {SECONDS} s. Mean over the training seeds (each seed in brackets). Only the last "
-             "two groups trained on mud, on its simplified version."]
+             f"0.4 to 1 m/s, {load}, at most {SECONDS} s. Mean over the training seeds (each seed in brackets). Only the last "
+             f"{trained} trained on mud, on its simplified version."]
     for key, title in (("crossed", "Crossed the mud (%)"), ("fell", "Fell (%)"), ("left", "Walked out sideways (%)")):
-        lines += ["", f"## {title}", "", "| Mud | " + " | ".join(GROUPS) + " |", "|---|" + "---:|" * len(GROUPS)]
+        lines += ["", f"## {title}", "", "| Mud | " + " | ".join(names) + " |", "|---|" + "---:|" * len(names)]
         for case, groups in data.items():
-            cells = [[r[key] for r in groups[g].values()] for g in GROUPS]
+            cells = [[r[key] for r in groups[g].values()] for g in names]
             lines.append(f"| {case} | " + " | ".join(
                 f"{statistics.fmean(c):.0f} ({', '.join(f'{v:.0f}' for v in c)})" for c in cells) + " |")
     text = "\n".join(lines) + "\n"
-    (RESULTS_DIR / "mud.md").write_text(text, encoding="utf-8")
+    path.write_text(text, encoding="utf-8")
     print(text)
 
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--table_only", action="store_true", help="reuse results/mud.json")
-    p.add_argument("--missing", action="store_true", help="keep results/mud.json and add the policies missing in it")
+    p.add_argument("--table_only", action="store_true", help="reuse the results file")
+    p.add_argument("--missing", action="store_true", help="keep the results file and add the policies missing in it")
+    p.add_argument("--backpack", type=float, default=0.0, help="weight of a backpack on the torso, kg")
     args = p.parse_args()
-    path = RESULTS_DIR / "mud.json"
+    path = RESULTS_DIR / (f"mud_{args.backpack:g}kg.json" if args.backpack else "mud.json")
+    chosen = {g: GROUPS[g] for g in BACKPACK_GROUPS} if args.backpack else GROUPS
     if args.table_only:
-        write_table(json.loads(path.read_text(encoding="utf-8")))
+        write_table(json.loads(path.read_text(encoding="utf-8")), args.backpack, path.with_suffix(".md"))
         return 0
     cases = {"None": (0.0, ""), **{f"{100 * d:.0f} cm, {k}": (d, k) for d in DEPTHS for k in ("runny", "thick")}}
-    data: dict = {case: {g: {} for g in GROUPS} for case in cases}
+    data: dict = {case: {g: {} for g in chosen} for case in cases}
     if args.missing:
         for case, groups in json.loads(path.read_text(encoding="utf-8")).items():
             data[case].update(groups)
     with tempfile.TemporaryDirectory() as tmp:
-        for group, runs in GROUPS.items():
+        for group, runs in chosen.items():
             for run in runs:
                 if all(run in data[case][group] for case in cases):
                     continue
@@ -115,11 +122,11 @@ def main() -> int:
                 export(latest_model(CHECKPOINTS_DIR / run), policy)
                 for case, (depth, kind) in cases.items():
                     start = time.perf_counter()
-                    result = data[case][group][run] = evaluate(policy, depth, kind)
+                    result = data[case][group][run] = evaluate(policy, depth, kind, args.backpack)
                     print(f"{run} | {case}: crossed {result['crossed']:.0f} %, fell {result['fell']:.0f} %, left {result['left']:.0f} %, sideways "
                           f"{result['sideways']:.2f} m, {time.perf_counter() - start:.0f} s", flush=True)
                 path.write_text(json.dumps(data, indent=1), encoding="utf-8")
-    write_table(data)
+    write_table(data, args.backpack, path.with_suffix(".md"))
     return 0
 
 

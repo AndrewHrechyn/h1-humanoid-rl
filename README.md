@@ -1,6 +1,6 @@
 # H1 Humanoid Locomotion with Massively Parallel RL
 
-Training a **Unitree H1** humanoid to walk and follow velocity commands in **NVIDIA Isaac Lab**, using **PPO** ([rsl_rl](https://github.com/leggedrobotics/rsl_rl)), and an experiment on how the **number of parallel simulated robots** decides how fast the policy learns. A second experiment tests how **domain randomization** makes the policy robust to slippery floors, pushes, weak motors and control delay. A third teaches the robot to **carry a backpack of unknown weight**, a fourth to walk with it on **uneven ground it cannot see**, and a fifth to **climb stairs**, with and without a height map of the ground. The trained policies also run in **plain MuJoCo**, without Isaac Lab or a GPU.
+Training a **Unitree H1** humanoid to walk and follow velocity commands in **NVIDIA Isaac Lab**, using **PPO** ([rsl_rl](https://github.com/leggedrobotics/rsl_rl)), and an experiment on how the **number of parallel simulated robots** decides how fast the policy learns. A second experiment tests how **domain randomization** makes the policy robust to slippery floors, pushes, weak motors and control delay. A third teaches the robot to **carry a backpack of unknown weight**, a fourth to walk with it on **uneven ground it cannot see**, a fifth to **climb stairs**, with and without a height map of the ground, and a sixth to **walk through mud**. The trained policies also run in **plain MuJoCo**, without Isaac Lab or a GPU.
 
 **Trained models:** [huggingface.co/Hre4ka/h1-humanoid-rl](https://huggingface.co/Hre4ka/h1-humanoid-rl)
 
@@ -12,7 +12,11 @@ Training a **Unitree H1** humanoid to walk and follow velocity commands in **NVI
 
 *Both robots trained on stairs and carry 20 kg up 18 cm steps in MuJoCo. The left one is blind, the right one knows the height of the ground around it. [Details](#stairs-with-and-without-a-height-map), [mp4](videos/stairs.mp4).*
 
-**Contents:** [Scaling experiment](#scaling-experiment) · [Domain randomization](#domain-randomization) · [Sim-to-sim](#sim-to-sim-the-policy-in-plain-mujoco) · [Carrying a backpack of unknown weight](#carrying-a-backpack-of-unknown-weight) · [Uneven ground](#uneven-ground-without-seeing-it) · [Stairs](#stairs-with-and-without-a-height-map) · [Task](#task) · [Policy architecture](#policy-architecture) · [Trained models](#trained-models) · [How to run](#how-to-run)
+![Before and after training on mud](videos/swamp.gif)
+
+*Blocks, a pit with 20 cm of thick mud, and blocks again. The mud is simulated with particles, which neither robot saw in training. Left: before training on mud, right: after. [Details](#walking-through-mud), [mp4](videos/swamp_before_after.mp4), [only the right one](videos/swamp.mp4).*
+
+**Contents:** [Scaling experiment](#scaling-experiment) · [Domain randomization](#domain-randomization) · [Sim-to-sim](#sim-to-sim-the-policy-in-plain-mujoco) · [Carrying a backpack of unknown weight](#carrying-a-backpack-of-unknown-weight) · [Uneven ground](#uneven-ground-without-seeing-it) · [Stairs](#stairs-with-and-without-a-height-map) · [Mud](#walking-through-mud) · [Task](#task) · [Policy architecture](#policy-architecture) · [Trained models](#trained-models) · [How to run](#how-to-run)
 
 ## Scaling experiment
 
@@ -257,6 +261,37 @@ The original policies therefore stay the main result, and the wrong-map ones are
 - **The height map does not come from a sensor.** It is computed from the exact shape of the ground, and the errors above are added artificially. A real robot would have to build it from a camera or a lidar.
 - **One training had to be repeated.** The height-map run with seed 2 stopped at iteration 99 because the simulation returned NaN. The cause is not known; the second attempt with the same settings finished.
 - **Only one kind of stairs was tested:** straight flights of 10 steps, 30 cm deep.
+- **The blind stairs policies hardly turn.** On a flat floor they mostly ignore the turning command; the stairs test only asks them to walk straight. The height-map policies do turn, but slower than commanded.
+
+## Walking through mud
+
+**Problem.** The policies above only know hard ground. How do they do in mud, and can they learn it?
+
+**Realistic mud for the test.** [`mud.py`](mud.py) simulates the mud with particles (Newton's implicit MPM solver, on the GPU) and the robot in MuJoCo. The mud pushes on the feet and shins and they push it away. It is much too slow for training thousands of robots.
+
+**Simple mud for training.** Legs were pulled through the particle mud at different speeds and depths, and short formulas were fitted to the measured forces ([`h1_tasks/mud_forces.py`](h1_tasks/mud_forces.py), typical error 10–20 %). They cost almost nothing, so 4096 robots can train in them.
+
+**Training.** The task `Isaac-Velocity-Mud-H1-Blind` continues an uneven-ground policy for 500 iterations. 30 % of the ground is covered with mud up to 35 cm deep, from runny to thick; the rest is the uneven ground from before. The robot does not see or measure the mud.
+
+Episodes that cross 3 m of **particle mud**, %, without a load, commanded speed 0.4 to 1 m/s:
+
+| Mud | Flat floor | Stairs, height map | Uneven ground | Uneven ground + mud* |
+|---|---:|---:|---:|---:|
+| 10 cm, runny | 0 | 92 | 100 | **100** |
+| 10 cm, thick | 0 | 100 | 100 | **100** |
+| 20 cm, runny | 0 | 0 | 75 | **100** |
+| 20 cm, thick | 0 | 0 | 0 | **100** |
+| 30 cm, runny | 0 | 0 | 0 | **100** |
+| 30 cm, thick | 0 | 0 | 0 | **38** |
+
+*8 episodes per policy, first three groups: mean over 3 seeds. All numbers: [`results/mud.md`](results/mud.md). \* **One seed only**, so this column is preliminary.*
+
+1. **Training on harder ground helps in mud, too.** Policies from the flat floor never cross even 10 cm, those from uneven ground cross it every time, although none of them had seen mud.
+2. **Simple mud is enough to learn the realistic one:** after training, the robot crosses 20 cm of thick mud in every episode, against none before.
+3. **It has a price: steep descents.** On a 40 % slope down, falls rose from 2 to 28 % without a load and from 48 to 80 % with 20 kg (40 episodes). On 16 cm blocks with 20 kg they went from 5 to 15 %, which may be chance. Flat floor, bumps and the climb did not get worse.
+4. **More descents in training did not fix that.** With twice as many downhill slopes and less mud (`Isaac-Velocity-Mud-H1-Blind-Downhill`, one seed) the robot crosses the same mud, but still falls on the descent in 25 % of the episodes without a load and 85 % with 20 kg. So too few slopes are not the whole reason. The stairs policies also got worse on steep slopes when their training was continued; the cause is not known.
+
+**Limits.** The mud lies on a hard floor and does not touch the robot above the shins. Its properties come from a Newton example or were chosen by hand, not measured on real mud.
 
 ## Task
 
@@ -289,7 +324,7 @@ pip install -U huggingface_hub
 hf download Hre4ka/h1-humanoid-rl --include "run_*" --local-dir checkpoints
 ```
 
-The 2000-iteration policies (`*_2k*`), including the backpack ones, the uneven-ground policies (`*_rough_blind*`) and the stairs policies (`*_stairs*`) are not published yet. To get them, train them with the commands below.
+The 2000-iteration policies (`*_2k*`), including the backpack ones, the uneven-ground policies (`*_rough_blind*`), the stairs policies (`*_stairs*`) and the mud policy (`*_mud*`) are not published yet. To get them, train them with the commands below.
 
 ## Repository layout
 
@@ -307,8 +342,10 @@ eval_backpack.py    count falls with backpacks of different weight in plain MuJo
 eval_terrain.py     count falls on bumps, blocks and slopes in plain MuJoCo
 eval_stairs.py      test the stairs policies in plain MuJoCo
 eval_map_errors.py  test the stairs policies with a wrong height map
+eval_mud.py         test the policies in particle mud (needs the Isaac Lab environment)
+mud.py              particle mud (Newton) for the robot in MuJoCo
 mujoco_terrain.py   uneven ground and stairs for the MuJoCo scripts
-h1_tasks/           this project's tasks: domain randomization, control delay, backpack, uneven ground, stairs
+h1_tasks/           this project's tasks: domain randomization, control delay, backpack, uneven ground, stairs, mud
 common.py           shared paths and helpers
 checkpoints/
   run_4096_envs/    model_*.pt every 50 iterations, exported/policy.{pt,onnx}, params/, TensorBoard events
@@ -322,11 +359,12 @@ results/            comparison.png, scaling.png, sample_efficiency.png, reward_t
                     robustness_delay.* (all 3 groups), robustness.* (earlier test: baseline vs DR, no delay),
                     robustness_2k.* (500 against 2000 iterations), mujoco.md (test in plain MuJoCo),
                     backpack.* (backpacks of 0–30 kg in MuJoCo), terrain.* (uneven ground in MuJoCo),
-                    stairs.* (stairs in MuJoCo), map_errors.* (stairs with a wrong height map)
+                    stairs.* (stairs in MuJoCo), map_errors.* (stairs with a wrong height map),
+                    mud.* (particle mud)
 assets/             architecture diagram, H1 model for MuJoCo (BSD-3, © Unitree Robotics)
 videos/             recorded rollouts of the trained policy
 configs/            the Isaac Lab task and PPO configs used (copied for reference, BSD-3, © Isaac Lab Project Developers)
-scripts/            make_arch_diagram.py, make_backpack_video.py and the original PowerShell launch scripts
+scripts/            make_arch_diagram.py, make_backpack_video.py, make_mud_video.py and the original PowerShell launch scripts
 docs/               learning notes on RL for robotics (in Ukrainian)
 ```
 
@@ -379,6 +417,11 @@ python train.py --task Isaac-Velocity-Stairs-H1 --iterations 2000 --name run_409
 # Continue it with wrong height maps, 1000 more iterations
 python train.py --task Isaac-Velocity-Stairs-H1-Wrong-Map --init_from run_4096_envs_stairs --iterations 1000 --name run_4096_envs_stairs_wrong_map
 
+# Continue the uneven-ground policy in mud, 500 more iterations, then test the policies in particle mud (about 1 h)
+python train.py --task Isaac-Velocity-Mud-H1-Blind --init_from run_4096_envs_rough_blind --name run_4096_envs_mud_blind
+python eval_mud.py                          # --missing: only policies that are not in results/mud.json yet
+python scripts/make_mud_video.py
+
 # Repeat the robustness test (about 5 min)
 python eval_robustness.py --name robustness_delay
 ```
@@ -419,6 +462,8 @@ The exported policy (`checkpoints/run_4096_envs/exported/policy.onnx`) is a plai
 - [x] Uneven ground without seeing it
 - [x] Stairs, with a height map of the ground around the robot
 - [x] Stairs with a wrong height map
+- [x] Mud, learned with simple formulas and tested with particles
+- [ ] Mud with 3 seeds, without getting worse on steep descents
 - [ ] Continued training that does not forget uphill slopes
 - [ ] A height map from a simulated camera instead of the exact ground
 - [ ] The Unitree G1
@@ -432,7 +477,7 @@ The exported policy (`checkpoints/run_4096_envs/exported/policy.onnx`) is a plai
 - N. Rudin, D. Hoeller, P. Reist, M. Hutter. *Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning.* CoRL 2021.
 - J. Schulman et al. *Proximal Policy Optimization Algorithms.* 2017.
 
-This project contributes the experiment design, the wrapper scripts (`train.py`, `play.py`, `sweep.py`), the domain randomization, backpack, uneven-ground and stairs tasks (`h1_tasks/`), the analysis (`plot_results.py`, `eval_robustness.py`), the MuJoCo transfer (`play_mujoco.py`, `eval_mujoco.py`, `eval_backpack.py`, `eval_terrain.py`, `eval_stairs.py`, `eval_map_errors.py`) and the results.
+This project contributes the experiment design, the wrapper scripts (`train.py`, `play.py`, `sweep.py`), the domain randomization, backpack, uneven-ground, stairs and mud tasks (`h1_tasks/`), the analysis (`plot_results.py`, `eval_robustness.py`), the MuJoCo transfer (`play_mujoco.py`, `eval_mujoco.py`, `eval_backpack.py`, `eval_terrain.py`, `eval_stairs.py`, `eval_map_errors.py`) and the results.
 
 ## License
 

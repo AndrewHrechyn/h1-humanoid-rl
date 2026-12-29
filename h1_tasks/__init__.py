@@ -12,6 +12,8 @@ ENV_CFGS = {
     "Isaac-Velocity-Flat-H1-Backpack": "backpack_env_cfg:H1BackpackEnvCfg",
     "Isaac-Velocity-Flat-H1-Backpack-Upright": "backpack_env_cfg:H1BackpackUprightEnvCfg",
     "Isaac-Velocity-Rough-H1-Blind": "rough_env_cfg:H1RoughBlindEnvCfg",
+    "Isaac-Velocity-Mud-H1-Blind": "mud_env_cfg:H1MudEnvCfg",
+    "Isaac-Velocity-Mud-H1-Blind-Downhill": "mud_env_cfg:H1MudDownhillEnvCfg",
     "Isaac-Velocity-Stairs-H1": "stairs_env_cfg:H1StairsEnvCfg",
     "Isaac-Velocity-Stairs-H1-Blind": "stairs_env_cfg:H1StairsBlindEnvCfg",
     "Isaac-Velocity-Stairs-H1-Wrong-Map": "stairs_env_cfg:H1StairsWrongMapEnvCfg",

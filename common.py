@@ -20,6 +20,8 @@ PROJECT_TASKS = (  # registered by h1_tasks
     "Isaac-Velocity-Flat-H1-Backpack",
     "Isaac-Velocity-Flat-H1-Backpack-Upright",
     "Isaac-Velocity-Rough-H1-Blind",
+    "Isaac-Velocity-Mud-H1-Blind",
+    "Isaac-Velocity-Mud-H1-Blind-Downhill",
     "Isaac-Velocity-Stairs-H1",
     "Isaac-Velocity-Stairs-H1-Blind",
     "Isaac-Velocity-Stairs-H1-Wrong-Map",

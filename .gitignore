@@ -17,6 +17,7 @@ checkpoints/*/videos/
 checkpoints/*_2k*/
 checkpoints/*_rough_blind*/
 checkpoints/*_stairs*/
+checkpoints/*_mud*/
 
 # Editors / OS
 .vscode/

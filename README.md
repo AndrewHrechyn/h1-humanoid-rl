@@ -275,20 +275,20 @@ The original policies therefore stay the main result, and the wrong-map ones are
 
 Episodes that cross 3 m of **particle mud**, %, without a load, commanded speed 0.4 to 1 m/s:
 
-| Mud | Flat floor | Stairs, height map | Uneven ground | Uneven ground + mud* |
+| Mud | Flat floor | Stairs, height map | Uneven ground | Uneven ground + mud |
 |---|---:|---:|---:|---:|
 | 10 cm, runny | 0 | 92 | 100 | **100** |
 | 10 cm, thick | 0 | 100 | 100 | **100** |
 | 20 cm, runny | 0 | 0 | 75 | **100** |
 | 20 cm, thick | 0 | 0 | 0 | **100** |
 | 30 cm, runny | 0 | 0 | 0 | **100** |
-| 30 cm, thick | 0 | 0 | 0 | **38** |
+| 30 cm, thick | 0 | 0 | 0 | **29** |
 
-*8 episodes per policy, first three groups: mean over 3 seeds. All numbers: [`results/mud.md`](results/mud.md). \* **One seed only**, so this column is preliminary.*
+*8 episodes per policy, mean over 3 seeds. Single seeds: [`results/mud.md`](results/mud.md).*
 
 1. **Training on harder ground helps in mud, too.** Policies from the flat floor never cross even 10 cm, those from uneven ground cross it every time, although none of them had seen mud.
-2. **Simple mud is enough to learn the realistic one:** after training, the robot crosses 20 cm of thick mud in every episode, against none before.
-3. **It has a price: steep descents.** On a 40 % slope down, falls rose from 2 to 28 % without a load and from 48 to 80 % with 20 kg (40 episodes). On 16 cm blocks with 20 kg they went from 5 to 15 %, which may be chance. Flat floor, bumps and the climb did not get worse.
+2. **Simple mud is enough to learn the realistic one:** after training, all 3 seeds cross 20 cm of thick and 30 cm of runny mud in every episode, against none before. Only 30 cm of thick mud stays hard (38, 0 and 50 %).
+3. **It has a price: steep descents.** On a 40 % slope down, falls rose from 4 to 25 % without a load and from 47 to 66 % with 20 kg (40 episodes per policy, mean over 3 seeds; worse in every seed). Flat floor, bumps, blocks and the climb with 20 kg did not change.
 4. **More descents in training did not fix that.** With twice as many downhill slopes and less mud (`Isaac-Velocity-Mud-H1-Blind-Downhill`, one seed) the robot crosses the same mud, but still falls on the descent in 25 % of the episodes without a load and 85 % with 20 kg. So too few slopes are not the whole reason. The stairs policies also got worse on steep slopes when their training was continued; the cause is not known.
 
 **Limits.** The mud lies on a hard floor and does not touch the robot above the shins. Its properties come from a Newton example or were chosen by hand, not measured on real mud.
@@ -418,7 +418,7 @@ python train.py --task Isaac-Velocity-Stairs-H1 --iterations 2000 --name run_409
 python train.py --task Isaac-Velocity-Stairs-H1-Wrong-Map --init_from run_4096_envs_stairs --iterations 1000 --name run_4096_envs_stairs_wrong_map
 
 # Continue the uneven-ground policy in mud, 500 more iterations, then test the policies in particle mud (about 1 h)
-python train.py --task Isaac-Velocity-Mud-H1-Blind --init_from run_4096_envs_rough_blind --name run_4096_envs_mud_blind
+python train.py --task Isaac-Velocity-Mud-H1-Blind --init_from run_4096_envs_rough_blind --name run_4096_envs_mud_blind    # 3 seeds: also from *_s1 / *_s2 with --seed 1 / 2
 python eval_mud.py                          # --missing: only policies that are not in results/mud.json yet
 python scripts/make_mud_video.py
 
@@ -463,7 +463,7 @@ The exported policy (`checkpoints/run_4096_envs/exported/policy.onnx`) is a plai
 - [x] Stairs, with a height map of the ground around the robot
 - [x] Stairs with a wrong height map
 - [x] Mud, learned with simple formulas and tested with particles
-- [ ] Mud with 3 seeds, without getting worse on steep descents
+- [ ] Training on mud without getting worse on steep descents
 - [ ] Continued training that does not forget uphill slopes
 - [ ] A height map from a simulated camera instead of the exact ground
 - [ ] The Unitree G1

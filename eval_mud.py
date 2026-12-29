@@ -30,7 +30,7 @@ GROUPS = {
     "Flat floor": [f"run_4096_envs_backpack_2k{s}" for s in SEEDS],
     "Uneven ground": [f"run_4096_envs_rough_blind{s}" for s in SEEDS],
     "Stairs, height map": [f"run_4096_envs_stairs{s}" for s in SEEDS],
-    "Mud": ["run_4096_envs_mud_blind"],
+    "Mud": [f"run_4096_envs_mud_blind{s}" for s in SEEDS],
     "Mud, more descents": ["run_4096_envs_mud_downhill"],
 }
 DEPTHS = (0.10, 0.20, 0.30)
@@ -80,7 +80,7 @@ def evaluate(policy: Path, depth: float, kind: str) -> dict:
 def write_table(data: dict) -> None:
     lines = [f"Strip of particle mud, {LENGTH:g} m long, on a hard floor. {EPISODES} episodes per policy, commanded speed "
              f"0.4 to 1 m/s, no load, at most {SECONDS} s. Mean over the training seeds (each seed in brackets). Only the last "
-             "two groups trained on mud, on its simplified version, with one seed each."]
+             "two groups trained on mud, on its simplified version."]
     for key, title in (("crossed", "Crossed the mud (%)"), ("fell", "Fell (%)"), ("left", "Walked out sideways (%)")):
         lines += ["", f"## {title}", "", "| Mud | " + " | ".join(GROUPS) + " |", "|---|" + "---:|" * len(GROUPS)]
         for case, groups in data.items():

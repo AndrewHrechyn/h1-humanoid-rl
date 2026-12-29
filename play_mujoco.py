@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import time
 from collections import deque
+from dataclasses import dataclass
 from pathlib import Path
 
 import mujoco
@@ -51,14 +52,28 @@ JOINTS = {
 }
 
 
+@dataclass
+class MapError:
+    """What is wrong with the height map. All lengths in metres; the defaults are a perfect map."""
+
+    noise: float = 0.0  # every point, new at every step: uniform within +- noise
+    delay: float = 0.0  # the robot gets the map it should have had this many seconds ago
+    shift: float = 0.0  # the whole map is moved horizontally by this distance, in a random direction per episode
+    offset: float = 0.0  # the whole map is this much too high or too low, random sign per episode
+    missing: float = 0.0  # share of the points that is lost in an episode; they read as level ground
+
+
 class H1:
     """The robot in MuJoCo, with the same observations, actions and motor controller as in training."""
 
     def __init__(self, policy: Path, delay_ms: float = 0.0, friction: float = 1.0, backpack_kg: float = 0.0,
                  backpack_com: tuple[float, float, float] = (0.0, 0.0, 0.0),
-                 terrain: tuple[str, float] | None = None, terrain_seed: int = 0):
+                 terrain: tuple[str, float] | None = None, terrain_seed: int = 0,
+                 map_error: MapError | None = None):
         spec = mujoco.MjSpec.from_file(str(SCENE))
         self.terrain = terrain
+        self.map_error = map_error or MapError()
+        self.map_rng = np.random.default_rng(0)  # separate, so that map errors do not change anything else
         self.ground = mujoco_terrain.heights(*terrain, terrain_seed) if terrain else None
         if terrain and terrain[0].startswith("stairs"):
             mujoco_terrain.add_stairs(spec, *terrain)
@@ -100,6 +115,11 @@ class H1:
         self.last_action = np.zeros(len(JOINTS))
         self.targets = deque([self.default] * (self.delay_steps + 1), maxlen=self.delay_steps + 1)
         mujoco.mj_forward(self.model, self.data)
+        error, angle = self.map_error, self.map_rng.uniform(0, 2 * np.pi)
+        self.map_shift = error.shift * np.array([np.cos(angle), np.sin(angle)])
+        self.map_offset = error.offset * self.map_rng.choice([-1, 1])
+        self.map_lost = self.map_rng.permutation(len(MAP_X)) < round(error.missing * len(MAP_X))
+        self.maps: deque = deque(maxlen=round(error.delay / CONTROL_DT) + 1)
 
     def body_velocity(self) -> tuple[np.ndarray, np.ndarray]:
         """Linear velocity of the pelvis centre of mass and angular velocity, both in the pelvis frame."""
@@ -128,9 +148,14 @@ class H1:
         """How far each point of the ground is below the torso frame, minus 0.5 m."""
         torso = self.data.body("torso_link")
         forward = torso.xmat[[0, 3]] / np.linalg.norm(torso.xmat[[0, 3]])  # heading, without tilt
-        x = torso.xpos[0] + forward[0] * MAP_X - forward[1] * MAP_Y
-        y = torso.xpos[1] + forward[1] * MAP_X + forward[0] * MAP_Y
-        return np.clip(torso.xpos[2] - self.ground_height(x, y) - 0.5, -1, 1)
+        map_x, map_y = MAP_X + self.map_shift[0], MAP_Y + self.map_shift[1]
+        x = torso.xpos[0] + forward[0] * map_x - forward[1] * map_y
+        y = torso.xpos[1] + forward[1] * map_x + forward[0] * map_y
+        ground = self.ground_height(x, y) + self.map_offset
+        ground += self.map_rng.uniform(-1, 1, len(x)) * self.map_error.noise
+        ground[self.map_lost] = self.ground_height(*torso.xpos[:2])
+        self.maps.append(np.clip(torso.xpos[2] - ground - 0.5, -1, 1))
+        return self.maps[0]  # the oldest one kept
 
     def step(self, command: np.ndarray) -> None:
         """One control step: ask the policy for joint targets, then let the motors track them."""

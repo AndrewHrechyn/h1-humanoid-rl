@@ -1,0 +1,2598 @@
+{
+ "Trained with good maps": {
+  "perfect 0": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 90.0,
+     "fell": 0.0,
+     "too_slow": 10.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 92.5,
+     "fell": 0.0,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 77.5,
+     "fell": 15.0,
+     "too_slow": 7.5
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 87.5,
+     "fell": 2.5,
+     "too_slow": 10.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 90.0,
+     "fell": 7.5,
+     "too_slow": 2.5
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 80.0,
+     "fell": 0.0,
+     "too_slow": 20.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 92.5,
+     "fell": 2.5,
+     "too_slow": 5.0
+    }
+   }
+  },
+  "noise 0.03": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 90.0,
+     "fell": 0.0,
+     "too_slow": 10.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 87.5,
+     "fell": 0.0,
+     "too_slow": 12.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 87.5,
+     "fell": 7.5,
+     "too_slow": 5.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 92.5,
+     "fell": 0.0,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    }
+   }
+  },
+  "noise 0.06": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 85.0,
+     "fell": 0.0,
+     "too_slow": 15.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 85.0,
+     "fell": 2.5,
+     "too_slow": 12.5
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 90.0,
+     "fell": 7.5,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 90.0,
+     "fell": 10.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 87.5,
+     "fell": 0.0,
+     "too_slow": 12.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 95.0,
+     "fell": 2.5,
+     "too_slow": 2.5
+    }
+   }
+  },
+  "noise 0.1": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 85.0,
+     "fell": 0.0,
+     "too_slow": 15.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 87.5,
+     "fell": 5.0,
+     "too_slow": 7.5
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 92.5,
+     "fell": 0.0,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 85.0,
+     "fell": 0.0,
+     "too_slow": 15.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    }
+   }
+  },
+  "noise 0.15": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 92.5,
+     "fell": 0.0,
+     "too_slow": 7.5
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 82.5,
+     "fell": 0.0,
+     "too_slow": 17.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 82.5,
+     "fell": 7.5,
+     "too_slow": 10.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 80.0,
+     "fell": 2.5,
+     "too_slow": 17.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 90.0,
+     "fell": 0.0,
+     "too_slow": 10.0
+    }
+   }
+  },
+  "delay 0.1": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 80.0,
+     "fell": 0.0,
+     "too_slow": 20.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 82.5,
+     "fell": 2.5,
+     "too_slow": 15.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 92.5,
+     "fell": 2.5,
+     "too_slow": 5.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 80.0,
+     "fell": 0.0,
+     "too_slow": 20.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    }
+   }
+  },
+  "delay 0.2": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 95.0,
+     "fell": 2.5,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 82.5,
+     "fell": 10.0,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 72.5,
+     "fell": 2.5,
+     "too_slow": 25.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 87.5,
+     "fell": 7.5,
+     "too_slow": 5.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 87.5,
+     "fell": 7.5,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 85.0,
+     "fell": 10.0,
+     "too_slow": 5.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 70.0,
+     "fell": 10.0,
+     "too_slow": 20.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 87.5,
+     "fell": 2.5,
+     "too_slow": 10.0
+    }
+   }
+  },
+  "delay 0.4": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 80.0,
+     "fell": 17.5,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 67.5,
+     "fell": 30.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 87.5,
+     "fell": 12.5,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 60.0,
+     "fell": 40.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 85.0,
+     "fell": 10.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 72.5,
+     "fell": 20.0,
+     "too_slow": 7.5
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 57.5,
+     "fell": 32.5,
+     "too_slow": 10.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 90.0,
+     "fell": 7.5,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 67.5,
+     "fell": 20.0,
+     "too_slow": 12.5
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 27.5,
+     "fell": 65.0,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 80.0,
+     "fell": 15.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 47.5,
+     "fell": 42.5,
+     "too_slow": 10.0
+    }
+   }
+  },
+  "shift 0.05": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 87.5,
+     "fell": 0.0,
+     "too_slow": 12.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 85.0,
+     "fell": 12.5,
+     "too_slow": 2.5
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 85.0,
+     "fell": 0.0,
+     "too_slow": 15.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    }
+   }
+  },
+  "shift 0.1": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 90.0,
+     "fell": 0.0,
+     "too_slow": 10.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 90.0,
+     "fell": 2.5,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 92.5,
+     "fell": 0.0,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 75.0,
+     "fell": 15.0,
+     "too_slow": 10.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 90.0,
+     "fell": 7.5,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 85.0,
+     "fell": 2.5,
+     "too_slow": 12.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    }
+   }
+  },
+  "shift 0.2": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 90.0,
+     "fell": 5.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 92.5,
+     "fell": 2.5,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 82.5,
+     "fell": 7.5,
+     "too_slow": 10.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 82.5,
+     "fell": 2.5,
+     "too_slow": 15.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 72.5,
+     "fell": 10.0,
+     "too_slow": 17.5
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 90.0,
+     "fell": 7.5,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 77.5,
+     "fell": 17.5,
+     "too_slow": 5.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 80.0,
+     "fell": 5.0,
+     "too_slow": 15.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 75.0,
+     "fell": 12.5,
+     "too_slow": 12.5
+    }
+   }
+  },
+  "offset 0.05": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 87.5,
+     "fell": 0.0,
+     "too_slow": 12.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 87.5,
+     "fell": 0.0,
+     "too_slow": 12.5
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 90.0,
+     "fell": 5.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 90.0,
+     "fell": 0.0,
+     "too_slow": 10.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 85.0,
+     "fell": 5.0,
+     "too_slow": 10.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 92.5,
+     "fell": 7.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 87.5,
+     "fell": 10.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 85.0,
+     "fell": 2.5,
+     "too_slow": 12.5
+    }
+   }
+  },
+  "offset 0.1": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 80.0,
+     "fell": 12.5,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 90.0,
+     "fell": 0.0,
+     "too_slow": 10.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 82.5,
+     "fell": 0.0,
+     "too_slow": 17.5
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 60.0,
+     "fell": 20.0,
+     "too_slow": 20.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 65.0,
+     "fell": 2.5,
+     "too_slow": 32.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 72.5,
+     "fell": 7.5,
+     "too_slow": 20.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 85.0,
+     "fell": 15.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 92.5,
+     "fell": 7.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 70.0,
+     "fell": 25.0,
+     "too_slow": 5.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 75.0,
+     "fell": 25.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 75.0,
+     "fell": 25.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 62.5,
+     "fell": 30.0,
+     "too_slow": 7.5
+    }
+   }
+  },
+  "offset 0.2": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 27.5,
+     "fell": 45.0,
+     "too_slow": 27.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 2.5,
+     "fell": 40.0,
+     "too_slow": 57.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 22.5,
+     "fell": 25.0,
+     "too_slow": 52.5
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 7.5,
+     "fell": 87.5,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 0.0,
+     "fell": 50.0,
+     "too_slow": 50.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 15.0,
+     "fell": 40.0,
+     "too_slow": 45.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 7.5,
+     "fell": 60.0,
+     "too_slow": 32.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 55.0,
+     "fell": 45.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 52.5,
+     "fell": 35.0,
+     "too_slow": 12.5
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 17.5,
+     "fell": 82.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 27.5,
+     "fell": 52.5,
+     "too_slow": 20.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 17.5,
+     "fell": 52.5,
+     "too_slow": 30.0
+    }
+   }
+  },
+  "missing 0.1": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 87.5,
+     "fell": 0.0,
+     "too_slow": 12.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 82.5,
+     "fell": 15.0,
+     "too_slow": 2.5
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 80.0,
+     "fell": 0.0,
+     "too_slow": 20.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 95.0,
+     "fell": 2.5,
+     "too_slow": 2.5
+    }
+   }
+  },
+  "missing 0.3": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 92.5,
+     "fell": 0.0,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 90.0,
+     "fell": 0.0,
+     "too_slow": 10.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    }
+   }
+  },
+  "missing 0.6": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 72.5,
+     "fell": 12.5,
+     "too_slow": 15.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 80.0,
+     "fell": 2.5,
+     "too_slow": 17.5
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 75.0,
+     "fell": 5.0,
+     "too_slow": 20.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 70.0,
+     "fell": 12.5,
+     "too_slow": 17.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 87.5,
+     "fell": 0.0,
+     "too_slow": 12.5
+    }
+   }
+  },
+  "missing 1": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 82.5,
+     "fell": 17.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 32.5,
+     "fell": 67.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 65.0,
+     "fell": 35.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 80.0,
+     "fell": 20.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs": {
+     "finished": 17.5,
+     "fell": 80.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 35.0,
+     "fell": 60.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 22.5,
+     "fell": 72.5,
+     "too_slow": 5.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs": {
+     "finished": 20.0,
+     "fell": 75.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_s1": {
+     "finished": 50.0,
+     "fell": 45.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_s2": {
+     "finished": 25.0,
+     "fell": 70.0,
+     "too_slow": 5.0
+    }
+   }
+  }
+ },
+ "Trained with wrong maps": {
+  "perfect 0": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 75.0,
+     "fell": 20.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 92.5,
+     "fell": 2.5,
+     "too_slow": 5.0
+    }
+   }
+  },
+  "noise 0.03": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 80.0,
+     "fell": 12.5,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    }
+   }
+  },
+  "noise 0.06": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 95.0,
+     "fell": 2.5,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 65.0,
+     "fell": 30.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 92.5,
+     "fell": 0.0,
+     "too_slow": 7.5
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 92.5,
+     "fell": 2.5,
+     "too_slow": 5.0
+    }
+   }
+  },
+  "noise 0.1": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 75.0,
+     "fell": 5.0,
+     "too_slow": 20.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 90.0,
+     "fell": 5.0,
+     "too_slow": 5.0
+    }
+   }
+  },
+  "noise 0.15": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 80.0,
+     "fell": 12.5,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 80.0,
+     "fell": 12.5,
+     "too_slow": 7.5
+    }
+   }
+  },
+  "delay 0.1": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 67.5,
+     "fell": 20.0,
+     "too_slow": 12.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 95.0,
+     "fell": 2.5,
+     "too_slow": 2.5
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 90.0,
+     "fell": 2.5,
+     "too_slow": 7.5
+    }
+   }
+  },
+  "delay 0.2": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 92.5,
+     "fell": 5.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 77.5,
+     "fell": 17.5,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 92.5,
+     "fell": 7.5,
+     "too_slow": 0.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 92.5,
+     "fell": 2.5,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 77.5,
+     "fell": 7.5,
+     "too_slow": 15.0
+    }
+   }
+  },
+  "delay 0.4": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 90.0,
+     "fell": 10.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 92.5,
+     "fell": 2.5,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 70.0,
+     "fell": 22.5,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 85.0,
+     "fell": 7.5,
+     "too_slow": 7.5
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 90.0,
+     "fell": 2.5,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 90.0,
+     "fell": 5.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 87.5,
+     "fell": 5.0,
+     "too_slow": 7.5
+    }
+   }
+  },
+  "shift 0.05": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 67.5,
+     "fell": 22.5,
+     "too_slow": 10.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 90.0,
+     "fell": 5.0,
+     "too_slow": 5.0
+    }
+   }
+  },
+  "shift 0.1": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 95.0,
+     "fell": 2.5,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 67.5,
+     "fell": 20.0,
+     "too_slow": 12.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 87.5,
+     "fell": 5.0,
+     "too_slow": 7.5
+    }
+   }
+  },
+  "shift 0.2": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 92.5,
+     "fell": 0.0,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 92.5,
+     "fell": 2.5,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 95.0,
+     "fell": 2.5,
+     "too_slow": 2.5
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 62.5,
+     "fell": 20.0,
+     "too_slow": 17.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 90.0,
+     "fell": 5.0,
+     "too_slow": 5.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 90.0,
+     "fell": 5.0,
+     "too_slow": 5.0
+    }
+   }
+  },
+  "offset 0.05": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 72.5,
+     "fell": 20.0,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 92.5,
+     "fell": 2.5,
+     "too_slow": 5.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 90.0,
+     "fell": 10.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 92.5,
+     "fell": 2.5,
+     "too_slow": 5.0
+    }
+   }
+  },
+  "offset 0.1": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 82.5,
+     "fell": 0.0,
+     "too_slow": 17.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 87.5,
+     "fell": 2.5,
+     "too_slow": 10.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 77.5,
+     "fell": 5.0,
+     "too_slow": 17.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 92.5,
+     "fell": 2.5,
+     "too_slow": 5.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 92.5,
+     "fell": 7.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 85.0,
+     "fell": 15.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 82.5,
+     "fell": 7.5,
+     "too_slow": 10.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 82.5,
+     "fell": 12.5,
+     "too_slow": 5.0
+    }
+   }
+  },
+  "offset 0.2": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 65.0,
+     "fell": 5.0,
+     "too_slow": 30.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 85.0,
+     "fell": 0.0,
+     "too_slow": 15.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 77.5,
+     "fell": 7.5,
+     "too_slow": 15.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 65.0,
+     "fell": 5.0,
+     "too_slow": 30.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 67.5,
+     "fell": 2.5,
+     "too_slow": 30.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 55.0,
+     "fell": 15.0,
+     "too_slow": 30.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 92.5,
+     "fell": 5.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 90.0,
+     "fell": 7.5,
+     "too_slow": 2.5
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 80.0,
+     "fell": 10.0,
+     "too_slow": 10.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 95.0,
+     "fell": 2.5,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 62.5,
+     "fell": 30.0,
+     "too_slow": 7.5
+    }
+   }
+  },
+  "missing 0.1": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 72.5,
+     "fell": 10.0,
+     "too_slow": 17.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 95.0,
+     "fell": 0.0,
+     "too_slow": 5.0
+    }
+   }
+  },
+  "missing 0.3": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 90.0,
+     "fell": 5.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    }
+   }
+  },
+  "missing 0.6": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 87.5,
+     "fell": 12.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 65.0,
+     "fell": 0.0,
+     "too_slow": 35.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 70.0,
+     "fell": 5.0,
+     "too_slow": 25.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 87.5,
+     "fell": 2.5,
+     "too_slow": 10.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    }
+   }
+  },
+  "missing 1": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 60.0,
+     "fell": 40.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 77.5,
+     "fell": 22.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 47.5,
+     "fell": 52.5,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 87.5,
+     "fell": 12.5,
+     "too_slow": 0.0
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 52.5,
+     "fell": 25.0,
+     "too_slow": 22.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 50.0,
+     "fell": 10.0,
+     "too_slow": 40.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 52.5,
+     "fell": 30.0,
+     "too_slow": 17.5
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 50.0,
+     "fell": 27.5,
+     "too_slow": 22.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 52.5,
+     "fell": 25.0,
+     "too_slow": 22.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 67.5,
+     "fell": 22.5,
+     "too_slow": 10.0
+    }
+   }
+  }
+ },
+ "Blind": {
+  "none 0": {
+   "Up 18 cm, no load": {
+    "run_4096_envs_stairs_blind": {
+     "finished": 82.5,
+     "fell": 17.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "finished": 85.0,
+     "fell": 15.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "finished": 85.0,
+     "fell": 15.0,
+     "too_slow": 0.0
+    }
+   },
+   "Up 15 cm, 20 kg": {
+    "run_4096_envs_stairs_blind": {
+     "finished": 95.0,
+     "fell": 2.5,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "finished": 80.0,
+     "fell": 17.5,
+     "too_slow": 2.5
+    }
+   },
+   "Down 18 cm, no load": {
+    "run_4096_envs_stairs_blind": {
+     "finished": 75.0,
+     "fell": 0.0,
+     "too_slow": 25.0
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "finished": 75.0,
+     "fell": 2.5,
+     "too_slow": 22.5
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "finished": 87.5,
+     "fell": 2.5,
+     "too_slow": 10.0
+    }
+   },
+   "Down 15 cm, 20 kg": {
+    "run_4096_envs_stairs_blind": {
+     "finished": 42.5,
+     "fell": 15.0,
+     "too_slow": 42.5
+    },
+    "run_4096_envs_stairs_blind_s1": {
+     "finished": 37.5,
+     "fell": 12.5,
+     "too_slow": 50.0
+    },
+    "run_4096_envs_stairs_blind_s2": {
+     "finished": 92.5,
+     "fell": 5.0,
+     "too_slow": 2.5
+    }
+   }
+  }
+ }
+}

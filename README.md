@@ -223,10 +223,38 @@ Episodes in plain MuJoCo that finish a flight of 10 steps within 20 s, % of 40 e
 3. **Going down, the blind robot is often too slow rather than falling.** With 20 kg on 15 cm steps it falls in 11 % of the episodes and runs out of time in 31 %.
 4. **Uneven ground still works:** on the hardest bumps, blocks and slopes both stairs groups fall about as often as the uneven-ground policy. The exception is a 40 % climb with 20 kg, where the height-map policies fall in 22 % of the episodes against 12 %, mostly because of one seed. In return, the steep descent with 20 kg improves from 37 % falls to 2 % (blind) and 0 % (height map).
 
+### When the height map is wrong
+
+![Finished flights of stairs with a wrong height map](results/map_errors.png)
+
+The map above is computed from the exact ground. A real one, built from a camera or a lidar, is late, shifted or incomplete. So the same policies were tested with one error at a time, and then trained for 1000 more iterations with wrong maps (`Isaac-Velocity-Stairs-H1-Wrong-Map`): up to 15 cm too high or low, up to 0.3 s late, up to 60 % of the points lost.
+
+Finished flights in %, before → after that training, mean over 3 seeds:
+
+| Height map | Up 18 cm, 0 kg | Up 15 cm, 20 kg | Down 18 cm, 0 kg | Down 15 cm, 20 kg |
+|---|---:|---:|---:|---:|
+| Perfect | 96 → 98 | 90 → 90 | 92 → 98 | 91 → 98 |
+| 10 cm too high or low | 84 → 92 | 66 → 86 | 82 → 92 | 71 → 88 |
+| 20 cm too high or low | 18 → **76** | 8 → **62** | 38 → **94** | 21 → **79** |
+| 0.4 s late | 78 → 93 | 72 → 83 | 72 → 96 | 52 → **92** |
+| Moved sideways by 20 cm | 92 → 93 | 79 → 84 | 88 → 98 | 83 → 95 |
+| 60 % of the points lost | 98 → 100 | 98 → 96 | 76 → 87 | 84 → 84 |
+| No map at all | 60 → 62 | 92 → 95 | 25 → 52 | 32 → 57 |
+| *Blind policy, for comparison* | *84* | *92* | *79* | *58* |
+
+*All errors and single seeds: [`results/map_errors.md`](results/map_errors.md).*
+
+1. **A wrong height is the worst error.** With a map 20 cm too high or low the original policies do far worse than the blind ones: they trust a map that lies. Noise of up to 15 cm in single points does almost nothing.
+2. **Training with wrong maps helps**, even beyond the errors seen in training (20 cm and 0.4 s).
+3. **It has a price: the robots got much worse at climbing slopes with a load.** With 20 kg, falls on a 30 % slope rose from 7 to 57 %, and on a 40 % slope from 22 to 77 %. On 18 cm steps up with 20 kg, finished flights went from 70 to 57 %.
+4. **A first attempt to fix this failed.** With four times more uphill slopes and smaller map errors (`Isaac-Velocity-Stairs-H1-Wrong-Map-Slopes`, one seed) falls on the 40 % slope dropped from 98 to 28 %, still far from the original 3 %, and stairs got worse. A robot trained longer with *good* maps also got worse on slopes (68 % falls), and results changed a lot between checkpoints of one run. So the continued training itself seems unstable; the cause is not known.
+
+The original policies therefore stay the main result, and the wrong-map ones are an experiment.
+
 ### Limits
 
 - **The spread between seeds is large in the hardest case:** up 18 cm steps with 20 kg the three height-map policies finish 80, 82 and 48 % of the episodes.
-- **The height map is nearly perfect.** In MuJoCo it is computed from the exact shape of the ground, without noise or delay. A real robot would have to build it from a camera or a lidar.
+- **The height map does not come from a sensor.** It is computed from the exact shape of the ground, and the errors above are added artificially. A real robot would have to build it from a camera or a lidar.
 - **One training had to be repeated.** The height-map run with seed 2 stopped at iteration 99 because the simulation returned NaN. The cause is not known; the second attempt with the same settings finished.
 - **Only one kind of stairs was tested:** straight flights of 10 steps, 30 cm deep.
 
@@ -278,6 +306,7 @@ eval_mujoco.py      count falls of all policies in plain MuJoCo
 eval_backpack.py    count falls with backpacks of different weight in plain MuJoCo
 eval_terrain.py     count falls on bumps, blocks and slopes in plain MuJoCo
 eval_stairs.py      test the stairs policies in plain MuJoCo
+eval_map_errors.py  test the stairs policies with a wrong height map
 mujoco_terrain.py   uneven ground and stairs for the MuJoCo scripts
 h1_tasks/           this project's tasks: domain randomization, control delay, backpack, uneven ground, stairs
 common.py           shared paths and helpers
@@ -293,7 +322,7 @@ results/            comparison.png, scaling.png, sample_efficiency.png, reward_t
                     robustness_delay.* (all 3 groups), robustness.* (earlier test: baseline vs DR, no delay),
                     robustness_2k.* (500 against 2000 iterations), mujoco.md (test in plain MuJoCo),
                     backpack.* (backpacks of 0–30 kg in MuJoCo), terrain.* (uneven ground in MuJoCo),
-                    stairs.* (stairs in MuJoCo)
+                    stairs.* (stairs in MuJoCo), map_errors.* (stairs with a wrong height map)
 assets/             architecture diagram, H1 model for MuJoCo (BSD-3, © Unitree Robotics)
 videos/             recorded rollouts of the trained policy
 configs/            the Isaac Lab task and PPO configs used (copied for reference, BSD-3, © Isaac Lab Project Developers)
@@ -347,6 +376,9 @@ python train.py --task Isaac-Velocity-Rough-H1-Blind --init_from run_4096_envs_b
 # Train on stairs with a height map (without it: Isaac-Velocity-Stairs-H1-Blind)
 python train.py --task Isaac-Velocity-Stairs-H1 --iterations 2000 --name run_4096_envs_stairs    # 3 seeds: also --seed 1 / 2
 
+# Continue it with wrong height maps, 1000 more iterations
+python train.py --task Isaac-Velocity-Stairs-H1-Wrong-Map --init_from run_4096_envs_stairs --iterations 1000 --name run_4096_envs_stairs_wrong_map
+
 # Repeat the robustness test (about 5 min)
 python eval_robustness.py --name robustness_delay
 ```
@@ -365,6 +397,7 @@ python play_mujoco.py --backpack 25 --run run_4096_envs_backpack_2k
 python eval_backpack.py --jobs 16           # the backpack test, about 4 min, also needs torch and onnx
 python eval_terrain.py --jobs 14            # the uneven-ground test, about 2 min, also needs torch and onnx
 python eval_stairs.py --jobs 16             # the stairs test, about 5 min, also needs torch and onnx
+python eval_map_errors.py --jobs 16         # stairs with a wrong height map, also needs torch and onnx
 python play_mujoco.py --terrain stairs_up --terrain_size 0.18 --backpack 20 --run run_4096_envs_stairs
 ```
 
@@ -385,6 +418,8 @@ The exported policy (`checkpoints/run_4096_envs/exported/policy.onnx`) is a plai
 - [ ] Reward ablations: remove feet air time / action rate and compare the gait
 - [x] Uneven ground without seeing it
 - [x] Stairs, with a height map of the ground around the robot
+- [x] Stairs with a wrong height map
+- [ ] Continued training that does not forget uphill slopes
 - [ ] A height map from a simulated camera instead of the exact ground
 - [ ] The Unitree G1
 - [x] Sim-to-sim: run the ONNX policy in MuJoCo
@@ -397,7 +432,7 @@ The exported policy (`checkpoints/run_4096_envs/exported/policy.onnx`) is a plai
 - N. Rudin, D. Hoeller, P. Reist, M. Hutter. *Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning.* CoRL 2021.
 - J. Schulman et al. *Proximal Policy Optimization Algorithms.* 2017.
 
-This project contributes the experiment design, the wrapper scripts (`train.py`, `play.py`, `sweep.py`), the domain randomization, backpack, uneven-ground and stairs tasks (`h1_tasks/`), the analysis (`plot_results.py`, `eval_robustness.py`), the MuJoCo transfer (`play_mujoco.py`, `eval_mujoco.py`, `eval_backpack.py`, `eval_terrain.py`, `eval_stairs.py`) and the results.
+This project contributes the experiment design, the wrapper scripts (`train.py`, `play.py`, `sweep.py`), the domain randomization, backpack, uneven-ground and stairs tasks (`h1_tasks/`), the analysis (`plot_results.py`, `eval_robustness.py`), the MuJoCo transfer (`play_mujoco.py`, `eval_mujoco.py`, `eval_backpack.py`, `eval_terrain.py`, `eval_stairs.py`, `eval_map_errors.py`) and the results.
 
 ## License
 

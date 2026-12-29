@@ -51,6 +51,23 @@
      "fell": 0.0,
      "too_slow": 0.0
     }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
    }
   },
   "stairs_up 0.15 0": {
@@ -100,6 +117,23 @@
      "too_slow": 0.0
     },
     "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
      "finished": 100.0,
      "fell": 0.0,
      "too_slow": 0.0
@@ -157,6 +191,23 @@
      "fell": 0.0,
      "too_slow": 2.5
     }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 97.5,
+     "fell": 0.0,
+     "too_slow": 2.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
    }
   },
   "stairs_up 0.1 20": {
@@ -206,6 +257,23 @@
      "too_slow": 0.0
     },
     "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 75.0,
+     "fell": 17.5,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
      "finished": 100.0,
      "fell": 0.0,
      "too_slow": 0.0
@@ -263,6 +331,23 @@
      "fell": 15.0,
      "too_slow": 7.5
     }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 75.0,
+     "fell": 20.0,
+     "too_slow": 5.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 97.5,
+     "fell": 2.5,
+     "too_slow": 0.0
+    }
    }
   },
   "stairs_up 0.18 20": {
@@ -316,6 +401,23 @@
      "fell": 25.0,
      "too_slow": 27.5
     }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 75.0,
+     "fell": 17.5,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 27.5,
+     "fell": 30.0,
+     "too_slow": 42.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 67.5,
+     "fell": 15.0,
+     "too_slow": 17.5
+    }
    }
   },
   "stairs_down 0.1 0": {
@@ -365,6 +467,23 @@
      "too_slow": 0.0
     },
     "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
      "finished": 100.0,
      "fell": 0.0,
      "too_slow": 0.0
@@ -422,6 +541,23 @@
      "fell": 0.0,
      "too_slow": 0.0
     }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
    }
   },
   "stairs_down 0.18 0": {
@@ -475,6 +611,23 @@
      "fell": 7.5,
      "too_slow": 2.5
     }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 95.0,
+     "fell": 5.0,
+     "too_slow": 0.0
+    }
    }
   },
   "stairs_down 0.1 20": {
@@ -524,6 +677,23 @@
      "too_slow": 0.0
     },
     "run_4096_envs_stairs_s2": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
      "finished": 100.0,
      "fell": 0.0,
      "too_slow": 0.0
@@ -581,6 +751,23 @@
      "fell": 2.5,
      "too_slow": 5.0
     }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 100.0,
+     "fell": 0.0,
+     "too_slow": 0.0
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 92.5,
+     "fell": 2.5,
+     "too_slow": 5.0
+    }
    }
   },
   "stairs_down 0.18 20": {
@@ -634,6 +821,23 @@
      "fell": 17.5,
      "too_slow": 12.5
     }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "finished": 75.0,
+     "fell": 10.0,
+     "too_slow": 15.0
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "finished": 90.0,
+     "fell": 2.5,
+     "too_slow": 7.5
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "finished": 60.0,
+     "fell": 35.0,
+     "too_slow": 5.0
+    }
    }
   }
  },
@@ -680,6 +884,20 @@
      "falls": 0.0,
      "speed_error": 0.08605154426810083
     }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "falls": 0.0,
+     "speed_error": 0.09851359238634988
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "falls": 0.0,
+     "speed_error": 0.10717114982341372
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "falls": 0.0,
+     "speed_error": 0.0933995991724889
+    }
    }
   },
   "bumps 0.14 20": {
@@ -723,6 +941,20 @@
     "run_4096_envs_stairs_s2": {
      "falls": 0.0,
      "speed_error": 0.099866128915962
+    }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "falls": 10.0,
+     "speed_error": 0.10494646178300562
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "falls": 0.0,
+     "speed_error": 0.12274387635467668
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "falls": 0.0,
+     "speed_error": 0.10826626235397796
     }
    }
   },
@@ -768,6 +1000,20 @@
      "falls": 0.0,
      "speed_error": 0.0864395208352789
     }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "falls": 5.0,
+     "speed_error": 0.09727050571999789
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "falls": 0.0,
+     "speed_error": 0.10279167198850166
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "falls": 0.0,
+     "speed_error": 0.08767376409710605
+    }
    }
   },
   "blocks 0.16 20": {
@@ -811,6 +1057,20 @@
     "run_4096_envs_stairs_s2": {
      "falls": 0.0,
      "speed_error": 0.0956437666654236
+    }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "falls": 5.0,
+     "speed_error": 0.0964464612996706
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "falls": 10.0,
+     "speed_error": 0.11699563590228412
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "falls": 5.0,
+     "speed_error": 0.0975886618608883
     }
    }
   },
@@ -856,6 +1116,20 @@
      "falls": 10.0,
      "speed_error": 0.13987920429950787
     }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "falls": 0.0,
+     "speed_error": 0.15807006512946536
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "falls": 25.0,
+     "speed_error": 0.2199826785495689
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "falls": 10.0,
+     "speed_error": 0.1955014423510148
+    }
    }
   },
   "uphill 0.4 20": {
@@ -899,6 +1173,20 @@
     "run_4096_envs_stairs_s2": {
      "falls": 40.0,
      "speed_error": 0.20243717481603316
+    }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "falls": 45.0,
+     "speed_error": 0.16912680381818254
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "falls": 95.0,
+     "speed_error": 0.34970722293985596
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "falls": 90.0,
+     "speed_error": 0.18862816011553257
     }
    }
   },
@@ -944,6 +1232,20 @@
      "falls": 0.0,
      "speed_error": 0.10190262645482895
     }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "falls": 0.0,
+     "speed_error": 0.20555715816001077
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "falls": 0.0,
+     "speed_error": 0.1226191778650301
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "falls": 0.0,
+     "speed_error": 0.16914636722401025
+    }
    }
   },
   "downhill 0.4 20": {
@@ -987,6 +1289,20 @@
     "run_4096_envs_stairs_s2": {
      "falls": 0.0,
      "speed_error": 0.12860681932765036
+    }
+   },
+   "Stairs, wrong maps": {
+    "run_4096_envs_stairs_wrong_map": {
+     "falls": 0.0,
+     "speed_error": 0.1228935454388943
+    },
+    "run_4096_envs_stairs_wrong_map_s1": {
+     "falls": 15.0,
+     "speed_error": 0.10890873285176456
+    },
+    "run_4096_envs_stairs_wrong_map_s2": {
+     "falls": 10.0,
+     "speed_error": 0.14363070614397702
     }
    }
   }

@@ -1,7 +1,7 @@
 """Test the stairs policies on a flight of 10 steps in plain MuJoCo (CPU only).
 
-Compares three groups: trained on uneven ground without stairs, trained on stairs without a height map, and
-trained on stairs with a height map. The hardest cases of eval_terrain.py are repeated to see whether the
+Compares four groups: trained on uneven ground without stairs, trained on stairs without a height map, trained
+on stairs with a height map, and the last group after more training with wrong maps (not in the plot). The hardest cases of eval_terrain.py are repeated to see whether the
 stairs policies still handle uneven ground. Results go to ./results/stairs.{json,md,png}.
 
 Examples:
@@ -24,12 +24,13 @@ import eval_terrain
 from common import CHECKPOINTS_DIR, RESULTS_DIR, latest_model
 from export_onnx import export
 from mujoco_terrain import FLAT_RADIUS, STEP_DEPTH, STEPS
-from play_mujoco import CONTROL_DT, H1, JOINTS
+from play_mujoco import CONTROL_DT, H1, JOINTS, MapError
 
 GROUPS = {
     "Uneven ground, blind": "run_4096_envs_rough_blind",
     "Stairs, blind": "run_4096_envs_stairs_blind",
     "Stairs, height map": "run_4096_envs_stairs",
+    "Stairs, wrong maps": "run_4096_envs_stairs_wrong_map",
 }
 COLORS = {"Uneven ground, blind": ("#8a8983", "^"), "Stairs, blind": ("#f47230", "s"),
           "Stairs, height map": ("#257de0", "o")}
@@ -44,10 +45,10 @@ SECONDS = 20
 FINISH = FLAT_RADIUS + STEPS * STEP_DEPTH + 0.5  # half a metre onto the landing
 
 
-def evaluate(job: tuple[str, str, float, int]) -> dict:
+def evaluate(job: tuple[str, str, float, int], map_error: MapError | None = None) -> dict:
     """Share of episodes in which the robot finishes the flight, falls, or does neither in time."""
     policy, kind, height, kg = job
-    robot = H1(Path(policy), backpack_kg=kg, terrain=(kind, height))
+    robot = H1(Path(policy), backpack_kg=kg, terrain=(kind, height), map_error=map_error)
     rng = np.random.default_rng(31)
     count = {"finished": 0, "fell": 0, "too_slow": 0}
     for _ in range(EPISODES):

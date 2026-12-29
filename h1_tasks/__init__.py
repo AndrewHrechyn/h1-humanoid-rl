@@ -14,6 +14,8 @@ ENV_CFGS = {
     "Isaac-Velocity-Rough-H1-Blind": "rough_env_cfg:H1RoughBlindEnvCfg",
     "Isaac-Velocity-Stairs-H1": "stairs_env_cfg:H1StairsEnvCfg",
     "Isaac-Velocity-Stairs-H1-Blind": "stairs_env_cfg:H1StairsBlindEnvCfg",
+    "Isaac-Velocity-Stairs-H1-Wrong-Map": "stairs_env_cfg:H1StairsWrongMapEnvCfg",
+    "Isaac-Velocity-Stairs-H1-Wrong-Map-Slopes": "stairs_env_cfg:H1StairsWrongMapSlopesEnvCfg",
 }
 
 
